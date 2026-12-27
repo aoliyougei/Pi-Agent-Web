@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "badjson",
+    "delta": 0,
+    "callId": "tc-badjson",
+    "failed": true,
+    "argsError": true
+  },
+  {
+    "scenario": "badschema",
+    "delta": 0,
+    "callId": "tc-badschema",
+    "failed": true,
+    "argsError": false
+  },
+  {
+    "scenario": "validmeter",
+    "delta": 1,
+    "callId": "tc-validmeter",
+    "failed": false,
+    "argsError": false
+  },
+  {
+    "scenario": "readat",
+    "delta": 0,
+    "callId": "tc-readat",
+    "failed": false,
+    "argsError": false
+  },
+  {
+    "scenario": "readplain",
+    "delta": 0,
+    "callId": "tc-readplain",
+    "failed": false,
+    "argsError": false
+  },
+  {
+    "scenario": "readspace",
+    "delta": 0,
+    "callId": "tc-readspace",
+    "failed": false,
+    "argsError": false
+  },
+  {
+    "scenario": "readnormal",
+    "delta": 0,
+    "callId": "tc-readnormal",
+    "failed": false,
+    "argsError": false
+  }
+]

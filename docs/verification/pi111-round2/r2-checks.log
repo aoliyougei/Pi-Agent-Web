@@ -1,0 +1,64 @@
+Hook RED
+not ok 1 - cancelled button compaction skips the success summary and reload
+not ok 2 - cancelled slash compaction is consumed without a success notice
+# pass 28
+# fail 2
+Hook GREEN
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 281.850332
+Slow relay GREEN
+TAP version 13
+# Subtest: pause A only, preserve cursor and forward each frame once on resume
+ok 1 - pause A only, preserve cursor and forward each frame once on resume
+  ---
+  duration_ms: 139.91686
+  type: 'test'
+  ...
+# Subtest: a slow downstream blocks upstream reads and disconnect releases the stream
+ok 2 - a slow downstream blocks upstream reads and disconnect releases the stream
+  ---
+  duration_ms: 164.653105
+  type: 'test'
+  ...
+# Subtest: do not translate 409 or change a non-event command
+ok 3 - do not translate 409 or change a non-event command
+  ---
+  duration_ms: 22.59488
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 559.660282
+Web
+1..607
+# tests 626
+# suites 9
+# pass 626
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26491.896743
+Contract
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.739213

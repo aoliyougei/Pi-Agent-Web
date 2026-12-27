@@ -1,0 +1,74 @@
+TAP version 13
+# Subtest: queue callbacks cannot overtake existing session admission
+not ok 1 - queue callbacks cannot overtake existing session admission
+  ---
+  duration_ms: 82.972121
+  type: 'test'
+  location: '/build/web/hooks/useAgentSession.admission.test.mjs:24:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   [
+    +     '/api/agent/existing',
+    +     'steer'
+    +   ]
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      0: '/api/agent/existing'
+      1: 'steer'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///build/web/hooks/useAgentSession.admission.test.mjs:68:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: queue callbacks cannot overtake new session admission
+not ok 2 - queue callbacks cannot overtake new session admission
+  ---
+  duration_ms: 11.096138
+  type: 'test'
+  location: '/build/web/hooks/useAgentSession.admission.test.mjs:24:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   [
+    +     '/api/agent/created',
+    +     'steer'
+    +   ]
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      0: '/api/agent/created'
+      1: 'steer'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///build/web/hooks/useAgentSession.admission.test.mjs:68:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 393.17432

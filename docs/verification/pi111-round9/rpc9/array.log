@@ -1,0 +1,11 @@
+new 01a2b7c5-1058-7521-bca6-6fc8c8c000d6 [
+  'bash',
+  'edit',
+  'meter',
+  'new_tool',
+  'read',
+  'removed_tool',
+  'write'
+]
+roles [ 'system', 'user', 'assistant', 'toolResult', 'assistant' ] result tc-array true true argsError true delta 0
+PASS continuation

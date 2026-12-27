@@ -1,0 +1,19 @@
+1798375142356 start {"mode":"partial","id":"01a2b782-f06b-7755-8d86-5233280bd9d1"}
+1798375144643 command {"type":"get_tools","status":200}
+1798375145384 command {"type":"prompt","streamingBehavior":"steer","status":200}
+1798375145421 command {"type":"prompt","status":500,"code":"prompt_rejected","accepted":false}
+1798375156346 failure {"events":[[1798375145292,"connected","",null,null,null],[1798375145362,"agent_start","1",null,null,null],[1798375148362,"agent_end","11",null,null,null],[1798375148364,"agent_settled","12",false,null,null]],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 11000ms exceeded.
+Call log:
+  - waiting for getByText(/^Queued · \d+$/i) to be visible
+
+    at queued (/tmp/joint/observed-order.mjs:45:20)
+    at /tmp/joint/observed-order.mjs:83:46 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

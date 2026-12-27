@@ -1,0 +1,28 @@
+queued {"at":1798359927533,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798359927224,"connected","",null,null,null],[1798359927279,"agent_start","1",null,null,null],[1798359927362,"queue_update","4",null,1,0],[1798359927468,"queue_update","5",null,1,1]],"errors":[]}
+1798359928855 captured {"status":200,"running":true,"steer":1,"follow":1,"streaming":true,"pending":true}
+1798359935103 before delivery {"count":0}
+1798359935109 delivered "queue"
+1798359935853 after delivery {"server":[0,0],"button":1,"copies":2,"queueLabel":["QUEUED · 2"]}
+post {"at":1798359935871,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798359928792,"connected","",null,null,null],[1798359929683,"queue_update","11",null,0,1],[1798359932086,"queue_update","19",null,0,0],[1798359934488,"agent_end","27",null,null,null],[1798359934490,"agent_settled","28",null,null,null],[1798359934496,"prompt_done","29",null,null,null]],"errors":[]}
+1798359937630 after reload {"server":[0,0],"button":0,"copies":1,"queueLabel":[]}
+settled {"at":1798359937679,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[],"errors":[]}
+ordered replies and continuation confirmed 01a2b69a-bb84-7105-b5e1-a932767f49cf
+failure {"at":1798359938053,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798359937808,"connected","",null,null,null],[1798359937856,"agent_start","30",null,null,null],[1798359937857,"agent_end","38",null,null,null],[1798359937858,"agent_settled","39",null,null,null],[1798359937858,"prompt_done","40",null,null,null]],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: settled queue must stay empty
+
+true !== false
+
+    at file:///tmp/q2.mjs:47:215 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

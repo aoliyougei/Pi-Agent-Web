@@ -1,0 +1,8 @@
+1798366248731 start {"mode":"empty-queue","id":"01a2b6fb-3bfc-7743-8b75-89ae647c69ba"}
+1798366250217 captured {"kind":"state","status":200,"compact":false,"stream":false,"q":[0,0]}
+1798366251268 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798366251271 delivered "empty-queue"
+1798366251666 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798366251853 queue {"steer":0,"follow":0,"visible":[]}
+1798366251901 settled [[1798366250937,"connected","",null,null,null],[1798366251010,"agent_start","1",null,null,null],[1798366251195,"queue_update","4",null,0,1],[1798366251682,"queue_update","10",null,0,0],[1798366251698,"agent_end","18",null,null,null],[1798366251701,"agent_settled","19",false,null,null],[1798366251701,"prompt_done","20",null,null,null]]
+1798366252274 PASS {"mode":"empty-queue","id":"01a2b6fb-3bfc-7743-8b75-89ae647c69ba","errors":[]}

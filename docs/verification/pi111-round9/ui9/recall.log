@@ -1,0 +1,10 @@
+1798379793149 start {"mode":"recall","id":"01a2b7c9-e4e3-72a2-b796-06fe3b143fea"}
+1798379796595 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798379796745 captured {"kind":"clear_queue","status":200}
+1798379796794 queue {"steer":0,"follow":0,"visible":[]}
+1798379796990 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798379796995 delivered "recall"
+1798379797391 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798379797681 queue {"steer":0,"follow":0,"visible":[]}
+1798379797731 settled [[1798379796293,"connected","",null,null,null],[1798379796363,"agent_start","1",null,null,null],[1798379796506,"queue_update","4",null,0,1],[1798379796737,"queue_update","5",null,0,0],[1798379796938,"queue_update","6",null,0,1],[1798379797415,"queue_update","12",null,0,0],[1798379797435,"agent_end","20",null,null,null],[1798379797437,"agent_settled","21",false,null,null],[1798379797437,"prompt_done","22",null,null,null]]
+1798379798047 PASS {"mode":"recall","id":"01a2b7c9-e4e3-72a2-b796-06fe3b143fea","errors":[]}

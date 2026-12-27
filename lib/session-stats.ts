@@ -1,4 +1,4 @@
-import type { AgentMessage, AgentUsage, SessionEntry } from "./types";
+import type { AgentMessage, AgentUsage, CostSource, SessionEntry } from "./types";
 
 export interface SessionFileStats {
   userMessages: number;
@@ -14,6 +14,7 @@ export interface SessionFileStats {
     total: number;
   };
   cost: number;
+  costSource?: CostSource;
 }
 
 function emptyStats(): SessionFileStats {
@@ -34,7 +35,10 @@ function addUsage(stats: SessionFileStats, usage?: AgentUsage): void {
   stats.tokens.output += usage.output ?? 0;
   stats.tokens.cacheRead += usage.cacheRead ?? 0;
   stats.tokens.cacheWrite += usage.cacheWrite ?? 0;
-  stats.cost += usage.cost?.total ?? 0;
+  if (!Number.isFinite(usage.cost?.total)) return;
+  stats.cost += usage.cost.total;
+  const source = usage.cost.totalFromProvider === true ? "provider" : "estimated";
+  stats.costSource = stats.costSource && stats.costSource !== source ? "mixed" : source;
 }
 
 function addMessage(stats: SessionFileStats, message: AgentMessage): void {
@@ -72,9 +76,13 @@ export function mergeSessionStats(
   currentMessages: AgentMessage[],
 ): SessionFileStats {
   const current = computeMessageStats(currentMessages);
-  if (!fileStats) return current;
+  if (!fileStats) return { ...current, costSource: undefined };
 
   const loaded = computeMessageStats(loadedMessages);
+  // Even a zero-cost tool result can change the source without changing the amount.
+  const unchanged = current.assistantMessages === loaded.assistantMessages
+    && current.toolResults === loaded.toolResults && current.cost === loaded.cost
+    && current.costSource === loaded.costSource;
   const delta = (now: number, before: number) => Math.max(0, now - before);
   const tokens = {
     input: fileStats.tokens.input + delta(current.tokens.input, loaded.tokens.input),
@@ -92,6 +100,7 @@ export function mergeSessionStats(
     totalMessages: fileStats.totalMessages + delta(current.totalMessages, loaded.totalMessages),
     tokens,
     cost: fileStats.cost + delta(current.cost, loaded.cost),
+    ...(unchanged && fileStats.costSource ? { costSource: fileStats.costSource } : {}),
   };
 }
 
@@ -111,7 +120,7 @@ export function computeSessionStats(entries: SessionEntry[]): SessionFileStats {
   const stats = emptyStats();
 
   for (const entry of entries) {
-    if (entry.type === "compaction" || entry.type === "branch_summary") {
+    if (entry.type === "usage" || entry.type === "compaction" || entry.type === "branch_summary") {
       addUsage(stats, entry.usage);
       continue;
     }

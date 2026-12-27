@@ -1,0 +1,3 @@
+2026-12-27T07:01:46.889Z session 01a2b64e-2726-7351-845f-2f07cc4c2c99 peer 01a2b64e-2680-7351-845f-2f04268a5c6e
+SWITCH {"mode":"natural","rendered":true,"log":[{"at":1798354911079,"markers":[false,false,false]},{"at":1798354911228,"markers":[true,true,false]},{"stateResponse":1798354911278},{"at":1798354911404,"markers":[true,true,true]}],"ids":[7,8,10],"inFlight":true,"at":1798354911453}
+PASS peer clean, final content once, idle, followup; cursors [ null, null ]

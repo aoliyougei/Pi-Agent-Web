@@ -1,0 +1,8 @@
+tools 01a2b297-fc9c-74cb-beb4-c442d48a908a [ 'meter', 'new_tool', 'read', 'removed_tool' ]
+{"scenario":"badjson","delta":0,"callId":"tc-badjson","err":"Expected ',' or '}' after property value in JSON at position 29 (line 1 column 30)\n\nReceived arguments:\n{\"arg\":\"<script>bad</script>\"","id":"tc-badjson","failed":true,"text":"Invalid arguments for tool \"meter\": Expected ',' or '}' after property value in JSON at position 29 (line 1 column 30)\n\nReceived arguments:\n{\"arg\":\"<script>bad</script>\"","stop":"stop"}
+{"scenario":"badschema","delta":0,"callId":"tc-badschema","id":"tc-badschema","failed":true,"text":"Validation failed for tool \"meter\":\n  - arg: expected integer, got string\n\nReceived arguments:\n{\n  \"arg\": \"not-integer\"\n}","stop":"stop"}
+{"scenario":"validmeter","delta":1,"callId":"tc-validmeter","id":"tc-validmeter","failed":false,"text":"meter ok","stop":"stop"}
+{"scenario":"readat","delta":0,"callId":"tc-readat","id":"tc-readat","failed":false,"text":"AT_MARKER","stop":"stop"}
+{"scenario":"readplain","delta":0,"callId":"tc-readplain","id":"tc-readplain","failed":false,"text":"PLAIN_MARKER","stop":"stop"}
+{"scenario":"readspace","delta":0,"callId":"tc-readspace","id":"tc-readspace","failed":false,"text":"WIDE_MARKER","stop":"stop"}
+{"scenario":"readnormal","delta":0,"callId":"tc-readnormal","id":"tc-readnormal","failed":false,"text":"ASCII_MARKER","stop":"stop"}

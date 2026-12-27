@@ -1,0 +1,48 @@
+[
+  {
+    "mode": "A",
+    "conn": "883-8",
+    "block": {
+      "id": 88,
+      "ms": 538.8639680000015,
+      "kind": "drain"
+    },
+    "replay": 0,
+    "replayBytes": 0,
+    "ids": 90,
+    "markers": 83
+  },
+  {
+    "mode": "B",
+    "conn": "883-10",
+    "block": {
+      "id": 75,
+      "ms": 1460.0036069999987,
+      "kind": "destroy"
+    },
+    "cross": {
+      "n": 246,
+      "before": 8375366,
+      "after": 8424633
+    },
+    "cursor": 50,
+    "replay": 198,
+    "replayBytes": 9754817,
+    "ids": 248,
+    "markers": 241
+  },
+  {
+    "mode": "C",
+    "conn": "883-13",
+    "block": {
+      "id": 88,
+      "ms": 30000.639723,
+      "kind": "destroy"
+    },
+    "cursor": 51,
+    "replay": 37,
+    "replayBytes": 1822842,
+    "ids": 88,
+    "markers": 81
+  }
+]

@@ -1,0 +1,21 @@
+A 01a2b2a4-a05c-702e-9386-8fd63a239f3d B 01a2b2a4-a0c7-702e-9386-8fd8679cbab1
+blocked 81 {
+  connection: '671-6',
+  session: '01a2b2a4-a05c-702e-9386-8fd63a239f3d',
+  ms: 744953.912452,
+  at: 1798293464489,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798293464730
+before resume 83 undefined 88 witness 90
+estimated following bytes 98532 elapsed ms not destroyed
+browser 90 83 [ [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 90 [ [ 'connected', '' ] ]

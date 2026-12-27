@@ -1,0 +1,366 @@
+[
+ {
+  "at": 1798356357823,
+  "type": "set_auto_compaction",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356357846,
+  "type": "prompt",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356357871,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356357888,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356357911,
+  "type": "set_session_name",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356357938,
+  "type": "set_model",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356359123,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/ssh-environment"
+ },
+ {
+  "at": 1798356359124,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356359189,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/ssh-environment"
+ },
+ {
+  "at": 1798356359317,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/state"
+ },
+ {
+  "at": 1798356359399,
+  "type": "get_tools",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356360034,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10/events"
+ },
+ {
+  "at": 1798356360079,
+  "type": "prompt",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364212,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/ssh-environment"
+ },
+ {
+  "at": 1798356364213,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364214,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10/events"
+ },
+ {
+  "at": 1798356364250,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/ssh-environment"
+ },
+ {
+  "at": 1798356364385,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/state"
+ },
+ {
+  "at": 1798356364461,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364613,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364663,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364670,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364670,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364670,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/ssh-environment"
+ },
+ {
+  "at": 1798356364703,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364733,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356364766,
+  "type": "get_tools",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356365301,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356379795,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356379835,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356380433,
+  "type": "prompt",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356380566,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356380618,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356380619,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356380619,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10"
+ },
+ {
+  "at": 1798356380620,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-5271-77b1-8a36-ca73150e2f10/ssh-environment"
+ },
+ {
+  "at": 1798356382270,
+  "type": "set_auto_compaction",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356382291,
+  "type": "prompt",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356382311,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356382328,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356382346,
+  "type": "set_session_name",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356382381,
+  "type": "set_model",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356383789,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/ssh-environment"
+ },
+ {
+  "at": 1798356383789,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356383866,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/ssh-environment"
+ },
+ {
+  "at": 1798356384012,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/state"
+ },
+ {
+  "at": 1798356384094,
+  "type": "get_tools",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356384492,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300/events"
+ },
+ {
+  "at": 1798356384533,
+  "type": "prompt",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388590,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388590,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/ssh-environment"
+ },
+ {
+  "at": 1798356388590,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300/events"
+ },
+ {
+  "at": 1798356388637,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/ssh-environment"
+ },
+ {
+  "at": 1798356388713,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/state"
+ },
+ {
+  "at": 1798356388759,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388909,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388909,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388910,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388910,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356388957,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300/ssh-environment"
+ },
+ {
+  "at": 1798356388966,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389006,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389054,
+  "type": "get_tools",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389636,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389766,
+  "type": "prompt",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389850,
+  "method": "GET",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389851,
+  "method": "GET",
+  "path": "/internal/v1/api/sessions/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ },
+ {
+  "at": 1798356389877,
+  "type": "get_state",
+  "method": "POST",
+  "path": "/internal/v1/api/agent/01a2b664-b1f7-77b1-8a36-ca777db02300"
+ }
+]

@@ -1,0 +1,10 @@
+1798356260751 start {"mode":"late","a":"01a2b662-d6b9-77b1-8a36-ca61e2d22a2d","b":"01a2b662-d5fd-77b1-8a36-ca5f6183460d"}
+1798356266361 peer clean {"mode":"late"}
+1798356266731 captured {"status":200,"running":true,"streaming":true,"pending":true}
+1798356266949 settled before delivery {"stop":0,"sse":[[1798356266780,"text_delta","9"],[1798356266781,"text_end","10"],[1798356266781,"message_end","11"],[1798356266781,"agent_end","12"],[1798356266783,"agent_settled","13"],[1798356266788,"prompt_done","14"]]}
+1798356266976 delivered "late"
+1798356267621 post {"streaming":false,"pending":false,"stop":true,"errors":[],"events":[[1798356262587,"text_start","7"],[1798356262587,"text_delta","8"],[1798356266596,"connected",""],[1798356266596,"message_start",""],[1798356266780,"text_delta","9"],[1798356266781,"text_end","10"],[1798356266781,"message_end","11"],[1798356266781,"agent_end","12"],[1798356266783,"agent_settled","13"],[1798356266788,"prompt_done","14"]]}
+1798356282592 recovered {"stop":0}
+1798356282858 followup {"turn":2,"errors":[]}
+AssertionError [ERR_ASSERTION]: settled session must not reactivate after returning
+    at file:///tmp/switch-settle.mjs:89:10

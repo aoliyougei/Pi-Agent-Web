@@ -1,0 +1,23 @@
+initial 01a2b2a8-c33d-70c8-bb98-b64bf7495d16 [
+  'Agent',
+  'legacy_marker',
+  'meter',
+  'new_tool',
+  'read',
+  'removed_tool'
+] { enabled: false }
+settings tabs [ 'General', 'Pi Agent', 'Models', 'Skills', 'Plugins' ]
+reserved 01a2b2a8-c33d-70c8-bb98-b64bf7495d16 [ 'Agent' ] legacy marker true
+browser API toggle [ 200, true ]
+reserved 01a2b2a8-c33d-70c8-bb98-b64bf7495d16 [ 'Agent', 'get_subagent_result', 'steer_subagent' ] legacy marker false
+reserved 01a2b2a8-d490-70c8-bb98-b64d5e06ef07 [ 'Agent', 'get_subagent_result', 'steer_subagent' ] legacy marker false
+restarted { restarted: true, pid: 1087 }
+reserved 01a2b2a8-c33d-70c8-bb98-b64bf7495d16 [ 'Agent', 'get_subagent_result', 'steer_subagent' ] legacy marker false
+child in flight { gated: false, waiting: 1, modelRequests: 90 }
+browser API toggle [ 200, false ]
+toolResult false 01a2b2a8-e622-71ba-93c5-2fcaef0721b9 echo:r2-child-task
+child completed 01a2b2a8-c33d-70c8-bb98-b64bf7495d16
+PASS child displayed in switcher
+stale true Pi Web built-in sub-agents are disabled
+reserved 01a2b2a8-c33d-70c8-bb98-b64bf7495d16 [ 'Agent' ] legacy marker true
+PASS disable reload, existing child readable

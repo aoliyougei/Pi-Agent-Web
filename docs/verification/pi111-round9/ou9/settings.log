@@ -1,0 +1,5 @@
+{"at":1798379215684,"mode":"settings","step":"identity","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"pid":99}
+{"at":1798379218337,"mode":"settings","step":"initial","visible":9,"staleEntry":false,"automaticLogin":0,"otherLoginAvailable":true}
+{"at":1798379219474,"mode":"settings","step":"refresh","visible":9,"staleEntry":false,"automaticLogin":0,"otherLoginAvailable":true}
+{"at":1798379219510,"mode":"settings","step":"SSE","status":200,"unknown":true,"authorizationURL":false}
+{"at":1798379219510,"mode":"settings","step":"PASS","errors":[]}

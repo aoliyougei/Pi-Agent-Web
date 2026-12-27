@@ -149,20 +149,17 @@ export interface AtInsertion {
  * TUI's buildCompletionValue/applyCompletion:
  * - Files close the token: "@path " (quoted when the path contains spaces),
  *   caret after the trailing space.
- * - Directories keep the menu open for drill-down: "@dir/" with no trailing
+ * - Pi 1.11.0 inserts plain paths instead of the legacy @ prefix.
+ * - Legacy directories keep the menu open for drill-down: "@dir/" with no trailing
  *   space. Quoted directories are inserted CLOSED (@"my dir/") with the caret
  *   placed before the closing quote, so both further typing and manual
  *   completion keep the token well-formed.
  */
-export function buildAtInsertText(entryPath: string, isDir: boolean, forceQuotes = false): AtInsertion {
-  const p = isDir ? `${entryPath}/` : entryPath;
-  const needsQuotes = forceQuotes || p.includes(" ");
-  if (isDir) {
-    const text = needsQuotes ? `@"${p}"` : `@${p}`;
-    return { text, cursorOffset: needsQuotes ? text.length - 1 : text.length };
-  }
-  const text = needsQuotes ? `@"${p}" ` : `@${p} `;
-  return { text, cursorOffset: text.length };
+export function buildAtInsertText(entryPath: string, isDir: boolean, forceQuotes = false, plainPaths = false): AtInsertion {
+  const path = isDir ? `${entryPath}/` : entryPath;
+  const quoted = forceQuotes || (plainPaths ? /\s/u.test(path) : path.includes(" "));
+  const text = (plainPaths ? "" : "@") + (quoted ? `"${path}"` : path) + (isDir ? "" : " ");
+  return { text, cursorOffset: text.length - (isDir && quoted ? 1 : 0) };
 }
 
 /**
@@ -170,20 +167,19 @@ export function buildAtInsertText(entryPath: string, isDir: boolean, forceQuotes
  * Unlike buildAtInsertText there is no drill-down: directories are closed
  * too, with a trailing "/" and a trailing space.
  */
-export function buildAtMentionText(entryPath: string, isDir: boolean): string {
-  const p = isDir ? `${entryPath}/` : entryPath;
-  return p.includes(" ") ? `@"${p}" ` : `@${p} `;
+export function buildAtMentionText(entryPath: string, isDir: boolean, plainPaths = false): string {
+  return buildAtInsertText(entryPath, isDir, false, plainPaths).text + (isDir ? " " : "");
 }
 
 /** Closed file @mention scoped to one logical line or an inclusive line range. */
-export function buildFileLineMentionText(entryPath: string, startLine: number, endLine: number): string {
+export function buildFileLineMentionText(entryPath: string, startLine: number, endLine: number, plainPaths = false): string {
   const firstLine = Math.max(1, Math.min(startLine, endLine));
   const lastLine = Math.max(1, Math.max(startLine, endLine));
-  const pathMention = entryPath.includes(" ") ? `@"${entryPath}"` : `@${entryPath}`;
+  const pathMention = buildAtMentionText(entryPath, false, plainPaths).slice(0, -1);
   const lineSuffix = firstLine === lastLine ? `:${firstLine}` : `:${firstLine}-${lastLine}`;
   return `${pathMention}${lineSuffix} `;
 }
 
-export function buildFileAtMentionsText(entryPaths: string[]): string {
-  return entryPaths.map((entryPath) => buildAtMentionText(entryPath, false)).join("");
+export function buildFileAtMentionsText(entryPaths: string[], plainPaths = false): string {
+  return entryPaths.map((entryPath) => buildAtMentionText(entryPath, false, plainPaths)).join("");
 }

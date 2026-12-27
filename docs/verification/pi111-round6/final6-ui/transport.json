@@ -1,0 +1,48 @@
+[
+  {
+    "mode": "A",
+    "conn": "878-10",
+    "blocked": 88,
+    "at": 1798359616402,
+    "ms": 542.2972750000008,
+    "action": "drain",
+    "sum": 98532,
+    "frames": 0,
+    "bytes": 0,
+    "events": 90,
+    "chunks": 83
+  },
+  {
+    "mode": "B",
+    "conn": "878-12",
+    "blocked": 88,
+    "at": 1798359619666,
+    "ms": 1540.7612869999975,
+    "action": "destroy",
+    "sum": 8473913,
+    "cross": {
+      "id": 259,
+      "prev": 8375379,
+      "sum": 8424646
+    },
+    "first": 71,
+    "frames": 189,
+    "bytes": 9311435,
+    "events": 260,
+    "chunks": 253
+  },
+  {
+    "mode": "C",
+    "conn": "878-15",
+    "blocked": 88,
+    "at": 1798359624795,
+    "ms": 30000.576805999997,
+    "action": "destroy",
+    "sum": 0,
+    "first": 52,
+    "frames": 36,
+    "bytes": 1773576,
+    "events": 88,
+    "chunks": 81
+  }
+]

@@ -5,7 +5,7 @@ export interface AgentEventLike {
 
 type ContentEvent = { contentIndex: number };
 type PartialEvent = { partial?: unknown };
-type ToolCall = { id: string; name: string; arguments: Record<string, unknown> };
+type ToolCall = { id: string; name: string; arguments: unknown; argumentsError?: string };
 
 export type ClientAssistantMessageEvent =
   | ({ type: "start" } & PartialEvent)

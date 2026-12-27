@@ -1,0 +1,27 @@
+[
+  {
+    "id": "01a2b781-9f11-7755-8d86-521391836e43",
+    "records": 1,
+    "commands": [
+      "compact",
+      "abort_compaction",
+      "compact"
+    ]
+  },
+  {
+    "id": "01a2b781-bf07-7755-8d86-521c34a3404a",
+    "records": 1,
+    "commands": [
+      "compact",
+      "abort_compaction",
+      "compact"
+    ]
+  },
+  {
+    "id": "01a2b781-da75-7755-8d86-5226a869736a",
+    "records": 1,
+    "commands": [
+      "compact"
+    ]
+  }
+]

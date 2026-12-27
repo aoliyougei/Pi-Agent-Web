@@ -1,0 +1,10 @@
+queued {"at":1798375249892,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798375249304,"connected","",null,null,null],[1798375249385,"agent_start","1",null,null,null],[1798375249511,"queue_update","4",null,1,0],[1798375249836,"queue_update","5",null,1,1]],"errors":[]}
+1798375251598 captured 01a2b784-896e-7755-8d86-523f983472fa { status: 200, steer: 1, follow: 1 }
+1798375259071 before server 0 0 visible []
+1798375259094 delivered late
+1798375259882 post server 0 0 visible []
+post {"at":1798375260181,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798375251541,"connected","",null,null,null],[1798375252396,"queue_update","11",null,0,1],[1798375255389,"queue_update","19",null,0,0],[1798375258390,"agent_end","27",null,null,null],[1798375258392,"agent_settled","28",null,null,null],[1798375258398,"prompt_done","29",null,null,null]],"errors":[]}
+1798375262666 reloaded server 0 0 visible []
+settled {"at":1798375262762,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[],"errors":[]}
+ordered replies 3 idle and continuation 01a2b784-896e-7755-8d86-523f983472fa
+PASS queue 01a2b784-896e-7755-8d86-523f983472fa

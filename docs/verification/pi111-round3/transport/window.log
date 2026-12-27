@@ -1,0 +1,53 @@
+{
+  cursor: 31,
+  overlap: false,
+  first: 32,
+  last: 191,
+  count: 160,
+  bytes: 7871292,
+  drains: 80,
+  blocks: 80
+}
+{
+  cursor: 11,
+  overlap: false,
+  first: 12,
+  last: 191,
+  count: 180,
+  bytes: 8855192,
+  drains: 90,
+  blocks: 90
+}
+{
+  cursor: 11,
+  overlap: false,
+  first: 12,
+  last: 191,
+  count: 180,
+  bytes: 8855192,
+  drains: 90,
+  blocks: 90
+}
+{
+  cursor: 31,
+  overlap: false,
+  first: 32,
+  last: 191,
+  count: 160,
+  bytes: 7871292,
+  drains: 80,
+  blocks: 80
+}
+{
+  cursor: 11,
+  overlap: true,
+  first: 12,
+  last: 211,
+  count: 200,
+  bytes: 9839112,
+  drains: 100,
+  blocks: 100
+}
+{ snapshot: false, bytes: 8388653, drains: 1, blocks: 1 }
+{ snapshot: true, bytes: 8388680, drains: 1, blocks: 1 }
+PASS real HTTP: retained cursors, repeated drains, replay/live overlap, large single frame and snapshot

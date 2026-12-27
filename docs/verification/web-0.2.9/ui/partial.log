@@ -1,0 +1,10 @@
+1798366330633 start {"mode":"partial","id":"01a2b6fc-73c8-71c7-bbc6-ab65f51a0786"}
+1798366334599 queue {"steer":1,"follow":0,"visible":["QUEUED · 1"]}
+1798366334919 queue {"steer":1,"follow":1,"visible":["QUEUED · 2"]}
+1798366336865 captured {"kind":"state","status":200,"compact":false,"stream":true,"q":[1,1]}
+1798366337494 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798366337501 delivered "partial"
+1798366337941 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798366343747 queue {"steer":0,"follow":0,"visible":[]}
+1798366343806 settled [[1798366336725,"connected","",null,null,null],[1798366337282,"queue_update","13",null,0,1],[1798366340259,"queue_update","21",null,0,0],[1798366343263,"agent_end","29",null,null,null],[1798366343272,"agent_settled","30",false,null,null],[1798366343272,"prompt_done","31",null,null,null]]
+1798366344514 PASS {"mode":"partial","id":"01a2b6fc-73c8-71c7-bbc6-ab65f51a0786","errors":[]}

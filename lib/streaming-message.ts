@@ -1,5 +1,5 @@
 import type { ClientAssistantMessageEvent } from "./agent-event-wire";
-import { normalizeStreamingToolCalls } from "./normalize";
+import { normalizeStreamingToolCalls, normalizeToolCallBlock } from "./normalize";
 import type {
   AgentMessage,
   AssistantContentBlock,
@@ -14,7 +14,7 @@ export interface StreamingState {
 }
 
 export type StreamAction =
-  | { type: "start" }
+  | { type: "start"; restoring?: boolean }
   | { type: "snapshot"; message: AgentMessage }
   | { type: "delta"; event: ClientAssistantMessageEvent }
   | { type: "end" };
@@ -110,12 +110,8 @@ function applyDelta(
           : null
       ));
     case "toolcall_end":
-      return updateContentBlock(state, event.contentIndex, () => ({
-        type: "toolCall",
-        toolCallId: event.toolCall.id,
-        toolName: event.toolCall.name,
-        input: event.toolCall.arguments,
-      }));
+      return updateContentBlock(state, event.contentIndex, () =>
+        normalizeToolCallBlock({ ...event.toolCall, type: "toolCall" }));
     default:
       return state;
   }
@@ -127,6 +123,8 @@ export function streamReducer(
 ): StreamingState {
   switch (action.type) {
     case "start":
+      // The sidebar can attach SSE and receive a snapshot before the mount request finishes.
+      if (action.restoring && state.isStreaming) return state;
       return { isStreaming: true, streamingMessage: null };
     case "snapshot": {
       const message = normalizeStreamingToolCalls(action.message);

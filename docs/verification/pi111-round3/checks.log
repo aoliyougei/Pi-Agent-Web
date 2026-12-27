@@ -1,0 +1,70 @@
+Node 22.24.0 (Docker)
+R2 source baseline
+# tests 626
+# suites 9
+# pass 626
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19850.795895
+BASELINE_OK
+R3 RED
+not ok 2 - keeps enabled configuration surfaces inside the settings panel
+not ok 11 - restores the last settings section and falls back without a project
+# tests 14
+# pass 12
+# fail 2
+R3 GREEN focused
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 584.501574
+R3 GREEN full
+1..607
+# tests 626
+# suites 9
+# pass 626
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12823.685364
+R3 GREEN contract
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 160.21574
+R3 GREEN relay
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 564.425737
+        0 /tmp/types
+        0 /tmp/lint
+        0 total
+R3 final (after browser synchronization fix)
+1..607
+# tests 626
+# suites 9
+# pass 626
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17028.161055

@@ -1,0 +1,23 @@
+no preload pid 1189 session 01a2b2a9-cfeb-7761-a013-caa3d75ca2cf
+last frames 160 total bytes 7882652
+last frames 180 total bytes 8867972
+{"cursor":31,"status":200,"code":null,"count":160,"first":32,"last":191,"expected":191}
+{"cursor":11,"status":null,"code":"UND_ERR_SOCKET","count":0,"expected":191}
+{"cursor":11,"status":null,"code":"UND_ERR_SOCKET","count":0,"expected":191}
+{"cursor":31,"status":200,"code":null,"count":160,"first":32,"last":191,"expected":191}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: retained cursor did not replay or resync
+    at file:///tmp/joint/direct-replay.mjs:23:163
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

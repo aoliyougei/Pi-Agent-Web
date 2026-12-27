@@ -1,0 +1,3 @@
+roles [ 'system', 'user', 'assistant', 'toolResult', 'assistant' ] result tc-array true Invalid arguments for tool "meter": Tool arguments must be a JSON object
+argsError true delta 0
+PASS continuation

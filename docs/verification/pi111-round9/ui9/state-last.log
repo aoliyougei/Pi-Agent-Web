@@ -1,0 +1,8 @@
+2026-12-27T13:59:04.557Z session 01a2b7cc-2e0d-72a2-b796-0725476d5604 peer 01a2b7cc-2bfc-72a2-b796-07236a48f3c4
+resumed cursor 8 connected 2
+PASS Thinking delta joined once in flight
+resumed cursor 11 connected 3
+PASS tool delta joined once before execution
+PASS one execution, idle and followup {"cursors":[null,"8","11"],"ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38],"connected":3,"events":["connected","agent_start","message_start","message_end","message_start","message_end","message_start","thinking_start","thinking_delta","connected","thinking_delta","toolcall_start","toolcall_delta","connected","toolcall_delta","thinking_end","toolcall_end","message_end","tool_execution_start","tool_execution_end","message_start","message_end","message_start","text_start","text_delta","text_end","message_end","agent_end","agent_settled","prompt_done","agent_start","message_start","message_end","message_start","text_start","text_delta","text_end","message_end","agent_end","agent_settled","prompt_done"],"snapshots":0}
+SWITCH {"mode":"state-last","rendered":true,"log":[{"stateResponse":1798379948986},{"at":1798379949021,"markers":[false,false,false]},{"at":1798379950440,"markers":[true,true,false]},{"stateResponse":1798379951991},{"at":1798379952193,"markers":[true,true,true]}],"ids":[43,44,46],"inFlight":true,"at":1798379952249}
+PASS peer clean, final content once, idle, followup; cursors [ null, '8', '11', null ]

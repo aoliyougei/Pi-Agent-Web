@@ -38,6 +38,7 @@ test("usage honors server total independently of estimated parts and provider-to
         },
       });
       assert.ok(html.includes(`$${total.toFixed(4)}`));
+      assert.match(html, totalFromProvider ? /Provider-reported cost/ : /Estimated cost/);
       assert.doesNotMatch(html, /\$10\.0000/);
     }
   }

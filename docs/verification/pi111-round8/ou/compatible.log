@@ -1,0 +1,4 @@
+{"at":1798375088865,"mode":"compatible","step":"identity","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"pid":468}
+{"at":1798375091561,"mode":"compatible","step":"original visible","model":{"provider":"google-ai-ultra","modelId":"gemini-helium"},"label":"Phase 2 Echo","messages":5}
+{"at":1798375092236,"mode":"compatible","step":"answer","sid":"01a2b77d-34cd-7465-9c87-8df60e0eee65","pid":468,"calls":1,"other":0,"unchanged":false,"authUnchanged":true,"setModel":0,"commands":["get_tools","get_tools","prompt","get_state"]}
+{"at":1798375092236,"mode":"compatible","step":"PASS","errors":[]}

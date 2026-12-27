@@ -1,0 +1,3 @@
+config providers [ 'joint', 'openrouter' ]
+default { provider: 'joint', modelId: 'echo' } custom [ { id: 'echo', name: 'echo', provider: 'joint' } ] error? false
+PASS config seeded

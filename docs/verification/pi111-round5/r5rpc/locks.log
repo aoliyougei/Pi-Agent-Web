@@ -1,0 +1,7 @@
+RPC restart 297 -> 471
+CLI conflict 1 true
+RPC conflict via Web  409 application/json; charset=utf-8
+{"error":"Session is already owned by another CLI or RPC runtime","code":"session_locked","requestId":"f4a976d1-bfe3-47fc-8c04-c46c152a3f07"}
+RPC conflict via Web /events 409 application/json; charset=utf-8
+{"error":"Session is already owned by another CLI or RPC runtime","code":"session_locked","requestId":"4731df9a-f008-4c5b-8dde-a2903f5e2a93"}
+CLI released

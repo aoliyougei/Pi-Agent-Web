@@ -1,0 +1,32 @@
+B 01a2b696-12f0-70a9-8632-65047d24632a B 01a2b696-133d-70a9-8632-6506f73819bc
+blocked 81 {
+  connection: '878-12',
+  session: '01a2b696-12f0-70a9-8632-65047d24632a',
+  ms: 26382.753745,
+  at: 1798359619666,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798359619923
+before resume 253 {
+  connection: '878-12',
+  session: '01a2b696-12f0-70a9-8632-65047d24632a',
+  ms: 27923.515032,
+  at: 1798359621206,
+  kind: 'destroy',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  origin: [ 'fail:102', 'write:110', 'Object.send:151' ]
+} 88 witness 260
+estimated following bytes 8473913 elapsed ms 1540.7612869999975
+browser 260 253 [ [ 'connected', '' ], [ 'error', 71 ], [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 260 [ [ 'connected', '' ], [ 'error', 71 ], [ 'connected', '' ] ]

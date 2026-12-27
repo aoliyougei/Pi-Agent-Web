@@ -1,0 +1,14 @@
+new 01a2b297-fffc-74cb-beb4-c444e6c1bd0f [
+  'bash',
+  'edit',
+  'meter',
+  'new_tool',
+  'read',
+  'removed_tool',
+  'write'
+]
+roles [ 'system', 'user', 'assistant', 'toolResult', 'assistant' ] result tc-array true Invalid arguments for tool "meter": Tool arguments must be a JSON object
+
+Received arguments:
+[1,2] argsError true delta 0
+PASS continuation

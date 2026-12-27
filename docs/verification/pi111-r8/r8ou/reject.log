@@ -1,0 +1,11 @@
+{"at":1798378263490,"mode":"reject","step":"identity","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"pid":80}
+{"at":1798378266111,"mode":"reject","step":"original visible","model":{"provider":"google-ai-ultra","modelId":"gemini-helium"},"label":"gemini-helium","messages":3}
+{"at":1798378266129,"mode":"reject","step":"choices","count":1,"local":true}
+{"at":1798378266575,"mode":"reject","step":"reject","status":500,"code":"prompt_rejected","accepted":false,"original":true}
+{"at":1798378267101,"mode":"reject","step":"UI","visible":true,"restored":true,"busy":0,"unchanged":true,"model":{"id":"gemini-helium","provider":"google-ai-ultra"},"running":false,"streaming":false}
+{"at":1798378267122,"mode":"reject","step":"steer","status":400,"original":true}
+{"at":1798378267137,"mode":"reject","step":"follow_up","status":400,"original":true}
+{"at":1798378267152,"mode":"reject","step":"compact","status":400,"original":true}
+{"at":1798378267176,"mode":"reject","step":"auto-name","status":500,"original":true}
+{"at":1798378267179,"mode":"reject","step":"blocked","sid":"01a2b7b2-5dbd-7725-a80e-aa8124372887","pid":80,"calls":0,"other":0,"unchanged":true,"authUnchanged":true,"setModel":0,"commands":["prompt","get_state","steer","follow_up","compact"]}
+{"at":1798378267179,"mode":"reject","step":"PASS","errors":[]}

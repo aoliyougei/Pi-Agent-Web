@@ -1,0 +1,67 @@
+1798359517605 request compact 
+1798359517621 witness compaction_start undefined false
+1798359517778 request abort_compaction 
+1798359517796 response abort_compaction 200
+1798359517799 witness compaction_end true false
+1798359517800 response compact 200
+compact button 200 { cancelled: true }
+PASS cancel 0 reload false abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798359519076 request compact 
+1798359519091 witness compaction_start undefined false
+1798359519225 request abort_compaction 
+1798359519242 witness compaction_end true false
+1798359519246 response abort_compaction 200
+1798359519248 response compact 200
+compact /compact 200 { cancelled: true }
+PASS cancel 1 reload false abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798359520288 request compact 
+1798359520315 witness compaction_start undefined false
+1798359520468 request abort_compaction 
+1798359520487 response abort_compaction 200
+1798359520490 witness compaction_end true false
+1798359520490 response compact 200
+compact /compact keep details 200 { cancelled: true }
+PASS cancel 2 reload false abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798359521615 request compact 
+1798359521637 witness compaction_start undefined false
+1798359522723 request abort_compaction 
+1798359522738 witness compaction_end true false
+1798359522740 response abort_compaction 200
+PASS cancel 3 reload true abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+held 2
+1798359522859 request compact 
+1798359522881 response compact 500
+real failure 500 internal_error
+1798359522888 resume and wait
+1798359522892 witness compaction_start undefined false
+1798359522892 witness compaction_end false true
+1798359522903 exact wait ms 15
+observation {"exact":true,"atWait":{"http":false,"sse":true,"count":1},"visible":{"http":false,"sse":true,"count":1},"samples":[{"at":1798359521724,"kind":"dom","http":false,"sse":false,"count":0},{"at":1798359522739,"kind":"sse","type":"compaction_end","id":"260","aborted":true,"error":false},{"at":1798359522887,"kind":"dom","http":true,"sse":false,"count":1},{"at":1798359522902,"kind":"sse","type":"compaction_start","id":"261","error":false},{"at":1798359522902,"kind":"sse","type":"compaction_end","id":"262","aborted":false,"error":true},{"at":1798359522907,"kind":"dom","http":false,"sse":true,"count":1}],"beforeFailure":6,"afterFailure":6}
+1798359524609 request compact 
+1798359524628 witness compaction_start undefined false
+1798359524645 witness compaction_end false false
+1798359524652 response compact 200
+PASS normal button records 6 7
+1798359525992 request compact 
+1798359526016 witness compaction_start undefined false
+1798359526033 witness compaction_end false false
+1798359526037 response compact 200
+PASS normal /compact records 7 8
+1798359527404 request compact 
+1798359527426 witness compaction_start undefined false
+1798359527444 witness compaction_end false false
+1798359527453 response compact 200
+PASS normal /compact retain records 8 9
+PASS continuation

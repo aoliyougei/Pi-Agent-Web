@@ -808,7 +808,7 @@ function AssistantMessageView({
       }}>
         {message.usage && !isStreaming && (
           <div style={{ fontSize: 11, color: "var(--text-dim)" }}>
-            {formatUsage(message.usage)}
+            {formatUsage(message.usage, t(message.usage.cost?.totalFromProvider === true ? "session.providerCost" : "session.estimatedCost"))}
           </div>
         )}
         {textContent && !isStreaming && (
@@ -1698,13 +1698,13 @@ function formatUsage(usage: {
   cacheRead: number;
   cacheWrite: number;
   cost: { total: number };
-}): string {
+}, costLabel: string): string {
   const parts = [];
   if (usage.input) parts.push(`${usage.input.toLocaleString()} in`);
   if (usage.output) parts.push(`${usage.output.toLocaleString()} out`);
   if (usage.cacheRead) parts.push(`${usage.cacheRead.toLocaleString()} cache R`);
   if (usage.cacheWrite) parts.push(`${usage.cacheWrite.toLocaleString()} cache W`);
-  if (Number.isFinite(usage.cost?.total)) parts.push(`$${usage.cost.total.toFixed(4)}`);
+  if (Number.isFinite(usage.cost?.total)) parts.push(`${costLabel}: $${usage.cost.total.toFixed(4)}`);
   return parts.join(" · ");
 }
 

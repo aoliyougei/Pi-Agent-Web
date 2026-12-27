@@ -31,7 +31,8 @@ test("keeps enabled configuration surfaces inside the settings panel", () => {
   for (const component of ["ModelsConfig", "SkillsConfig", "PluginsConfig"]) {
     assert.match(panelSource, new RegExp(`<${component} embedded`));
   }
-  assert.doesNotMatch(panelSource, /id: "agents"|<AgentsConfig embedded/);
+  assert.match(panelSource, /id: "agents", label: t\("common\.agents"\), requiresProject: true/);
+  assert.match(panelSource, /cwd && sectionHost\("agents", <AgentsConfig embedded key=\{cwd\} cwd=\{cwd\} sessionId=\{sessionId\}[^>]*onReloaded=\{onSessionReloaded\}/);
 });
 
 test("restores the settings section and each list detail selection", async () => {

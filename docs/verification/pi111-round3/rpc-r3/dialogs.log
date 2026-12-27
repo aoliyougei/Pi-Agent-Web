@@ -1,0 +1,2 @@
+after restart { id: 'echo', provider: 'phase2' } off
+custom 1 2 true custom:x [

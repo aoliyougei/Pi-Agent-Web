@@ -1,0 +1,3 @@
+upstream -1 provider openrouter usage 0.014 false stats [ 0.014, 'estimated' ]
+upstream invalid provider openrouter usage 0.014 false stats [ 0.028, 'estimated' ]
+upstream 0 provider openrouter usage 0.1 true stats [ 0.128, 'mixed' ]

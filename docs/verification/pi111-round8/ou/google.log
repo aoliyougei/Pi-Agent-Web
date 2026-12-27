@@ -1,0 +1,3 @@
+{"at":1798375093417,"mode":"google","step":"identity","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"pid":468}
+{"at":1798375095734,"mode":"google","step":"temporary google API key","configured":[false,true,false]}
+{"at":1798375095735,"mode":"google","step":"PASS","errors":[]}

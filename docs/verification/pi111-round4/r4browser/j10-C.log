@@ -1,0 +1,32 @@
+C 01a2b579-8d51-7511-9c8d-ba42542045b7 B 01a2b579-8d9a-7511-9c8d-ba45aecddcad
+blocked 81 {
+  connection: '1686-25',
+  session: '01a2b579-8d51-7511-9c8d-ba42542045b7',
+  ms: 106891.001999,
+  at: 1798340973311,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798340973570
+before resume 81 {
+  connection: '1686-25',
+  session: '01a2b579-8d51-7511-9c8d-ba42542045b7',
+  ms: 136891.664672,
+  at: 1798341003312,
+  kind: 'destroy',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  origin: [ 'Timeout.fail:102' ]
+} 88 witness 88
+estimated following bytes 0 elapsed ms 30000.662673000013
+browser 88 81 [ [ 'connected', '' ], [ 'error', 65 ], [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 88 [ [ 'connected', '' ], [ 'error', 65 ], [ 'connected', '' ] ]

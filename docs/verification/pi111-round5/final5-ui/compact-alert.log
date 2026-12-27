@@ -1,0 +1,15 @@
+real failure 500 internal_error
+visible alert 2 internal true matchesEnd false fixture error false SSE error present true
+PASS error 0 3 3
+real failure 500 internal_error
+visible alert 2 internal true matchesEnd false fixture error false SSE error present true
+PASS error 1 3 3
+real failure 500 internal_error
+visible alert 2 internal true matchesEnd false fixture error false SSE error present true
+PASS error 2 3 3
+real failure 500 internal_error
+visible alert 2 internal true matchesEnd false fixture error false SSE error present true
+PASS error 3 3 3
+real failure 500 internal_error
+visible alert 2 internal true matchesEnd false fixture error false SSE error present true
+PASS error 4 3 3

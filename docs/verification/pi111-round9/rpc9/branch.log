@@ -1,0 +1,4 @@
+clone { leafId: 'd4b0230f' } false 01a2b7c1-d4e5-758a-983d-f0e6984432d3
+child /tmp/pi111-joint-iCOpma/project/.pi/sessions/2026-12-27T13-47-43-206Z_01a2b7c1-d4e5-758a-983d-f0e6984432d3.jsonl 7
+fork { entryId: 'ebe188f0' } false 01a2b7c1-d6bf-758a-983d-f0e94f252e83
+child /tmp/pi111-joint-iCOpma/project/.pi/sessions/2026-12-27T13-47-43-679Z_01a2b7c1-d6bf-758a-983d-f0e94f252e83.jsonl 5

@@ -1,0 +1,7 @@
+1798366225444 start {"id":"01a2b6fa-de8a-7743-8b75-898ebf0c7f6e","mode":"late"}
+1798366228433 captured {"status":200,"running":true,"compact":true,"streaming":false,"pending":false}
+1798366228696 ended {"compact":false,"streaming":false,"pending":false,"stop":0,"start":1,"trace":[[1798366228374,"connected","",null,false],[1798366228490,"compaction_end","1",false,false]],"errors":[]}
+1798366228703 delivered "late"
+1798366229444 post {"compact":false,"streaming":false,"pending":false,"stop":0,"start":1,"trace":[[1798366228374,"connected","",null,false],[1798366228490,"compaction_end","1",false,false]],"errors":[]}
+1798366230006 continuation true
+PASS late

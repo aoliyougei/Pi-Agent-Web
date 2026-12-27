@@ -1,0 +1,8 @@
+1798364788028 start {"mode":"late","a":"01a2b6e4-f32f-7205-bed4-6272ff947b93","b":"01a2b6e4-f241-7205-bed4-6270c6324528"}
+1798364795167 peer clean {"mode":"late"}
+1798364795551 captured {"status":200,"running":true,"streaming":true,"pending":true}
+1798364795744 settled before delivery {"stop":0,"sse":[[1798364795598,"text_delta","9"],[1798364795598,"text_end","10"],[1798364795598,"message_end","11"],[1798364795598,"agent_end","12"],[1798364795600,"agent_settled","13"],[1798364795604,"prompt_done","14"]]}
+1798364795758 delivered "late"
+1798364796455 post {"streaming":false,"pending":false,"stop":false,"errors":[],"events":[[1798364790891,"text_start","7"],[1798364790892,"text_delta","8"],[1798364795465,"connected",""],[1798364795466,"message_start",""],[1798364795598,"text_delta","9"],[1798364795598,"text_end","10"],[1798364795598,"message_end","11"],[1798364795598,"agent_end","12"],[1798364795600,"agent_settled","13"],[1798364795604,"prompt_done","14"]]}
+1798364797451 followup {"turn":2,"errors":[]}
+PASS late

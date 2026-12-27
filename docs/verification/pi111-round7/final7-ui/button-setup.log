@@ -1,0 +1,13 @@
+1798364506500 start {"mode":"button","id":"01a2b6e0-a1bc-70f3-919a-cb9049094d27"}
+1798364519738 failure {"events":[],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 11000ms exceeded.
+    at event (/tmp/joint/ordered.mjs:29:34)
+    at /tmp/joint/ordered.mjs:56:82 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

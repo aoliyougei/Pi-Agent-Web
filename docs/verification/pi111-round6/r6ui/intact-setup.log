@@ -1,0 +1,1 @@
+Error: timeout: async()=> (await fx('info')).rows.some(e=>e.side)

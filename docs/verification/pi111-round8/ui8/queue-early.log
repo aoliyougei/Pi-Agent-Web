@@ -1,0 +1,9 @@
+queued {"at":1798375232782,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798375232171,"connected","",null,null,null],[1798375232232,"agent_start","1",null,null,null],[1798375232333,"queue_update","4",null,1,0],[1798375232724,"queue_update","5",null,1,1]],"errors":[]}
+1798375234385 captured 01a2b784-44a9-7755-8d86-523c99912b1d { status: 200, steer: 1, follow: 1 }
+1798375234406 delivered early
+1798375242104 post server 0 0 visible []
+post {"at":1798375242135,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798375234306,"connected","",null,null,null],[1798375235235,"queue_update","11",null,0,1],[1798375238237,"queue_update","19",null,0,0],[1798375241238,"agent_end","27",null,null,null],[1798375241241,"agent_settled","28",null,null,null],[1798375241241,"prompt_done","29",null,null,null]],"errors":[]}
+1798375244506 reloaded server 0 0 visible []
+settled {"at":1798375244622,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[],"errors":[]}
+ordered replies 3 idle and continuation 01a2b784-44a9-7755-8d86-523c99912b1d
+PASS queue 01a2b784-44a9-7755-8d86-523c99912b1d

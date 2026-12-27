@@ -1,0 +1,4 @@
+clone { leafId: '8314ad4b' } false 01a2b690-a041-7738-8141-cf06765e4c6b
+child /tmp/pi111-joint-AjhmcL/project/.pi/sessions/2026-12-27T08-14-21-250Z_01a2b690-a041-7738-8141-cf06765e4c6b.jsonl 7
+fork { entryId: 'ebf7f2bc' } false 01a2b690-a145-7738-8141-cf084e8d860b
+child /tmp/pi111-joint-AjhmcL/project/.pi/sessions/2026-12-27T08-14-21-509Z_01a2b690-a145-7738-8141-cf084e8d860b.jsonl 5

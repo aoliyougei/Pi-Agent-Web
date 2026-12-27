@@ -1,0 +1,52 @@
+[
+  {
+    "scenario": "explicit",
+    "check": "active reconnect received reply and tools unchanged",
+    "tools": [
+      "new_tool",
+      "read"
+    ]
+  },
+  {
+    "scenario": "none",
+    "check": "active reconnect received reply and tools unchanged",
+    "tools": []
+  },
+  {
+    "check": "new composer preference",
+    "preference": "none",
+    "id": "01a2b5b6-4610-719d-a5fd-4b471ec9a78d",
+    "tools": []
+  },
+  {
+    "check": "new composer preference",
+    "preference": "default",
+    "id": "01a2b5b6-4cf1-719d-a5fd-4b48fb10d990",
+    "tools": [
+      "bash",
+      "edit",
+      "new_tool",
+      "read",
+      "removed_tool",
+      "write"
+    ]
+  },
+  {
+    "check": "before refresh",
+    "isCompacting": true,
+    "gate": {
+      "gated": true,
+      "waiting": 1,
+      "modelRequests": 6
+    }
+  },
+  {
+    "check": "after compaction refresh",
+    "observed": [
+      "connected",
+      "compaction_end"
+    ],
+    "compactionsBefore": 0,
+    "compactionsAfter": 1
+  }
+]

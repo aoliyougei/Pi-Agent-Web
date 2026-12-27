@@ -1,0 +1,109 @@
+v22.24.0
+base
+1..610
+# tests 629
+# suites 9
+# pass 629
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19896.414086
+BASE_OK
+red2
+not ok 21 - only current mount responses may restore the running stream
+  ---
+  duration_ms: 162.698545
+  type: 'test'
+  location: '/build/hooks/useAgentSession.test.mjs:341:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        connected: 1,
+    +   injected: 1,
+    -   injected: 0,
+        intermediate: 1,
+    +   newer: 1,
+    +   sdkOnly: 1,
+    +   settled: 1
+    -   newer: 0,
+    -   sdkOnly: 0,
+    -   settled: 0
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    connected: 1
+    intermediate: 1
+    settled: 0
+    sdkOnly: 0
+    injected: 0
+    newer: 0
+  actual:
+    connected: 1
+    intermediate: 1
+    settled: 1
+    sdkOnly: 1
+    injected: 1
+    newer: 1
+  operator: 'deepStrictEqual'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 31
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 597.277317
+target
+  ...
+1..54
+# tests 54
+# suites 0
+# pass 54
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1471.602995
+web
+  ...
+1..611
+# tests 630
+# suites 9
+# pass 630
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13824.84886
+contract
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 184.211536
+relay
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 468.325548
+eslint 32 PASS
+tsc --noEmit exit 0

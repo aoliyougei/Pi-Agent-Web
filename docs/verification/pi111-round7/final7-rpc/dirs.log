@@ -1,0 +1,11 @@
+global/A/B 4 10 5 B id 637d93a53d2c3b374fab6b646aacb380
+RPC restart 156 -> 258
+cold true echo off
+cold trace [
+  'sessions',
+  'get_state',
+  'set_auto_compaction',
+  'prompt',
+  'get_state',
+  'sessions'
+]

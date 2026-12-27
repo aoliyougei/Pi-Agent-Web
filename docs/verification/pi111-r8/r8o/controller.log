@@ -1,0 +1,8 @@
+{"at":"2026-12-27T13:30:49.463Z","pid":64,"version":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}}
+direct login 200 SSE Unknown provider, no URL; Google key and Vertex registered; OAuth anthropic,github-copilot,kimi-coding,meta,openai,openai-codex,openrouter,radius,xai
+positive control 01a2b7b2-5dbd-7725-a80e-aa8124372887 { calls: 1, other: 0 }
+{"at":"2026-12-27T13:30:52.666Z","pid":80,"version":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}}
+READY
+{"at":"2026-12-27T13:33:37.059Z","pid":159,"version":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}}
+{"at":"2026-12-27T13:33:42.709Z","pid":174,"version":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}}
+{"at":"2026-12-27T13:33:51.935Z","pid":193,"version":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}}

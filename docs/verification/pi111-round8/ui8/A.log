@@ -1,0 +1,21 @@
+A 01a2b77e-bacf-7595-ae98-7e7677cbc4b3 B 01a2b77e-bb34-7595-ae98-7e792d64a7cc
+blocked 81 {
+  connection: '993-8',
+  session: '01a2b77e-bacf-7595-ae98-7e7677cbc4b3',
+  ms: 16851.120681,
+  at: 1798374867030,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798374867304
+before resume 83 undefined 88 witness 90
+estimated following bytes 98532 elapsed ms not destroyed
+browser 90 83 [ [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 90 [ [ 'connected', '' ] ]

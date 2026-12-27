@@ -1,0 +1,10 @@
+1798375322000 start {"id":"01a2b785-af19-7755-8d86-5249482f9052","mode":"ready","behavior":"steer"}
+1798375325193 SSE headers 200
+1798375325223 POST "normal"
+1798375325259 HTTP {"k":"normal","status":200}
+1798375325294 action enabled true
+1798375325400 POST "steer"
+1798375325470 HTTP {"k":"steer","status":200}
+1798375325470 release {"order":["normal","steer"]}
+1798375331951 post {"sent":["first","second"],"errors":[],"originalRestored":false,"stop":0}
+PASS

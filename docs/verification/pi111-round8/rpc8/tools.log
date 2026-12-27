@@ -1,0 +1,8 @@
+tools 01a2b771-b0e8-7572-8d91-fd7d5ad51ac3 [ 'meter', 'new_tool', 'read', 'removed_tool' ]
+{"scenario":"badjson","delta":0,"callId":"tc-badjson","id":"tc-badjson","argumentsError":true,"failed":true,"stop":"stop"}
+{"scenario":"badschema","delta":0,"callId":"tc-badschema","id":"tc-badschema","argumentsError":false,"failed":true,"stop":"stop"}
+{"scenario":"validmeter","delta":1,"callId":"tc-validmeter","id":"tc-validmeter","argumentsError":false,"failed":false,"stop":"stop"}
+{"scenario":"readat","delta":0,"callId":"tc-readat","id":"tc-readat","argumentsError":false,"failed":false,"stop":"stop","marker":"AT"}
+{"scenario":"readplain","delta":0,"callId":"tc-readplain","id":"tc-readplain","argumentsError":false,"failed":false,"stop":"stop","marker":"PLAIN"}
+{"scenario":"readspace","delta":0,"callId":"tc-readspace","id":"tc-readspace","argumentsError":false,"failed":false,"stop":"stop","marker":"WIDE"}
+{"scenario":"readnormal","delta":0,"callId":"tc-readnormal","id":"tc-readnormal","argumentsError":false,"failed":false,"stop":"stop","marker":"ASCII"}

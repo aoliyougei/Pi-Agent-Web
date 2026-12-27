@@ -1,0 +1,239 @@
+TAP version 13
+# Subtest: a pending session snapshot restores only fields not superseded by live events
+not ok 1 - a pending session snapshot restores only fields not superseded by live events
+  ---
+  duration_ms: 99.372948
+  type: 'test'
+  location: '/build/hooks/useAgentSession.fields.test.mjs:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    ... Skipped lines
+    
+      {
+        both: {
+    +     compact: [
+    +       true
+    +     ],
+    +     queue: [
+    +       {
+    +         followUp: [
+    +           'next'
+    +         ],
+    +         steering: [
+    +           'first'
+    +         ]
+    +       },
+    +       {
+    +         followUp: [
+    +           'next'
+    +         ],
+    +         steering: [
+    +           'first'
+    +         ]
+    +       }
+    +     ]
+    -     compact: [],
+    -     queue: []
+        },
+        consumed: {
+          compact: [
+            true
+          ],
+    +     queue: [
+    +       {
+    +         followUp: [
+    +           'next'
+    +         ],
+    +         steering: [
+    +           'first'
+    +         ]
+    +       },
+    +       {
+    +         followUp: [
+    +           'next'
+    +         ],
+    +         steering: [
+    +           'first'
+    +         ]
+    +       }
+    +     ]
+    -     queue: []
+        },
+        current: {
+          compact: [
+            true
+          ],
+    ...
+            },
+    +       {
+    +         followUp: [
+    +           'next'
+    +         ],
+    +         steering: [
+    +           'first'
+    +         ]
+    +       }
+          ]
+        },
+        dormant: {
+          compact: [],
+    +     queue: [
+    +       {
+    +         followUp: [],
+    +         steering: []
+    +       }
+    +     ]
+    -     queue: []
+        },
+        finished: {
+    +     compact: [
+    +       true
+    +     ],
+    -     compact: [],
+          queue: [
+            {
+              followUp: [
+                'next'
+              ],
+    ...
+            },
+    +       {
+    +         followUp: [
+    +           'next'
+    +         ],
+    +         steering: [
+    +           'first'
+    +         ]
+    +       }
+          ]
+        },
+        newer: {
+    +     compact: [
+    +       false
+    +     ],
+    +     queue: [
+    +       {
+    +         followUp: [],
+    +         steering: []
+    +       },
+    +       {
+    +         followUp: [],
+    +         steering: []
+    +       }
+    +     ]
+    -     compact: [],
+    -     queue: []
+        }
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    current:
+      compact:
+        0: true
+      queue:
+        0:
+          steering:
+            0: 'first'
+          followUp:
+            0: 'next'
+    finished:
+      compact:
+      queue:
+        0: <Circular>
+    consumed:
+      compact:
+        0: true
+      queue:
+    both:
+      compact:
+      queue:
+    newer:
+      compact:
+      queue:
+    dormant:
+      compact:
+      queue:
+  actual:
+    current:
+      compact:
+        0: true
+      queue:
+        0:
+          steering:
+            0: 'first'
+          followUp:
+            0: 'next'
+        1:
+          steering: <Circular>
+          followUp: <Circular>
+    finished:
+      compact:
+        0: true
+      queue:
+        0:
+          steering:
+            0: 'first'
+          followUp:
+            0: 'next'
+        1:
+          steering: <Circular>
+          followUp: <Circular>
+    consumed:
+      compact:
+        0: true
+      queue:
+        0:
+          steering:
+            0: 'first'
+          followUp:
+            0: 'next'
+        1:
+          steering: <Circular>
+          followUp: <Circular>
+    both:
+      compact:
+        0: true
+      queue:
+        0:
+          steering:
+            0: 'first'
+          followUp:
+            0: 'next'
+        1:
+          steering: <Circular>
+          followUp: <Circular>
+    newer:
+      compact:
+        0: false
+      queue:
+        0:
+          steering:
+          followUp:
+        1:
+          steering: <Circular>
+          followUp: <Circular>
+    dormant:
+      compact:
+      queue:
+        0:
+          steering:
+          followUp:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///build/hooks/useAgentSession.fields.test.mjs:58:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 400.334566

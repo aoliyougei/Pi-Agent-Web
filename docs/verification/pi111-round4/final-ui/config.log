@@ -1,0 +1,1 @@
+PASS real PUT [ 'echo', 'local-img', 'local-dec' ] all overrides and costs unchanged

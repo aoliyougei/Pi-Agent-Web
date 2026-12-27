@@ -1,0 +1,16 @@
+reserved 01a2b65e-d0a5-73f0-80f4-84e59d144b78 [ 'Agent' ] legacy marker true
+settings GET 200 false observed PUTs 0
+UI PUT 200 true manual reload offered
+UI reload 200 1
+reserved 01a2b65e-d0a5-73f0-80f4-84e59d144b78 [ 'Agent', 'get_subagent_result', 'steer_subagent' ] legacy marker false
+reserved 01a2b65e-dfe5-73f0-80f4-84e75e759f83 [ 'Agent', 'get_subagent_result', 'steer_subagent' ] legacy marker false
+Chat only empty; PID 505 -> 527
+reserved 01a2b65e-d0a5-73f0-80f4-84e59d144b78 [ 'Agent', 'get_subagent_result', 'steer_subagent' ] legacy marker false
+settings GET 200 true observed PUTs 1
+settings GET 200 true observed PUTs 1
+UI PUT 200 false manual reload offered
+in-flight child completed 01a2b65e-f428-7018-9f34-8d199881728e parent 01a2b65e-d0a5-73f0-80f4-84e59d144b78
+UI reload 200 2
+reserved 01a2b65e-d0a5-73f0-80f4-84e59d144b78 [ 'Agent' ] legacy marker true
+settings GET 200 false observed PUTs 2
+PASS stale call rejected; child visible and readable after reload; two UI PUTs and two manual reloads; legacy true

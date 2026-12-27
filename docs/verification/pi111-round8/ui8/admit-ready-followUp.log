@@ -1,0 +1,10 @@
+1798375333606 start {"id":"01a2b785-dc7d-7755-8d86-524b8e548354","mode":"ready","behavior":"followUp"}
+1798375336570 SSE headers 200
+1798375336602 POST "normal"
+1798375336633 HTTP {"k":"normal","status":200}
+1798375336663 action enabled true
+1798375336744 POST "followUp"
+1798375336775 HTTP {"k":"followUp","status":200}
+1798375336775 release {"order":["normal","followUp"]}
+1798375343346 post {"sent":["first","second"],"errors":[],"originalRestored":false,"stop":0}
+PASS

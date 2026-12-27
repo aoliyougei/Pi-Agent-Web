@@ -1,0 +1,12 @@
+usage [ 0.75, 'mixed' ]
+costs [ 0.5, 'mixed' ]
+explicit [ 0, 'estimated' ]
+openrouter 01a2b65d-e401-75c6-95ea-6f6837955841
+{"scenario":"bill","argumentsError":false,"cost":0.125,"fromProvider":true,"pair":[0.125,"provider"],"stop":"stop"}
+{"scenario":"zero","argumentsError":false,"cost":0,"fromProvider":true,"pair":[0.125,"provider"],"stop":"stop"}
+{"scenario":"byok","argumentsError":false,"cost":0.7999999999999999,"fromProvider":true,"pair":[0.9249999999999999,"provider"],"stop":"stop"}
+{"scenario":"nulltotal","argumentsError":false,"cost":0.9999999999999999,"fromProvider":true,"pair":[1.9249999999999998,"provider"],"stop":"stop"}
+{"scenario":"omitted","argumentsError":false,"cost":0.014,"fromProvider":false,"pair":[1.9389999999999998,"mixed"],"stop":"stop"}
+{"scenario":"incomplete","argumentsError":false,"cost":0.014,"fromProvider":false,"pair":[1.9529999999999998,"mixed"],"stop":"stop"}
+{"scenario":"negative","argumentsError":false,"cost":0.014,"fromProvider":false,"pair":[1.9669999999999999,"mixed"],"stop":"stop"}
+{"scenario":"badnum","argumentsError":false,"cost":0.014,"fromProvider":false,"pair":[1.9809999999999999,"mixed"],"stop":"stop"}

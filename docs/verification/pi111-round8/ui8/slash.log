@@ -1,0 +1,6 @@
+1798375064137 start {"mode":"slash","id":"01a2b781-bf07-7755-8d86-521c34a3404a"}
+1798375067928 captured {"kind":"compact","status":200,"cancelled":true}
+1798375068211 delivered "slash"
+1798375068660 post {"rpc":true,"stop":1,"start":0}
+1798375069037 settled [[1798375067210,"connected","",null,null,null],[1798375067286,"agent_start","1",null,null,null],[1798375067295,"agent_end","9",null,null,null],[1798375067296,"agent_settled","10",false,null,null],[1798375067297,"prompt_done","11",null,null,null],[1798375067736,"compaction_start","12",null,null,null],[1798375067915,"compaction_end","13",true,null,null],[1798375068118,"compaction_start","14",null,null,null],[1798375068677,"compaction_end","15",false,null,null]]
+1798375069418 PASS {"mode":"slash","id":"01a2b781-bf07-7755-8d86-521c34a3404a","errors":[]}

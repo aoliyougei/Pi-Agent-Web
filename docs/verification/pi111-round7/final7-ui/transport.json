@@ -1,0 +1,45 @@
+[
+  {
+    "m": "A",
+    "conn": "710-10",
+    "block": 88,
+    "end": "drain",
+    "ms": 540.938083999994,
+    "following": 98532,
+    "replay": 0,
+    "bytes": 0,
+    "ids": 90,
+    "markers": 83
+  },
+  {
+    "m": "B",
+    "conn": "710-12",
+    "block": 75,
+    "end": "destroy",
+    "ms": 1533.4567559999996,
+    "following": 8523167,
+    "cross": [
+      246,
+      8375366,
+      8424633
+    ],
+    "cursor": 73,
+    "replay": 175,
+    "bytes": 8621699,
+    "ids": 248,
+    "markers": 241
+  },
+  {
+    "m": "C",
+    "conn": "710-15",
+    "block": 88,
+    "end": "destroy",
+    "ms": 30000.584035,
+    "following": 0,
+    "cursor": 73,
+    "replay": 15,
+    "bytes": 738990,
+    "ids": 88,
+    "markers": 81
+  }
+]

@@ -1,0 +1,28 @@
+queued {"at":1798359996170,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798359995768,"connected","",null,null,null],[1798359996000,"agent_start","1",null,null,null],[1798359996000,"queue_update","4",null,1,0],[1798359996117,"queue_update","5",null,1,1]],"errors":[]}
+1798359997478 captured 01a2b69b-ca8f-7105-b5e1-a937320e5248 { status: 200, steer: 1, follow: 1 }
+1798360003917 before server 0 0 visible []
+1798360003944 delivered late
+1798360004835 post server 0 0 visible [ 'QUEUED · 2' ]
+post {"at":1798360004859,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798359997384,"connected","",null,null,null],[1798359998380,"queue_update","11",null,0,1],[1798360000782,"queue_update","19",null,0,0],[1798360003184,"agent_end","27",null,null,null],[1798360003186,"agent_settled","28",null,null,null],[1798360003192,"prompt_done","29",null,null,null]],"errors":[]}
+1798360006709 reloaded server 0 0 visible []
+settled {"at":1798360006797,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[],"errors":[]}
+ordered replies 3 idle and continuation 01a2b69b-ca8f-7105-b5e1-a937320e5248
+failure {"at":1798360007166,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798360006926,"connected","",null,null,null],[1798360006973,"agent_start","30",null,null,null],[1798360006974,"agent_end","38",null,null,null],[1798360006976,"agent_settled","39",null,null,null],[1798360006976,"prompt_done","40",null,null,null]],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: settled queue must stay empty
+
+true !== false
+
+    at file:///tmp/stages.mjs:68:227 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

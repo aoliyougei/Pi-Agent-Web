@@ -1,0 +1,25 @@
+compact button 200 { cancelled: true }
+PASS cancel 0 reload false abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+compact /compact 200 { cancelled: true }
+PASS cancel 1 reload false abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+compact /compact keep details 200 { cancelled: true }
+PASS cancel 2 reload false abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+PASS cancel 3 reload true abort [ 200, null ] records 6 6 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+real failure 500 internal_error
+diagnosis {"exact":true,"changes":[{"at":1798358672974,"http":false,"sse":false,"fixture":false},{"at":1798358673030,"http":false,"sse":true,"fixture":true},{"at":1798358673041,"http":true,"sse":false,"fixture":false}],"visible":{"http":true,"sse":false,"fixture":false},"end":true}
+PASS normal button records 6 7
+PASS normal /compact records 7 8
+PASS normal /compact retain records 8 9
+PASS continuation

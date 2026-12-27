@@ -1,0 +1,8 @@
+{"at":1798379851593,"mode":"switch","behavior":"followUp","step":"start","id":"01a2b7ca-cc48-72a2-b796-0711cf3346d2","peer":"01a2b7ca-cb9b-72a2-b796-070f0b7dcbe3","browser":"159.0.8154.58"}
+{"at":1798379854341,"mode":"switch","behavior":"followUp","step":"POST","k":"normal"}
+{"at":1798379854553,"mode":"switch","behavior":"followUp","step":"guarded","order":["normal"],"disabled":true,"retained":true,"calls":0}
+{"at":1798379855820,"mode":"switch","behavior":"followUp","step":"guarded","order":["normal"],"disabled":true,"retained":true,"calls":0}
+{"at":1798379855832,"mode":"switch","behavior":"followUp","step":"HTTP","k":"normal","status":200}
+{"at":1798379856230,"mode":"switch","behavior":"followUp","step":"POST","k":"followUp"}
+{"at":1798379856306,"mode":"switch","behavior":"followUp","step":"HTTP","k":"followUp","status":200}
+{"at":1798379856732,"mode":"switch","behavior":"followUp","step":"PASS","id":"01a2b7ca-cc48-72a2-b796-0711cf3346d2","peer":"01a2b7ca-cb9b-72a2-b796-070f0b7dcbe3","order":["normal","followUp"],"postTimes":[1798379850888,1798379854376,1798379856251],"results":[200,200],"calls":3,"history":2,"answers":2,"stop":0,"errors":[]}

@@ -1,0 +1,124 @@
+[
+  {
+    "conn": "883-8",
+    "cursor": 0,
+    "side": false,
+    "count": 90,
+    "first": 1,
+    "last": 90,
+    "bytes": 4093508,
+    "failedWrite": 90,
+    "ms": null
+  },
+  {
+    "conn": "883-10",
+    "cursor": 0,
+    "side": false,
+    "count": 75,
+    "first": 1,
+    "last": 75,
+    "bytes": 3354518,
+    "failedWrite": 75,
+    "destroy": [
+      "fail:102",
+      "write:110",
+      "Object.send:151"
+    ],
+    "ms": 1460.0036069999987
+  },
+  {
+    "conn": "883-11",
+    "cursor": 50,
+    "side": false,
+    "count": 198,
+    "first": 51,
+    "last": 248,
+    "bytes": 9754817,
+    "failedWrite": 248,
+    "ms": null
+  },
+  {
+    "conn": "883-13",
+    "cursor": 0,
+    "side": false,
+    "count": 88,
+    "first": 1,
+    "last": 88,
+    "bytes": 3994976,
+    "failedWrite": 88,
+    "destroy": [
+      "Timeout.fail:102"
+    ],
+    "ms": 30000.639723
+  },
+  {
+    "conn": "883-14",
+    "cursor": 51,
+    "side": false,
+    "count": 37,
+    "first": 52,
+    "last": 88,
+    "bytes": 1822842,
+    "failedWrite": 87,
+    "ms": null
+  },
+  {
+    "conn": "883-23",
+    "cursor": 0,
+    "side": true,
+    "count": 242,
+    "first": 1,
+    "last": 242,
+    "bytes": 23031233,
+    "failedWrite": 242,
+    "destroy": [
+      "fail:102",
+      "write:110",
+      "Object.send:151"
+    ],
+    "ms": 158.43224900000496
+  },
+  {
+    "conn": "883-24",
+    "cursor": 0,
+    "side": false,
+    "count": 69,
+    "first": 1,
+    "last": 69,
+    "bytes": 3055656,
+    "failedWrite": 69,
+    "destroy": [
+      "fail:102",
+      "write:110",
+      "Object.send:151"
+    ],
+    "ms": 2194.0657229999924
+  },
+  {
+    "conn": "883-25",
+    "cursor": 30,
+    "side": false,
+    "count": 212,
+    "first": 31,
+    "last": 242,
+    "bytes": 21896951,
+    "failedWrite": 242,
+    "destroy": [
+      "fail:102",
+      "write:110",
+      "Object.send:151"
+    ],
+    "ms": 156.24585399999341
+  },
+  {
+    "conn": "883-26",
+    "cursor": 241,
+    "side": false,
+    "count": 5,
+    "first": 242,
+    "last": 246,
+    "bytes": 23003826,
+    "failedWrite": 243,
+    "ms": null
+  }
+]

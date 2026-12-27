@@ -1,0 +1,27 @@
+[
+  {
+    "id": "01a2b6fa-fa6b-7743-8b75-8995000e3260",
+    "calls": [
+      "compact",
+      "abort_compaction",
+      "compact"
+    ],
+    "records": 1
+  },
+  {
+    "id": "01a2b6fb-127e-7743-8b75-899fd440ce98",
+    "calls": [
+      "compact",
+      "abort_compaction",
+      "compact"
+    ],
+    "records": 1
+  },
+  {
+    "id": "01a2b6fb-28a3-7743-8b75-89a9d7c76dcd",
+    "calls": [
+      "compact"
+    ],
+    "records": 1
+  }
+]

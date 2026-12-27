@@ -1,0 +1,8 @@
+1798358299810 start {"mode":"late","a":"01a2b681-f3d9-7216-be98-821de0b867b6","b":"01a2b681-f324-7216-be98-821a0c8807fa"}
+1798358305537 peer clean {"mode":"late"}
+1798358305880 captured {"status":200,"running":true,"streaming":true,"pending":true,"cdp":true}
+1798358306087 settled before delivery {"stop":0,"sse":[[1798358305900,"text_delta","9"],[1798358305900,"text_end","10"],[1798358305900,"message_end","11"],[1798358305900,"agent_end","12"],[1798358305902,"agent_settled","13"],[1798358305906,"prompt_done","14"]]}
+1798358306121 delivered "late"
+1798358306772 post {"streaming":false,"pending":false,"stop":false,"errors":[],"events":[[1798358301569,"text_start","7"],[1798358301570,"text_delta","8"],[1798358305754,"connected",""],[1798358305754,"message_start",""],[1798358305900,"text_delta","9"],[1798358305900,"text_end","10"],[1798358305900,"message_end","11"],[1798358305900,"agent_end","12"],[1798358305902,"agent_settled","13"],[1798358305906,"prompt_done","14"]]}
+1798358307103 followup {"turn":2,"errors":[]}
+PASS late

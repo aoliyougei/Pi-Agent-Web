@@ -1,0 +1,25 @@
+compact button 200 { cancelled: true }
+PASS cancel 0 reload false abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+compact /compact 200 { cancelled: true }
+PASS cancel 1 reload false abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+compact /compact keep details 200 { cancelled: true }
+PASS cancel 2 reload false abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+PASS cancel 3 reload true abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+real failure 500 internal_error
+visible alert 2 internal true matchesEnd false fixture error false SSE error present true
+PASS normal button records 0 1
+PASS normal /compact records 1 2
+PASS normal /compact retain records 2 3
+PASS continuation

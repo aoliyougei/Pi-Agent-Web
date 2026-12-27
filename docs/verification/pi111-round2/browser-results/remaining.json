@@ -1,0 +1,59 @@
+[
+  {
+    "scenario": "explicit",
+    "check": "active reconnect received reply and tools unchanged",
+    "tools": [
+      "new_tool",
+      "read"
+    ]
+  },
+  {
+    "scenario": "none",
+    "check": "active reconnect received reply and tools unchanged",
+    "tools": []
+  },
+  {
+    "check": "new composer preference",
+    "preference": "none",
+    "id": "01a2b296-6277-76ce-9eee-c1ecc77bdbb6",
+    "tools": []
+  },
+  {
+    "check": "new composer preference",
+    "preference": "default",
+    "id": "01a2b296-69db-76ce-9eee-c1ef7f7b11e5",
+    "tools": [
+      "bash",
+      "edit",
+      "new_tool",
+      "read",
+      "removed_tool",
+      "write"
+    ]
+  },
+  {
+    "at": 1798292533421,
+    "scenario": "explicit",
+    "method": "POST",
+    "url": "/api/agent/01a2b295-c927-7391-afc1-8c6bef21648e",
+    "type": "compact"
+  },
+  {
+    "check": "before refresh",
+    "isCompacting": true,
+    "gate": {
+      "gated": true,
+      "waiting": 1,
+      "modelRequests": 6
+    }
+  },
+  {
+    "check": "after compaction refresh",
+    "observed": [
+      "connected",
+      "compaction_end"
+    ],
+    "compactionsBefore": 0,
+    "compactionsAfter": 1
+  }
+]

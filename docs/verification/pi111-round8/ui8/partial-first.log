@@ -1,0 +1,16 @@
+1798375092976 start {"mode":"partial","id":"01a2b782-2bcc-7755-8d86-523147ff00cc"}
+1798375107450 failure {"events":[[1798375096557,"connected","",null,null,null],[1798375099544,"agent_end","6",null,null,null],[1798375099547,"agent_settled","7",false,null,null]],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 11000ms exceeded.
+Call log:
+  - waiting for getByText(/^Queued · \d+$/i) to be visible
+
+    at queued (/tmp/joint/ordered.mjs:45:20)
+    at /tmp/joint/ordered.mjs:82:46 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

@@ -1,0 +1,12 @@
+{"at":1798374959731,"mode":"empty","step":"identity","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"pid":397}
+{"at":1798374960051,"mode":"empty","step":"cold detail and SSE without LIST","requests":["/internal/v1/version","/internal/v1/api/cwd/validate","/internal/v1/api/sessions/01a2b77d-34cd-7465-9c87-8df60e0eee65","/internal/v1/api/agent/01a2b77d-34cd-7465-9c87-8df60e0eee65/events"],"model":{"provider":"google-ai-ultra","modelId":"gemini-helium"}}
+{"at":1798374962956,"mode":"empty","step":"original visible","model":{"provider":"google-ai-ultra","modelId":"gemini-helium"},"messages":3}
+{"at":1798374963007,"mode":"empty","step":"choices","count":0,"local":false}
+{"at":1798374963555,"mode":"empty","step":"reject","code":"prompt_rejected","accepted":false,"original":true}
+{"at":1798374964153,"mode":"empty","step":"UI","visible":true,"restored":true,"busy":0,"unchanged":true,"model":{"id":"gemini-helium","provider":"google-ai-ultra"},"running":false,"streaming":false}
+{"at":1798374964174,"mode":"empty","step":"steer","status":400,"original":true}
+{"at":1798374964191,"mode":"empty","step":"follow_up","status":400,"original":true}
+{"at":1798374964207,"mode":"empty","step":"compact","status":400,"original":true}
+{"at":1798374964227,"mode":"empty","step":"auto-name","status":500,"original":true}
+{"at":1798374964230,"mode":"empty","step":"blocked","sid":"01a2b77d-34cd-7465-9c87-8df60e0eee65","pid":397,"calls":0,"other":0,"unchanged":true,"authUnchanged":true,"setModel":0,"commands":["get_tools","prompt","get_state","steer","follow_up","compact"]}
+{"at":1798374964231,"mode":"empty","step":"PASS","errors":[]}

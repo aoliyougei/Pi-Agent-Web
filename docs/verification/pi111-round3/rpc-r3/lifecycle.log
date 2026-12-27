@@ -1,0 +1,16 @@
+restart 735
+PASS persisted and masked 600
+restart 755
+PASS removal persisted
+PASS Chat only after restart
+restart 768
+settings { enabled: true } effective true direct RPC 200 [
+  'read',           'bash',
+  'powershell',     'edit',
+  'write',          'grep',
+  'find',           'ls',
+  'meter',          'removed_tool',
+  'new_tool',       'inactive_tool',
+  'Agent',          'get_subagent_result',
+  'steer_subagent'
+]

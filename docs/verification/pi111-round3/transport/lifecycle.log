@@ -1,0 +1,37 @@
+PASS same-session and other-session HTTP peers while slow replay is suspended
+{
+  reason: 'overflow',
+  last: 41,
+  blockedMs: 384.65,
+  destroys: 1,
+  lateWrites: 0
+}
+{
+  reason: 'disconnect',
+  last: 41,
+  blockedMs: 217.73,
+  destroys: 0,
+  lateWrites: 0
+}
+{
+  reason: 'replace',
+  last: 41,
+  blockedMs: 218.34,
+  destroys: 1,
+  lateWrites: 0
+}
+{
+  reason: 'shutdown',
+  last: 41,
+  blockedMs: 216.53,
+  destroys: 1,
+  lateWrites: 0
+}
+{
+  reason: 'timeout',
+  last: 41,
+  blockedMs: 30000.63,
+  destroys: 1,
+  lateWrites: 0
+}
+PASS installed replay: bounded live queue, disconnect, runtime replacement, shutdown and actual drain timeout

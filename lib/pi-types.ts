@@ -21,6 +21,7 @@ export interface SessionStatsInfo {
     total: number;
   };
   cost: number;
+  costSource?: import("./types").CostSource;
   contextUsage?: ContextUsage;
   totalActiveMs?: number;
 }

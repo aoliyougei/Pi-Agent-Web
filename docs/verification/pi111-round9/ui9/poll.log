@@ -1,0 +1,8 @@
+1798379762439 start {"mode":"poll","id":"01a2b7c9-6dfb-72a2-b796-06fa301950d9"}
+1798379780392 captured {"kind":"read","status":200,"compact":false,"stream":true,"q":[0,0]}
+1798379780689 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798379780695 delivered "poll"
+1798379781100 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798379781505 queue {"steer":0,"follow":0,"visible":[]}
+1798379781537 settled [[1798379765451,"connected","",null,null,null],[1798379765513,"agent_start","1",null,null,null],[1798379780606,"queue_update","4",null,0,1],[1798379781123,"queue_update","10",null,0,0],[1798379781139,"agent_end","18",null,null,null],[1798379781142,"agent_settled","19",false,null,null],[1798379781142,"prompt_done","20",null,null,null]]
+1798379782059 PASS {"mode":"poll","id":"01a2b7c9-6dfb-72a2-b796-06fa301950d9","errors":[]}

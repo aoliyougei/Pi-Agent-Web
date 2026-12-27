@@ -1,0 +1,33 @@
+restart 1642
+PASS persisted and masked 600
+restart 1655
+PASS removal persisted
+PASS Chat only after restart
+restart 1668
+settings { enabled: true } effective false direct RPC 200 [
+  'read',       'bash',
+  'powershell', 'edit',
+  'write',      'grep',
+  'find',       'ls',
+  'meter',      'removed_tool',
+  'new_tool',   'inactive_tool'
+]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(list.includes('Agent'))
+
+    at file:///tmp/joint/lifecycle.mjs:17:788
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

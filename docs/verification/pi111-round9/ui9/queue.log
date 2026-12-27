@@ -1,0 +1,5 @@
+queued {"at":1798379861895,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798379861161,"connected","",null,null,null],[1798379861272,"agent_start","1",null,null,null],[1798379861694,"queue_update","4",null,1,0],[1798379861831,"queue_update","5",null,1,1]],"errors":[]}
+reload {"at":1798379863897,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798379863641,"connected","",null,null,null]],"errors":[]}
+settled {"at":1798379870984,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798379863641,"connected","",null,null,null],[1798379864528,"queue_update","11",null,0,1],[1798379867528,"queue_update","19",null,0,0],[1798379870531,"agent_end","27",null,null,null],[1798379870533,"agent_settled","28",null,null,null],[1798379870533,"prompt_done","29",null,null,null]],"errors":[]}
+ordered replies 3 idle and continuation 01a2b7ca-e7f8-72a2-b796-071239135db8
+PASS queue 01a2b7ca-e7f8-72a2-b796-071239135db8

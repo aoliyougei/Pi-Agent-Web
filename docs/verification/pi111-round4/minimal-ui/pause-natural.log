@@ -1,0 +1,6 @@
+2026-12-27T04:52:14.557Z session 01a2b5d7-9042-710d-b854-09125bc08e82 peer 01a2b5d7-8f5f-710d-b854-0910c5b6be8c
+SWITCH {"mode":"natural","rendered":false,"log":[{"at":1798347138850,"markers":[false,false,false]},{"at":1798347138980,"markers":[true,true,false]},{"stateResponse":1798347139039},{"at":1798347139050,"markers":[false,false,false]}],"ids":[7,8,10],"inFlight":true,"at":1798347144217}
+PASS peer clean, final content once, idle, followup; cursors [ null, null ]
+DIAGNOSTIC 5 [] {"cursors":[null,null],"ids":[1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],"connected":2,"events":["connected","agent_start","message_start","message_end","message_start","message_end","message_start","text_start","text_delta","connected","message_start","text_delta","text_end","message_end","agent_end","agent_settled","prompt_done","agent_start","message_start","message_end","message_start","text_start","text_delta","text_end","message_end","agent_end","agent_settled","prompt_done"],"snapshots":1}
+AssertionError [ERR_ASSERTION]: in-flight text after snapshot and next delta
+    at file:///tmp/isolate/pause.mjs:123:10 {

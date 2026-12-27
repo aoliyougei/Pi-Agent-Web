@@ -1,0 +1,111 @@
+{
+  "A": {
+    "id": "01a2b2a4-a05c-702e-9386-8fd63a239f3d",
+    "conn": "671-6",
+    "chunks": 83,
+    "blocked": 88,
+    "end": "drain",
+    "elapsed": 530.8345480000135,
+    "sideFrames": 90,
+    "crossCheck": true,
+    "bytesAfterN": 98532,
+    "first": null,
+    "clientIds": 90,
+    "markers": 83,
+    "clientLog": [
+      [
+        "connected",
+        ""
+      ]
+    ],
+    "retry": []
+  },
+  "B": {
+    "id": "01a2b2a4-ad14-702e-9386-8fdbdfa70348",
+    "conn": "671-8",
+    "chunks": 253,
+    "blocked": 88,
+    "end": "destroy",
+    "source": [
+      "fail:96",
+      "write:104",
+      "Object.send:139"
+    ],
+    "elapsed": 1448.9972099999432,
+    "sideFrames": 260,
+    "crossCheck": true,
+    "bytesAfterN": 8473913,
+    "first": {
+      "i": 259,
+      "prev": 8375379,
+      "sum": 8424646
+    },
+    "clientIds": 73,
+    "markers": 66,
+    "clientLog": [
+      [
+        "connected",
+        ""
+      ],
+      [
+        "error",
+        73
+      ],
+      [
+        "error",
+        73
+      ]
+    ],
+    "retry": [
+      {
+        "conn": "671-9",
+        "cursor": 73,
+        "blocked": 75,
+        "destroy": [
+          "fail:96",
+          "write:104",
+          "Object.send:139",
+          "routeAgentEvents:210"
+        ]
+      }
+    ]
+  },
+  "C": {
+    "id": "01a2b2a5-37d9-702e-9386-8fde9885d517",
+    "conn": "671-11",
+    "chunks": 81,
+    "blocked": 88,
+    "end": "destroy",
+    "source": [
+      "Timeout.fail:96"
+    ],
+    "elapsed": 30000.452789000003,
+    "sideFrames": 88,
+    "crossCheck": true,
+    "bytesAfterN": 0,
+    "first": null,
+    "clientIds": 88,
+    "markers": 81,
+    "clientLog": [
+      [
+        "connected",
+        ""
+      ],
+      [
+        "error",
+        50
+      ],
+      [
+        "connected",
+        ""
+      ]
+    ],
+    "retry": [
+      {
+        "conn": "671-12",
+        "cursor": 50,
+        "blocked": 52
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+1798364580636 start {"mode":"empty-compact","id":"01a2b6e1-c7ef-70f3-919a-cba6c82c7e22"}
+1798364582913 captured {"kind":"state","status":200,"compact":false,"stream":false,"q":[0,0]}
+1798364584084 delivered "empty-compact"
+1798364584488 post {"rpc":true,"stop":1,"start":0}
+1798364584700 settled [[1798364583277,"connected","",null,null,null],[1798364583632,"agent_start","1",null,null,null],[1798364583641,"agent_end","9",null,null,null],[1798364583643,"agent_settled","10",false,null,null],[1798364583643,"prompt_done","11",null,null,null],[1798364583996,"compaction_start","12",null,null,null],[1798364584503,"compaction_end","13",false,null,null]]
+1798364585287 PASS {"mode":"empty-compact","id":"01a2b6e1-c7ef-70f3-919a-cba6c82c7e22","errors":[]}

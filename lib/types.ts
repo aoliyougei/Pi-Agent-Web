@@ -56,6 +56,8 @@ export interface UserMessage {
   timestamp?: number;
 }
 
+export type CostSource = "provider" | "estimated" | "mixed";
+
 export interface AgentUsage {
   input: number;
   output: number;
@@ -278,6 +280,7 @@ export interface SessionInfoEntry extends SessionEntryBase {
 
 export type SessionEntry =
   | SessionMessageEntry
+  | (SessionEntryBase & { type: "usage"; usage: AgentUsage; kind: string; provider: string; model: string; note?: string })
   | ThinkingLevelChangeEntry
   | ModelChangeEntry
   | CompactionEntry

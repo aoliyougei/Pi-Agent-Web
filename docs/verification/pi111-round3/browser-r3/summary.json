@@ -1,0 +1,55 @@
+{
+  "A": {
+    "conn": "873-4",
+    "blocked": 88,
+    "end": "drain",
+    "elapsedMs": 549.787,
+    "bytes": 98532,
+    "events": 90,
+    "markers": 83,
+    "replayed": 0,
+    "replayBytes": 0,
+    "drains": 0
+  },
+  "B": {
+    "conn": "873-6",
+    "blocked": 88,
+    "end": "destroy",
+    "elapsedMs": 1433.357,
+    "origin": [
+      "fail:102",
+      "write:110",
+      "Object.send:151"
+    ],
+    "bytes": 8473913,
+    "first": {
+      "id": 259,
+      "prev": 8375379,
+      "bytes": 8424646
+    },
+    "events": 260,
+    "markers": 253,
+    "retry": "873-7",
+    "cursor": 75,
+    "replayed": 185,
+    "replayBytes": 9114371,
+    "drains": 92
+  },
+  "C": {
+    "conn": "873-9",
+    "blocked": 88,
+    "end": "destroy",
+    "elapsedMs": 30000.589,
+    "origin": [
+      "Timeout.fail:102"
+    ],
+    "bytes": 0,
+    "events": 88,
+    "markers": 81,
+    "retry": "873-10",
+    "cursor": 71,
+    "replayed": 17,
+    "replayBytes": 837522,
+    "drains": 8
+  }
+}

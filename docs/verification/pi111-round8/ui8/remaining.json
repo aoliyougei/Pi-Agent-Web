@@ -1,0 +1,1229 @@
+{
+  "fixture": {
+    "root": "/tmp/pi111-joint-aBFEhJ",
+    "cwd": "/tmp/pi111-joint-aBFEhJ/project",
+    "b": "/tmp/pi111-joint-aBFEhJ/B",
+    "fixtures": {
+      "default": {
+        "id": "01a2b76f-8699-7749-8bc9-bd0bc393709f",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-211Z_01a2b76f-8699-7749-8bc9-bd0bc393709f.jsonl"
+      },
+      "explicit": {
+        "id": "01a2b76f-869d-7749-8bc9-bd0d03cbcd62",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-213Z_01a2b76f-869d-7749-8bc9-bd0d03cbcd62.jsonl"
+      },
+      "none": {
+        "id": "01a2b76f-869f-7749-8bc9-bd0e263187c5",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-215Z_01a2b76f-869f-7749-8bc9-bd0e263187c5.jsonl"
+      },
+      "costs": {
+        "id": "01a2b76f-86a0-7749-8bc9-bd101f14e00b",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-216Z_01a2b76f-86a0-7749-8bc9-bd101f14e00b.jsonl"
+      },
+      "global": {
+        "id": "01a2b76f-86a0-7749-8bc9-bd128f8383fa",
+        "file": "/tmp/pi111-joint-aBFEhJ/agent/sessions/global-fixture/2026-12-27T12-17-49-217Z_01a2b76f-86a0-7749-8bc9-bd128f8383fa.jsonl"
+      },
+      "copy": {
+        "id": "01a2b76f-86a1-7749-8bc9-bd145f1bd303",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-217Z_01a2b76f-86a1-7749-8bc9-bd145f1bd303.jsonl"
+      },
+      "cancel": {
+        "id": "01a2b76f-86a1-7749-8bc9-bd164303aa1a",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-218Z_01a2b76f-86a1-7749-8bc9-bd164303aa1a.jsonl"
+      },
+      "usage": {
+        "id": "01a2b76f-86a2-7749-8bc9-bd1913a1bed7",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-218Z_01a2b76f-86a2-7749-8bc9-bd1913a1bed7.jsonl"
+      },
+      "duplicate": {
+        "id": "01a2b76f-86a2-7749-8bc9-bd1a10940024",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-219Z_01a2b76f-86a2-7749-8bc9-bd1a10940024.jsonl"
+      },
+      "auto": {
+        "id": "01a2b76f-86a3-7749-8bc9-bd1dbbd4bbe5",
+        "file": "/tmp/pi111-joint-aBFEhJ/project/.pi/sessions/2026-12-27T12-17-49-219Z_01a2b76f-86a3-7749-8bc9-bd1dbbd4bbe5.jsonl"
+      }
+    },
+    "pid": 226
+  },
+  "events": [
+    {
+      "at": 1798373934147,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373934149,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373934149,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/home"
+    },
+    {
+      "at": 1798373934149,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent-backends"
+    },
+    {
+      "at": 1798373934192,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373934206,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373934340,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373934341,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373934343,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373934343,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373934344,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/project-trust"
+    },
+    {
+      "at": 1798373934344,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373934454,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373934455,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "at": 1798373934455,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "at": 1798373934455,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373934521,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373934596,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/state"
+    },
+    {
+      "at": 1798373935266,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373935297,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/events"
+    },
+    {
+      "at": 1798373935318,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373935343,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62",
+      "type": "prompt"
+    },
+    {
+      "at": 1798373936691,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373936717,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373936740,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/events"
+    },
+    {
+      "at": 1798373936808,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373936843,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373936844,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373936845,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373936887,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373936888,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373936888,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373936888,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373936888,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373936888,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "scenario": "explicit",
+      "check": "active reconnect received reply and tools unchanged",
+      "tools": [
+        "new_tool",
+        "read"
+      ]
+    },
+    {
+      "at": 1798373938018,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373938019,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373938019,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/home"
+    },
+    {
+      "at": 1798373938020,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent-backends"
+    },
+    {
+      "at": 1798373938049,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373938064,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373938163,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373938164,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373938165,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373938166,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373938168,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/project-trust"
+    },
+    {
+      "at": 1798373938168,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373938242,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373938242,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "at": 1798373938242,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "at": 1798373938242,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373938293,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373938387,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/state"
+    },
+    {
+      "at": 1798373938547,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373938580,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869f-7749-8bc9-bd0e263187c5/events"
+    },
+    {
+      "at": 1798373938612,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373938618,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869f-7749-8bc9-bd0e263187c5",
+      "type": "prompt"
+    },
+    {
+      "at": 1798373939703,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373939715,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869f-7749-8bc9-bd0e263187c5/events"
+    },
+    {
+      "at": 1798373939759,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373939800,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373939802,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373939805,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373939842,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373939842,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373939846,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373939846,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373939846,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373939846,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "scenario": "none",
+      "check": "active reconnect received reply and tools unchanged",
+      "tools": []
+    },
+    {
+      "at": 1798373940912,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373940913,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373940916,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/home"
+    },
+    {
+      "at": 1798373940916,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent-backends"
+    },
+    {
+      "at": 1798373940947,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373940964,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373941096,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373941110,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373941136,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373941136,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373941136,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/project-trust"
+    },
+    {
+      "at": 1798373941136,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373941200,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373941201,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "at": 1798373941201,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "at": 1798373941201,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373941293,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373941420,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/state"
+    },
+    {
+      "at": 1798373941465,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373941516,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869f-7749-8bc9-bd0e263187c5",
+      "type": "get_tools"
+    },
+    {
+      "at": 1798373941635,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373941635,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373941635,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373941702,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373941767,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/new",
+      "type": "ensure_session",
+      "toolNames": []
+    },
+    {
+      "at": 1798373941893,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373941933,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b770-a214-7722-ba32-74564825dae8",
+      "type": "get_state"
+    },
+    {
+      "at": 1798373941933,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b770-a214-7722-ba32-74564825dae8",
+      "type": "get_tools"
+    },
+    {
+      "check": "new composer preference",
+      "preference": "none",
+      "id": "01a2b770-a214-7722-ba32-74564825dae8",
+      "tools": []
+    },
+    {
+      "at": 1798373943127,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373943128,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373943129,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/home"
+    },
+    {
+      "at": 1798373943130,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent-backends"
+    },
+    {
+      "at": 1798373943162,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373943187,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373943338,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373943340,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373943341,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373943341,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373943341,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/project-trust"
+    },
+    {
+      "at": 1798373943341,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373943402,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373943402,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "at": 1798373943406,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/ssh-environment"
+    },
+    {
+      "at": 1798373943406,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5"
+    },
+    {
+      "at": 1798373943457,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373943569,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869f-7749-8bc9-bd0e263187c5/state"
+    },
+    {
+      "at": 1798373943619,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373943653,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869f-7749-8bc9-bd0e263187c5",
+      "type": "get_tools"
+    },
+    {
+      "at": 1798373943719,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373943720,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373943720,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373943769,
+      "scenario": "none",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373943836,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/new",
+      "type": "ensure_session",
+      "toolNames": [
+        "read",
+        "bash",
+        "edit",
+        "write"
+      ]
+    },
+    {
+      "at": 1798373943991,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373944014,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b770-aa21-7722-ba32-7458b318a7fb",
+      "type": "get_state"
+    },
+    {
+      "at": 1798373944017,
+      "scenario": "none",
+      "method": "POST",
+      "url": "/api/agent/01a2b770-aa21-7722-ba32-7458b318a7fb",
+      "type": "get_tools"
+    },
+    {
+      "check": "new composer preference",
+      "preference": "default",
+      "id": "01a2b770-aa21-7722-ba32-7458b318a7fb",
+      "tools": [
+        "bash",
+        "edit",
+        "new_tool",
+        "read",
+        "removed_tool",
+        "write"
+      ]
+    },
+    {
+      "at": 1798373945143,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373945144,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373945144,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/home"
+    },
+    {
+      "at": 1798373945146,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent-backends"
+    },
+    {
+      "at": 1798373945175,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373945191,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373945319,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373945321,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373945322,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373945322,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373945329,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/project-trust"
+    },
+    {
+      "at": 1798373945330,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373945399,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373945399,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "at": 1798373945400,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "at": 1798373945400,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373945461,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373945554,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/state"
+    },
+    {
+      "at": 1798373945601,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373945649,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62",
+      "type": "get_tools"
+    },
+    {
+      "at": 1798373945930,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373945945,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62",
+      "type": "compact"
+    },
+    {
+      "check": "before refresh",
+      "isCompacting": true,
+      "gate": {
+        "gated": true,
+        "waiting": 1,
+        "modelRequests": 7
+      }
+    },
+    {
+      "at": 1798373946512,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/version"
+    },
+    {
+      "at": 1798373946513,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/running"
+    },
+    {
+      "at": 1798373946513,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/home"
+    },
+    {
+      "at": 1798373946514,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent-backends"
+    },
+    {
+      "at": 1798373946543,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373946559,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373946628,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373946628,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373946629,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373946630,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/models"
+    },
+    {
+      "at": 1798373946630,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/project-trust"
+    },
+    {
+      "at": 1798373946631,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373946687,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373946689,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "at": 1798373946689,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    },
+    {
+      "at": 1798373946691,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373946697,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/events"
+    },
+    {
+      "at": 1798373946741,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373946809,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/state"
+    },
+    {
+      "at": 1798373946866,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373946903,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62",
+      "type": "get_tools"
+    },
+    {
+      "at": 1798373946974,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373946998,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "check": "after compaction refresh",
+      "observed": [
+        "connected",
+        "compaction_end"
+      ],
+      "compactionsBefore": 0,
+      "compactionsAfter": 1
+    },
+    {
+      "at": 1798373947168,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373947193,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62",
+      "type": "prompt"
+    },
+    {
+      "at": 1798373947236,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/cwd/validate"
+    },
+    {
+      "at": 1798373947285,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/worktrees"
+    },
+    {
+      "at": 1798373947286,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/files/tmp/pi111-joint-aBFEhJ/project"
+    },
+    {
+      "at": 1798373947287,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/git/status"
+    },
+    {
+      "at": 1798373947312,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions"
+    },
+    {
+      "at": 1798373947312,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373947312,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/agent/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373947312,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373947312,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62"
+    },
+    {
+      "at": 1798373947313,
+      "scenario": "explicit",
+      "method": "GET",
+      "url": "/api/sessions/01a2b76f-869d-7749-8bc9-bd0d03cbcd62/ssh-environment"
+    }
+  ],
+  "version": {
+    "protocolVersion": 1,
+    "serverVersion": "0.5.0",
+    "piVersion": "1.11.0",
+    "piRevision": "968e93846beaa5c881d32ed95dd8b7be072e323f",
+    "capabilities": [
+      "extension-ui",
+      "custom-ui",
+      "remote-files",
+      "subagents",
+      "session-locks",
+      "project-session-discovery"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-27T08:05:28.546Z",
+  "pid": 533,
+  "live": 200,
+  "authenticated": 200,
+  "version": {
+    "protocolVersion": 1,
+    "serverVersion": "0.4.1",
+    "piVersion": "1.11.0",
+    "piRevision": "968e93846beaa5c881d32ed95dd8b7be072e323f",
+    "capabilities": [
+      "extension-ui",
+      "custom-ui",
+      "remote-files",
+      "subagents",
+      "session-locks",
+      "project-session-discovery"
+    ]
+  }
+}

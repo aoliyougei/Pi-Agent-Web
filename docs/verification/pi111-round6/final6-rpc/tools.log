@@ -1,0 +1,8 @@
+tools 01a2b691-f0a9-7789-959f-135e6dce7ae7 [ 'meter', 'new_tool', 'read', 'removed_tool' ]
+{"scenario":"badjson","delta":0,"failed":true,"diagnostic":true,"stop":"stop"}
+{"scenario":"badschema","delta":0,"failed":true,"diagnostic":false,"stop":"stop"}
+{"scenario":"validmeter","delta":1,"failed":false,"diagnostic":false,"stop":"stop"}
+{"scenario":"readat","delta":0,"failed":false,"diagnostic":false,"stop":"stop"}
+{"scenario":"readplain","delta":0,"failed":false,"diagnostic":false,"stop":"stop"}
+{"scenario":"readspace","delta":0,"failed":false,"diagnostic":false,"stop":"stop"}
+{"scenario":"readnormal","delta":0,"failed":false,"diagnostic":false,"stop":"stop"}

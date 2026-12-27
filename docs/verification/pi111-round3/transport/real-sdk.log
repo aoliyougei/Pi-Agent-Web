@@ -1,0 +1,9 @@
+no preload pid 65 session 01a2b518-fa99-74fe-8037-3b5ba7c3c23a
+last frames 160 total bytes 7882652
+last frames 180 total bytes 8867972
+{"cursor":31,"status":200,"code":null,"count":160,"first":32,"last":191,"expected":191}
+{"cursor":11,"status":200,"code":null,"count":180,"first":12,"last":191,"expected":191}
+{"cursor":11,"status":200,"code":null,"count":180,"first":12,"last":191,"expected":191}
+{"cursor":31,"status":200,"code":null,"count":160,"first":32,"last":191,"expected":191}
+{"pid":65,"relayRequests":0,"preload":false,"version":{"protocolVersion":1,"serverVersion":"0.4.1","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}}
+PASS 4/4 HTTP 200, matching endpoints and counts; no resync

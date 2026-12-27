@@ -19,7 +19,7 @@ function streamingRawInput(block: Record<string, unknown>): string | undefined {
     : undefined;
 }
 
-function normalizeToolCallBlock(
+export function normalizeToolCallBlock(
   block: unknown,
   options: { includeStreamingRawInput?: boolean } = {},
 ): ToolCallContent | null {

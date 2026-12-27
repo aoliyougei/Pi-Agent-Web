@@ -1,0 +1,32 @@
+C 01a2b7c7-374f-7031-985d-2bad2972f500 B 01a2b7c7-37b8-7031-985d-2bae2bd11ceb
+blocked 81 {
+  connection: '883-13',
+  session: '01a2b7c7-374f-7031-985d-2bad2972f500',
+  ms: 26158.027793,
+  at: 1798379617437,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798379617689
+before resume 81 {
+  connection: '883-13',
+  session: '01a2b7c7-374f-7031-985d-2bad2972f500',
+  ms: 56158.667516,
+  at: 1798379647437,
+  kind: 'destroy',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  origin: [ 'Timeout.fail:102' ]
+} 88 witness 88
+estimated following bytes 0 elapsed ms 30000.639723
+browser 88 81 [ [ 'connected', '' ], [ 'error', 51 ], [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 88 [ [ 'connected', '' ], [ 'error', 51 ], [ 'connected', '' ] ]

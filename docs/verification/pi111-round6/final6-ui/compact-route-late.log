@@ -1,0 +1,27 @@
+1798359879426 start {"id":"01a2b69a-0beb-72f5-a41e-5631ae7581a1","mode":"late"}
+1798359882866 captured {"status":200,"running":true,"compact":true,"streaming":false,"pending":false}
+1798359883103 ended {"compact":false,"streaming":false,"pending":false,"stop":0,"start":1,"trace":[[1798359882788,"connected","",null,false],[1798359882927,"compaction_end","1",false,false]],"errors":[]}
+1798359883122 delivered "late"
+1798359883857 post {"compact":false,"streaming":false,"pending":false,"stop":1,"start":0,"trace":[[1798359882788,"connected","",null,false],[1798359882927,"compaction_end","1",false,false]],"errors":[]}
+1798359899896 after16s {"compact":false,"streaming":false,"pending":false,"stop":1,"start":0,"trace":[[1798359882788,"connected","",null,false],[1798359882927,"compaction_end","1",false,false]],"errors":[]}
+1798359901357 reloaded {"compact":false,"streaming":false,"pending":false,"stop":0,"start":1,"trace":[],"errors":[]}
+1798359902111 continuation true
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: settled compaction must not reactivate
+
+1 !== 0
+
+    at file:///tmp/route-state.mjs:27:70
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

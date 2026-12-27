@@ -1,0 +1,53 @@
+[
+  {
+    "at": 1798379310356,
+    "method": "GET",
+    "url": "/internal/v1/api/sessions/01a2b7c0-76c9-7123-9227-0832e347e463/ssh-environment?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379310356,
+    "method": "GET",
+    "url": "/internal/v1/api/sessions/01a2b7c0-76c9-7123-9227-0832e347e463?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379310382,
+    "method": "GET",
+    "url": "/internal/v1/api/sessions/01a2b7c0-76c9-7123-9227-0832e347e463/ssh-environment?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379310477,
+    "method": "GET",
+    "url": "/internal/v1/api/sessions/01a2b7c0-76c9-7123-9227-0832e347e463/state?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379310547,
+    "method": "POST",
+    "url": "/internal/v1/api/agent/01a2b7c0-76c9-7123-9227-0832e347e463",
+    "type": "get_tools"
+  },
+  {
+    "at": 1798379310761,
+    "method": "GET",
+    "url": "/internal/v1/api/agent/01a2b7c0-76c9-7123-9227-0832e347e463/events?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379310821,
+    "method": "GET",
+    "url": "/internal/v1/api/agent/01a2b7c0-76c9-7123-9227-0832e347e463?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379310875,
+    "method": "GET",
+    "url": "/internal/v1/api/sessions/01a2b7c0-76c9-7123-9227-0832e347e463?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379311792,
+    "method": "GET",
+    "url": "/internal/v1/api/agent/01a2b7c0-76c9-7123-9227-0832e347e463/events?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  },
+  {
+    "at": 1798379340916,
+    "method": "GET",
+    "url": "/internal/v1/api/agent/01a2b7c0-76c9-7123-9227-0832e347e463?cwd=%2Ftmp%2Fpi111-joint-iCOpma%2Fproject"
+  }
+]

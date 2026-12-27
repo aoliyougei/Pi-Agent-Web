@@ -1,0 +1,17 @@
+First candidate (RED):
+  actual: [
+    'button reloaded session',
+    '/compact reloaded session',
+    '/compact displayed a result',
+    '/compact keep details reloaded session',
+    '/compact keep details displayed a result'
+  ],
+  expected: [],
+Second candidate (GREEN):
+PASS full PUT, re-read, non-chat costs and overrides, explicit removal
+PASS failed config load cannot overwrite stored configuration
+PASS file completion, literal @, manual prefix and legacy mode
+PASS same-cost source refresh, provider selection, restricted thinking, failed switches and passive tools
+PASS compact button, slash and custom instructions: cancel
+PASS compact button, slash and custom instructions: success
+PASS compact button, slash and custom instructions: error

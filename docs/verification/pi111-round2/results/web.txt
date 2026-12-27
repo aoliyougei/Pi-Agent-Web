@@ -1,0 +1,9 @@
+PASS actual authenticated version via Web: {"protocolVersion":1,"serverVersion":"0.4.1","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]}
+PASS cold tool restore default ["read","new_tool"]
+PASS cold tool restore explicit ["read","new_tool"]
+PASS cold tool restore none []
+PASS model list [{"id":"echo","name":"Phase 2 Echo","provider":"phase2"}]
+PASS model/thinking/prompt and ordered cursor replay
+PASS actual RPC detail cost flags and malformed diagnostic
+PASS manual compaction + completion event + continuation
+PASS real RPC process restart, cold cwd/detail/SSE before LIST, same JSONL continuation, no implicit set_tools

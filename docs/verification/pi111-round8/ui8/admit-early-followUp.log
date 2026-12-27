@@ -1,0 +1,31 @@
+1798375313666 start {"id":"01a2b785-8ebf-7755-8d86-524747dcb3df","mode":"early","behavior":"followUp"}
+1798375316642 SSE headers 200
+1798375316671 action enabled true
+1798375316769 POST "followUp"
+1798375316799 HTTP {"k":"followUp","status":200}
+1798375316799 release {"order":["followUp"]}
+1798375316829 POST "normal"
+1798375316861 HTTP {"k":"normal","status":500,"code":"prompt_rejected","accepted":false}
+1798375320450 post {"sent":["second"],"errors":[],"originalRestored":true,"stop":1}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: original must execute before later submission
++ actual - expected
+
+  [
+-   'first',
+    'second'
+  ]
+
+    at file:///tmp/joint/admission.mjs:28:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'second' ],
+  expected: [ 'first', 'second' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

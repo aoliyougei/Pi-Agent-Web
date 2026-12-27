@@ -1,0 +1,16 @@
+{
+  "before": 688,
+  "after": 689,
+  "removed": [],
+  "added": [
+    "hooks/useAgentSession.admission.test.mjs"
+  ],
+  "changed": [
+    "Dockerfile",
+    "build-image.sh",
+    "release.json",
+    "components/ChatInput.tsx",
+    "components/ChatWindow.tsx",
+    "hooks/useAgentSession.ts"
+  ]
+}

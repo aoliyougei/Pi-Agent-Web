@@ -1,0 +1,5 @@
+initial {"large":false,"visible":1,"first":1,"last":1,"ordered":true,"ids":8,"lastId":8,"continuous":true,"cursors":[null],"connected":1,"errors":[],"done":0}
+before-end {"large":false,"visible":2,"first":1,"last":2,"ordered":true,"ids":9,"lastId":9,"continuous":true,"cursors":[null],"connected":1,"errors":[],"done":0}
+settled {"large":false,"visible":2,"first":1,"last":2,"ordered":true,"ids":14,"lastId":14,"continuous":true,"cursors":[null],"connected":1,"errors":[],"done":1}
+PASS ordered SSE and settled UI + detail 2 01a2b530-2b56-72e3-aa9a-87e2f7390d63
+PASS in-flight UI intact

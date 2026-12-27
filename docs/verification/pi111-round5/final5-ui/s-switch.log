@@ -1,0 +1,6 @@
+1798356223392 start {"mode":"switch","a":"01a2b662-44c0-77b1-8a36-ca5000446803","b":"01a2b662-43cb-77b1-8a36-ca4f86c82922"}
+1798356228921 peer clean {"mode":"switch"}
+1798356230325 3 round trips true
+1798356231206 post {"streaming":false,"pending":false,"stop":false,"errors":[],"events":[[1798356229702,"connected",""],[1798356229702,"message_start",""],[1798356230246,"connected",""],[1798356230247,"message_start",""],[1798356230372,"text_delta","9"],[1798356230372,"text_end","10"],[1798356230372,"message_end","11"],[1798356230372,"agent_end","12"],[1798356230373,"agent_settled","13"],[1798356230373,"prompt_done","14"]]}
+1798356231458 followup {"turn":2,"errors":[]}
+PASS switch

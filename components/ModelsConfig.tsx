@@ -305,11 +305,6 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
   const set = <K extends keyof ProviderEntry>(k: K, v: ProviderEntry[K]) => onChange({ ...provider, [k]: v });
 
   useEffect(() => {
-    if (!provider.api) onChange({ ...provider, api: "openai-completions" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [provider.api]);
-
-  useEffect(() => {
     discoveryRequestIdRef.current += 1;
     setDiscoveryState({ phase: "idle" });
     setDiscoveryQuery("");
@@ -1832,7 +1827,8 @@ function AddProviderPicker({
 export function ModelsConfig({ onClose, embedded = false }: { onClose: () => void; embedded?: boolean }) {
   const { t } = useI18n();
   const [config, setConfig] = useState<ModelsJson>({ providers: {} });
-  const [loading, setLoading] = useState(true);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "failed">("loading");
+  const loading = loadState === "loading";
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedOk, setSavedOk] = useState(false);
@@ -1853,10 +1849,18 @@ export function ModelsConfig({ onClose, embedded = false }: { onClose: () => voi
 
   useEffect(() => {
     fetch("/api/models-config")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((d: ModelsJson) => {
+        if (!d || typeof d !== "object" || Array.isArray(d) || "error" in d ||
+          (d.providers !== undefined && (!d.providers || typeof d.providers !== "object" || Array.isArray(d.providers)))) {
+          throw new Error("Invalid models configuration");
+        }
         const normalized = d.providers ? d : { ...d, providers: {} };
         setConfig(normalized);
+        setLoadState("ready");
         const keys = Object.keys(normalized.providers ?? {});
         setSelection((current) => current && customSelectionExists(normalized, current)
           ? current
@@ -1864,8 +1868,7 @@ export function ModelsConfig({ onClose, embedded = false }: { onClose: () => voi
             ? { type: "provider", name: keys[0] }
             : null);
       })
-      .catch(() => setConfig({ providers: {} }))
-      .finally(() => setLoading(false));
+      .catch(() => setLoadState("failed"));
     refreshAuthProviders();
   }, [refreshAuthProviders]);
 
@@ -2130,7 +2133,7 @@ export function ModelsConfig({ onClose, embedded = false }: { onClose: () => voi
             </ConfigSidebarList>
 
             {/* Add provider */}
-            <ConfigListAction onClick={() => setPickerOpen(true)}>{t("i18n.addProvider")}</ConfigListAction>
+            {loadState === "ready" && <ConfigListAction onClick={() => setPickerOpen(true)}>{t("i18n.addProvider")}</ConfigListAction>}
           </ConfigSidebar>
 
           {/* Right: detail */}
@@ -2144,12 +2147,12 @@ export function ModelsConfig({ onClose, embedded = false }: { onClose: () => voi
         </ConfigSplitView>
 
         {/* Footer */}
-        <ConfigFooter status={saveError && <span style={{ color: "#f87171" }}>{saveError}</span>}>
+        <ConfigFooter status={(loadState === "failed" || saveError) && <span role="alert" style={{ color: "#f87171" }}>{loadState === "failed" ? t("models.loadFailed") : saveError}</span>}>
           {!embedded && <ConfigButton onClick={onClose}>{t("i18n.cancel")}</ConfigButton>}
           <ConfigButton
             variant="primary"
             onClick={handleSave}
-            disabled={saving || savedOk}
+            disabled={loadState !== "ready" || saving || savedOk}
             className={savedOk ? "is-success" : undefined}
           >
             {savedOk && (

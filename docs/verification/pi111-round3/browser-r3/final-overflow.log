@@ -1,0 +1,11 @@
+initial {"large":false,"visible":1,"first":1,"last":1,"ordered":true,"ids":8,"lastId":8,"continuous":true,"cursors":[null],"connected":1,"errors":[],"done":0}
+destroy 873-30 [ 'fail:102', 'write:110', 'Object.send:151' ] 233
+before-end {"large":false,"visible":0,"ordered":true,"ids":241,"lastId":241,"continuous":true,"cursors":[null,"29"],"connected":2,"errors":[29],"done":0}
+settled-guard {"large":true,"visible":0,"ordered":true,"ids":246,"lastId":246,"continuous":true,"cursors":[null,"29","241"],"connected":3,"errors":[29,241],"done":1}
+after-click {"large":false,"visible":234,"first":1,"last":234,"ordered":true,"ids":246,"lastId":246,"continuous":true,"cursors":[null,"29","241"],"connected":3,"errors":[29,241],"done":1}
+settled {"large":false,"visible":234,"first":1,"last":234,"ordered":true,"ids":246,"lastId":246,"continuous":true,"cursors":[null,"29","241"],"connected":3,"errors":[29,241],"done":1}
+PASS ordered SSE and settled UI + detail 234 01a2b52f-af2d-72e3-aa9a-87df61e4cad6
+AssertionError [ERR_ASSERTION]: in-flight rendered marker count after all SSE deltas
+0 !== 234
+    at file:///tmp/chat-reconnect.mjs:104:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {

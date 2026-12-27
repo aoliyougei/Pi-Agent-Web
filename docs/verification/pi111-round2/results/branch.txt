@@ -1,0 +1,4 @@
+clone { leafId: '214d1e57' } false 01a2b297-c542-734a-af8f-e88859ced0d5
+child <tmp>/project/.pi/sessions/2026-12-26T13-43-40-611Z_01a2b297-c542-734a-af8f-e88859ced0d5.jsonl 7
+fork { entryId: 'bc138ab6' } false 01a2b297-c640-734a-af8f-e88b7b06663c
+child <tmp>/project/.pi/sessions/2026-12-26T13-43-40-865Z_01a2b297-c640-734a-af8f-e88b7b06663c.jsonl 5

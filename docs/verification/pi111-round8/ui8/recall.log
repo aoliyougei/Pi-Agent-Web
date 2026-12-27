@@ -1,0 +1,10 @@
+1798375185760 start {"mode":"recall","id":"01a2b783-9960-7755-8d86-523682a9fa9d"}
+1798375188926 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798375189044 captured {"kind":"clear_queue","status":200}
+1798375189085 queue {"steer":0,"follow":0,"visible":[]}
+1798375189430 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798375189436 delivered "recall"
+1798375189833 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798375190171 queue {"steer":0,"follow":0,"visible":[]}
+1798375190208 settled [[1798375188653,"connected","",null,null,null],[1798375188700,"agent_start","1",null,null,null],[1798375188846,"queue_update","4",null,0,1],[1798375189041,"queue_update","5",null,0,0],[1798375189336,"queue_update","6",null,0,1],[1798375189852,"queue_update","12",null,0,0],[1798375189872,"agent_end","20",null,null,null],[1798375189875,"agent_settled","21",false,null,null],[1798375189875,"prompt_done","22",null,null,null]]
+1798375190977 PASS {"mode":"recall","id":"01a2b783-9960-7755-8d86-523682a9fa9d","errors":[]}

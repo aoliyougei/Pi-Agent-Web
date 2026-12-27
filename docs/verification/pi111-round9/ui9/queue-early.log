@@ -1,0 +1,9 @@
+queued {"at":1798379893654,"stop":1,"streaming":true,"pending":true,"compact":false,"events":[[1798379892948,"connected","",null,null,null],[1798379893047,"agent_start","1",null,null,null],[1798379893454,"queue_update","4",null,1,0],[1798379893584,"queue_update","5",null,1,1]],"errors":[]}
+1798379895459 captured 01a2b7cb-6348-72a2-b796-0718cfc38a41 { status: 200, steer: 1, follow: 1 }
+1798379895475 delivered early
+1798379903152 post server 0 0 visible []
+post {"at":1798379903229,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[[1798379895342,"connected","",null,null,null],[1798379896297,"queue_update","11",null,0,1],[1798379899299,"queue_update","19",null,0,0],[1798379902299,"agent_end","27",null,null,null],[1798379902301,"agent_settled","28",null,null,null],[1798379902301,"prompt_done","29",null,null,null]],"errors":[]}
+1798379906222 reloaded server 0 0 visible []
+settled {"at":1798379906337,"stop":0,"streaming":false,"pending":false,"compact":false,"events":[],"errors":[]}
+ordered replies 3 idle and continuation 01a2b7cb-6348-72a2-b796-0718cfc38a41
+PASS queue 01a2b7cb-6348-72a2-b796-0718cfc38a41

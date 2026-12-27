@@ -1,0 +1,5 @@
+1798364766047 start {"mode":"away","a":"01a2b6e4-9d04-7205-bed4-626b7f1cd808","b":"01a2b6e4-9b1b-7205-bed4-6269f3474809"}
+1798364772783 peer clean {"mode":"away"}
+1798364773933 post {"streaming":false,"pending":false,"stop":false,"errors":[],"events":[[1798364768949,"connected",""],[1798364768997,"agent_start","1"],[1798364768997,"message_start","2"],[1798364768997,"message_end","3"],[1798364768997,"message_start","4"],[1798364768997,"message_end","5"],[1798364769026,"message_start","6"],[1798364769026,"text_start","7"],[1798364769026,"text_delta","8"],[1798364773009,"connected",""]]}
+1798364774244 followup {"turn":2,"errors":[]}
+PASS away

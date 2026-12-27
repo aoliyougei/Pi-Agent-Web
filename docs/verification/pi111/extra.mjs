@@ -1,0 +1,24 @@
+import {api,cmd,ask,ctl,idle,tools,make,f,web,root,cwd,detail,q,wait} from './api.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createServer} from 'node:http';
+const mode=process.argv[2];await api('cwd/validate',{cwd});
+if(mode==='abort'){
+ const id=f.cancel.id;await ask(id,'before direct abort');const call=async(type)=>{const r=await fetch('http://127.0.0.1:8080/internal/v1/api/agent/'+id,{method:'POST',headers:{authorization:'Bearer '+fs.readFileSync(root+'/token','utf8').trim(),'content-type':'application/json'},body:JSON.stringify({type,cwd})});const j=await r.json();console.log(type,r.status,j.error?.code,j.error?.message,j.error?.requestId??j.requestId);return r.status};
+ await ctl('gate',true);try{const c=call('compact');await wait(async()=>(await ctl('gate-state')).waiting);assert.equal(await call('abort_compaction'),200);console.log('idle',!(await idle(id)).isCompacting);assert.equal(await c,200)}finally{await ctl('release',true)}
+}
+if(mode==='dialogs'){
+ const id=f.default.id;const state=await cmd(id,'get_state');console.log('after restart',state.model,state.thinkingLevel);
+ const ac=new AbortController();const res=await fetch(web+'/agent/'+id+'/events'+q,{signal:ac.signal});const events=[];const watch=(async()=>{let data='';for await(const chunk of res.body){data+=Buffer.from(chunk).toString();const lines=data.split('\n');data=lines.pop();for(const line of lines)if(line.startsWith('data: '))events.push(JSON.parse(line.slice(6)))}})().catch(()=>{});
+ const seen=(method,test=()=>true)=>wait(()=>events.find(e=>e.method===method&&test(e)));
+ try{await wait(()=>events.find(e=>e.type==='connected'));const dialog=cmd(id,'prompt',{message:'/phase2-dialogs'});
+ for(const [method,response] of [['select',{value:'b'}],['confirm',{confirmed:true}],['input',{value:'typed'}],['editor',{value:'edited'}]]){const e=await seen(method);await cmd(id,'extension_ui_response',{id:e.id,...response})}await dialog;console.log('dialogs',(await seen('notify')).message);assert.ok((await seen('notify')).message.includes('b:true:typed:edited'));
+ const custom=cmd(id,'prompt',{message:'/phase2-custom'});const start=await seen('custom');await cmd(id,'extension_ui_input',{id:start.id,data:'x'});const change=await seen('custom',e=>e.revision>start.revision);await cmd(id,'extension_ui_input',{id:start.id,data:'\r'});await custom;const end=await seen('custom',e=>e.closed);console.log('custom',start.revision,change.revision,end.closed,(await seen('notify',e=>e.message==='custom:x')).message,events.map(e=>e.method).filter(Boolean))}finally{ac.abort();await watch}
+}
+if(mode==='sub'||mode==='array'){
+ const cfg=await api('models-config');const saved=structuredClone(cfg);const enabled=await api('subagents/settings');const agent=mode==='sub';
+ const server=createServer(async(req,res)=>{let raw='';for await(const c of req)raw+=c;const {messages}=JSON.parse(raw);const last=messages.at(-1);const invoke=last.role==='user'&&JSON.stringify(last.content).includes('special-call');const arg=agent?JSON.stringify({prompt:'task-j111',description:'local echo',model:'joint/echo',max_turns:1,run_in_background:false}):'[1,2]';const delta=invoke?{role:'assistant',tool_calls:[{index:0,id:'tc-'+mode,type:'function',function:{name:agent?'Agent':'meter',arguments:arg}}]}:{role:'assistant',content:'done'};
+ res.writeHead(200,{'content-type':'text/event-stream'});for(const choice of [{index:0,delta,finish_reason:null},{index:0,delta:{},finish_reason:invoke?'tool_calls':'stop'}])res.write('data: '+JSON.stringify({id:'j111',object:'chat.completion.chunk',choices:[choice]})+'\n\n');res.end('data: [DONE]\n\n')});server.listen(8089,'127.0.0.1');
+ try{cfg.providers.extra={baseUrl:'http://127.0.0.1:8089/v1',api:'openai-completions',apiKey:'JOINT_LOCAL_KEY',models:[cfg.providers.joint.models[0]]};await api('models-config',cfg,'PUT');if(agent)console.log('enabled',await api('subagents/settings',{enabled:true},'PUT'));const id=await make('extra',['read','bash','edit','write']);if(agent)await cmd(id,'reload');const n=(await ctl('meter')).executions;console.log('new',id,await tools(id));await cmd(id,'set_auto_compaction',{enabled:false});const msgs=await ask(id,'special-call');const r=msgs.find(m=>m.role==='toolResult');const c=msgs.find(m=>m.stopReason==='toolUse')?.content?.find(t=>t.type==='toolCall');console.log('roles',msgs.map(m=>m.role),'result',r?.toolCallId,r?.isError,r?.content[0].text.slice(0,180),'argsError',!!c?.argumentsError,'delta',(await ctl('meter')).executions-n);assert.equal(r.toolCallId,'tc-'+mode);assert.equal(!!r.isError,!agent);assert.equal((await ctl('meter')).executions,n);if(agent)assert.ok(r.content[0].text.includes('task-j111'));assert.equal((await ask(id,'next')).at(-1).content[0].text,'done');console.log('PASS continuation')}
+ finally{server.close();await api('models-config',saved,'PUT');if(agent)await api('subagents/settings',{enabled:enabled.enabled},'PUT')}
+}

@@ -1,0 +1,23 @@
+1798378284278 start {"mode":"partial","id":"01a2b7b2-e1f1-7111-b2df-f372c1b39071"}
+1798378286458 queue {"steer":1,"follow":0,"visible":["QUEUED · 1"]}
+1798378286591 queue {"steer":1,"follow":0,"visible":["QUEUED · 2"]}
+1798378286598 failure {"events":[[1798378286234,"connected","",null,null,null],[1798378286281,"agent_start","1",null,null,null],[1798378286385,"queue_update","6",null,1,0],[1798378286577,"queue_update","7",null,1,1]],"errors":[]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 2
+
+    at queued (file:///tmp/ordered.mjs:48:10)
+    at async file:///tmp/ordered.mjs:82:85 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

@@ -1,0 +1,5 @@
+RPC restart 1143 -> 1167
+sessions/01a2b295-c92c-7391-afc1-8c78efc28b2e 409
+{"error":"Multiple distinct session files share this session ID","code":"session_id_conflict","requestId":"1f03de32-e4ff-4ef5-97df-b287828fa780"}
+agent/01a2b295-c92c-7391-afc1-8c78efc28b2e/events 409
+{"error":"Multiple distinct session files share this session ID","code":"session_id_conflict","requestId":"be623707-0718-47cb-9588-db87ba95b967"}

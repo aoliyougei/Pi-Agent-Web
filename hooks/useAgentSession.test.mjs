@@ -1,11 +1,27 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { createJiti } from "jiti";
+import React, { createElement, useRef } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const jiti = createJiti(import.meta.url, { tsconfigPaths: true });
+const { useAgentSession } = await jiti.import("./useAgentSession.ts");
 
 const source = await readFile(new URL("./useAgentSession.ts", import.meta.url), "utf8");
 const chatWindowSource = await readFile(new URL("../components/ChatWindow.tsx", import.meta.url), "utf8");
 const chatInputSource = await readFile(new URL("../components/ChatInput.tsx", import.meta.url), "utf8");
 const appShellSource = await readFile(new URL("../components/AppShell.tsx", import.meta.url), "utf8");
+
+test("cancelled button compaction skips the success summary and reload", () => {
+  const button = source.slice(source.indexOf("const handleCompact ="), source.indexOf("const loadModels ="));
+  assert.match(button, /if \(result\?\.cancelled === true\) return;\s*setCompactResult\(readCompactResult/);
+});
+
+test("cancelled slash compaction is consumed without a success notice", () => {
+  const slash = source.slice(source.indexOf('case "compact":'), source.indexOf('case "reload":'));
+  assert.match(slash, /if \(result\?\.cancelled === true\) return \{ handled: true \};\s*setCompactResult\(readCompactResult/);
+});
 
 test("keeps the session event stream open through the idle grace window", () => {
   const finishSource = source.slice(
@@ -156,7 +172,7 @@ test("passive restore never sends tool mutations while an explicit user selectio
 test("compression supports legacy and current SSE names and reconciles server state", () => {
   assert.match(source, /case "auto_compaction_start":\s*case "compaction_start":\s*setIsCompacting\(true\)/);
   assert.match(source, /case "auto_compaction_end":\s*case "compaction_end":\s*setIsCompacting\(false\)/);
-  assert.match(source, /setIsCompacting\(state\?\.isCompacting \?\? false\)/);
+  assert.match(source, /setIsCompacting\(state\?\.isCompacting \?\? false, compactOrder\)/);
   assert.match(source, /agentState\.state\.thinkingLevel !== undefined/);
 });
 
@@ -320,6 +336,80 @@ test("connects a selected session when another browser reports it running", () =
   assert.match(chatWindowSource, /session, sessionRunning, newSessionCwd/);
   assert.match(appShellSource, /runningSessionIds\.has\(selectedSession\.id\)/);
   assert.match(appShellSource, /onRunningSessionIdsChange=\{handleRunningSessionIdsChange\}/);
+});
+
+test("only current mount responses may restore the running stream", async (t) => {
+  // Capture only the mount effect; the server renderer doesn't run browser effects.
+  let mount, emit;
+  t.mock.method(React, "useEffect", (effect) => {
+    if (String(effect).includes("sessionHookMountedRef.current = true")) mount = effect;
+  });
+  const { AgentEventConnection } = await jiti.import("../lib/agent-event-connection.ts");
+  const maintain = t.mock.method(AgentEventConnection.prototype, "maintain", () => {});
+  let requested, response;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.endsWith("/state")) {
+      requested.resolve();
+      return response.promise;
+    }
+    return Response.json({ context: { messages: [] }, success: true });
+  });
+  function Session() {
+    emit = useAgentSession({ session: { id: "s1" } }).handleAgentEventRef.current;
+    return null;
+  }
+  async function restored(...events) {
+    requested = Promise.withResolvers();
+    response = Promise.withResolvers();
+    renderToStaticMarkup(createElement(Session));
+    const cleanup = mount();
+    try {
+      await requested.promise;
+      emit({ type: "connected", isStreaming: true });
+      for (const type of events) emit({ type });
+      maintain.mock.resetCalls();
+      response.resolve(Response.json({ running: true, state: { isStreaming: true, isPromptRunning: true } }));
+      await new Promise(setImmediate);
+      return maintain.mock.callCount();
+    } finally {
+      cleanup();
+    }
+  }
+  assert.deepEqual({
+    connected: await restored(),
+    intermediate: await restored("agent_end"),
+    settled: await restored("agent_settled", "prompt_done"),
+    sdkOnly: await restored("agent_settled"),
+    injected: await restored("prompt_done"),
+    newer: await restored("agent_start"),
+  }, { connected: 1, intermediate: 1, settled: 0, sdkOnly: 0, injected: 0, newer: 0 });
+});
+
+test("only a streaming cursor resume keeps the partial for the next delta", (t) => {
+  // Render through React's reducer updates without mounting network or scroll effects.
+  const frame = globalThis.requestAnimationFrame;
+  globalThis.requestAnimationFrame = () => 1;
+  t.after(() => {
+    if (frame) globalThis.requestAnimationFrame = frame;
+    else delete globalThis.requestAnimationFrame;
+  });
+  function Partial({ resumed, isStreaming }) {
+    const { streamState, handleAgentEventRef } = useAgentSession({ session: { id: "s1" } });
+    const sent = useRef(false);
+    if (!sent.current) {
+      sent.current = true;
+      const emit = handleAgentEventRef.current;
+      emit({ type: "agent_start" });
+      emit({ type: "message_start", message: { role: "assistant", content: [{ type: "text", text: "Hel" }] } });
+      emit({ type: "connected", isStreaming }, resumed);
+      emit({ type: "message_update", assistantMessageEvent: { type: "text_delta", contentIndex: 0, delta: "lo" } });
+    }
+    return streamState.streamingMessage?.content[0]?.text ?? "";
+  }
+  const render = (resumed, isStreaming) => renderToStaticMarkup(createElement(Partial, { resumed, isStreaming }));
+  assert.equal(render(true, true), "Hello");
+  assert.equal(render(false, true), "");
+  assert.equal(render(true, false), "");
 });
 
 test("keeps one reducer-owned assistant partial and consumes Pi JSON deltas", () => {

@@ -1,0 +1,5 @@
+RPC restart 1921 -> 1965
+sessions/01a2b577-4d84-73ab-b1d9-9cccd02b4456 409
+{"error":"Multiple distinct session files share this session ID","code":"session_id_conflict","requestId":"beab4090-ad16-4f4d-8847-4dc396c2e1f4"}
+agent/01a2b577-4d84-73ab-b1d9-9cccd02b4456/events 409
+{"error":"Multiple distinct session files share this session ID","code":"session_id_conflict","requestId":"81a6aa89-a9c4-43f0-abfb-080cb7cc3d55"}

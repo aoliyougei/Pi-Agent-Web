@@ -37,7 +37,7 @@ export interface AgentEventConnectionOptions {
   createSource(sessionId: string, cursor?: string): AgentEventSourceLike;
   beforeConnect?(sessionId: string): Promise<unknown>;
   onResync?(sessionId: string): Promise<void>;
-  onEvent(event: AgentEventLike): void;
+  onEvent(event: AgentEventLike, resumed: boolean): void;
   shouldMaintain(sessionId: string): boolean;
   readinessTimeoutMs: number;
   reconnectDelayMs: number;
@@ -111,9 +111,10 @@ export class AgentEventConnection {
   private open(sessionId: string): Connection {
     if (this.current) this.discard(this.current, new AgentEventConnectionError("closed"));
 
+    const cursor = this.cursor?.sessionId === sessionId ? this.cursor.value : undefined;
     let source: AgentEventSourceLike;
     try {
-      source = this.options.createSource(sessionId, this.cursor?.sessionId === sessionId ? this.cursor.value : undefined);
+      source = this.options.createSource(sessionId, cursor);
     } catch (error) {
       throw new AgentEventConnectionError(
         "closed",
@@ -182,7 +183,7 @@ export class AgentEventConnection {
         this.fail(connection, new AgentEventConnectionError("startup_error", message));
         return;
       }
-      this.options.onEvent(event);
+      this.options.onEvent(event, cursor !== undefined);
     };
     source.onerror = () => {
       this.fail(connection, new AgentEventConnectionError("closed"));

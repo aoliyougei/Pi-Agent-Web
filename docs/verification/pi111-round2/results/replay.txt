@@ -1,0 +1,15 @@
+PASS >128KiB live and replay [
+  [ 1, 'agent_start', 22 ],
+  [ 2, 'message_start', 1814 ],
+  [ 3, 'message_end', 1812 ],
+  [ 4, 'message_start', 131198 ],
+  [ 5, 'message_end', 131196 ],
+  [ 6, 'message_start', 323 ],
+  [ 7, 'message_update', 88 ],
+  [ 8, 'message_update', 131188 ],
+  [ 9, 'message_update', 131188 ],
+  [ 10, 'message_end', 131556 ],
+  [ 11, 'agent_end', 20 ],
+  [ 12, 'agent_settled', 40 ],
+  [ 13, 'prompt_done', 22 ]
+] after 1 replayed 12

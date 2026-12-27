@@ -1,0 +1,7 @@
+1798380005554 start {"mode":"early","a":"01a2b7cd-26b7-72a2-b796-07385a750bcd","b":"01a2b7cd-24e4-72a2-b796-07360dd72de1"}
+1798380012281 peer clean {"mode":"early"}
+1798380012719 captured {"status":200,"running":true,"streaming":true,"pending":true}
+1798380012747 delivered "early"
+1798380013943 post {"streaming":false,"pending":false,"stop":false,"errors":[],"events":[[1798380008377,"text_start","7"],[1798380008377,"text_delta","8"],[1798380012634,"connected",""],[1798380012634,"message_start",""],[1798380013055,"text_delta","9"],[1798380013055,"text_end","10"],[1798380013056,"message_end","11"],[1798380013056,"agent_end","12"],[1798380013058,"agent_settled","13"],[1798380013058,"prompt_done","14"]]}
+1798380014251 followup {"turn":2,"errors":[]}
+PASS early

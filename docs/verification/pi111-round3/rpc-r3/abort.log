@@ -1,0 +1,3 @@
+abort_compaction 200 undefined undefined undefined
+compact 200 undefined undefined undefined
+idle true

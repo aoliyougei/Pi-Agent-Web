@@ -1,0 +1,4 @@
+{"at":1798378431955,"mode":"restart","step":"identity","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"pid":193}
+{"at":1798378432176,"mode":"restart","step":"cold detail and SSE without LIST","requests":["/internal/v1/version","/internal/v1/api/cwd/validate","/internal/v1/api/sessions/01a2b7b2-5dbd-7725-a80e-aa8124372887","/internal/v1/api/agent/01a2b7b2-5dbd-7725-a80e-aa8124372887/events"],"model":{"provider":"local","modelId":"echo"}}
+{"at":1798378433841,"mode":"restart","step":"persisted","sid":"01a2b7b2-5dbd-7725-a80e-aa8124372887","pid":193,"calls":1,"other":0,"unchanged":false,"authUnchanged":true,"setModel":0,"commands":["get_state"]}
+{"at":1798378433842,"mode":"restart","step":"PASS","errors":[]}

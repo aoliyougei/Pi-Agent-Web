@@ -1,0 +1,15 @@
+R2 (before integration)
+  - waiting for getByRole('button', { name: 'Sub-agents', exact: true })
+R3 (before test synchronization fix)
+Reloading...
+0 !== 1
+R3 (after waiting for HTTP and UI, 3 identical runs)
+PASS full PUT, re-read, non-chat costs and overrides, explicit removal
+PASS failed config load cannot overwrite stored configuration
+PASS file completion, literal @, manual prefix and legacy mode
+PASS same-cost source refresh, provider selection, restricted thinking, failed switches and passive tools
+PASS compact button, slash and custom instructions: cancel
+PASS compact button, slash and custom instructions: success
+PASS compact button, slash and custom instructions: error
+PASS sub-agents desktop: historical true, failed PUT, disable, explicit reload and reopen
+PASS sub-agents mobile picker: enable without a session, no reload

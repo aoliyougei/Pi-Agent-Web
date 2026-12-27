@@ -1,0 +1,118 @@
+[
+  {
+    "at": 1798378283600,
+    "type": "set_auto_compaction",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283618,
+    "type": "prompt",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283639,
+    "type": "get_state",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283657,
+    "method": "GET"
+  },
+  {
+    "at": 1798378283674,
+    "type": "prompt",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283694,
+    "type": "get_state",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283710,
+    "method": "GET"
+  },
+  {
+    "at": 1798378283724,
+    "type": "prompt",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283741,
+    "type": "get_state",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283755,
+    "method": "GET"
+  },
+  {
+    "at": 1798378283769,
+    "type": "prompt",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283785,
+    "type": "get_state",
+    "method": "POST"
+  },
+  {
+    "at": 1798378283802,
+    "method": "GET"
+  },
+  {
+    "at": 1798378283818,
+    "type": "set_model",
+    "method": "POST"
+  },
+  {
+    "at": 1798378285428,
+    "method": "GET"
+  },
+  {
+    "at": 1798378285429,
+    "method": "GET"
+  },
+  {
+    "at": 1798378285523,
+    "method": "GET"
+  },
+  {
+    "at": 1798378285658,
+    "method": "GET"
+  },
+  {
+    "at": 1798378285717,
+    "type": "get_tools",
+    "method": "POST"
+  },
+  {
+    "at": 1798378286223,
+    "method": "GET"
+  },
+  {
+    "at": 1798378286266,
+    "type": "prompt",
+    "method": "POST"
+  },
+  {
+    "at": 1798378286375,
+    "type": "prompt",
+    "method": "POST"
+  },
+  {
+    "at": 1798378286421,
+    "type": "get_state",
+    "method": "POST"
+  },
+  {
+    "at": 1798378286562,
+    "type": "get_state",
+    "method": "POST"
+  },
+  {
+    "at": 1798378286564,
+    "type": "prompt",
+    "method": "POST"
+  }
+]

@@ -9,6 +9,7 @@ export function createSessionScope(options: Options) {
   const hints = new Map<string, Map<string, string>>();
   const capabilities = new Map<string, Promise<boolean>>();
   const supported = new Set<string>();
+  const plainPaths = new Set<string>();
   const validating = new Map<string, Promise<string>>();
   const key = (backend: string) => `${KEY}:${backend}`;
   function map(backend = options.backend()) {
@@ -44,6 +45,7 @@ export function createSessionScope(options: Options) {
         const data = await response.json();
         const result = Array.isArray(data.capabilities) && data.capabilities.includes("project-session-discovery");
         if (result) supported.add(backend);
+        if (data.piVersion === "1.11.0") plainPaths.add(backend);
         return result;
       })();
       capabilities.set(backend, pending);
@@ -121,7 +123,8 @@ export function createSessionScope(options: Options) {
     }
     return options.send(`${target.pathname}${target.search}`, nextInit);
   };
-  return { remember, forget, cwd, enabled, validate, prepare, url, fetch: scopedFetch };
+  const usesPlainPaths = () => plainPaths.has(options.backend());
+  return { remember, forget, cwd, enabled, usesPlainPaths, validate, prepare, url, fetch: scopedFetch };
 }
 
 export const sessionScope = createSessionScope({

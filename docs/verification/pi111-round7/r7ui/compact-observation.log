@@ -1,0 +1,64 @@
+1798362890760 request compact 
+1798362890786 witness compaction_start undefined false
+1798362890932 request abort_compaction 
+1798362890956 response abort_compaction 200
+1798362890959 witness compaction_end true false
+1798362890960 response compact 200
+compact button 200 { cancelled: true }
+PASS cancel 0 reload false abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798362892067 request compact 
+1798362892085 witness compaction_start undefined false
+1798362892205 request abort_compaction 
+1798362892224 witness compaction_end true false
+1798362892225 response abort_compaction 200
+1798362892227 response compact 200
+compact /compact 200 { cancelled: true }
+PASS cancel 1 reload false abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798362893187 request compact 
+1798362893211 witness compaction_start undefined false
+1798362893344 request abort_compaction 
+1798362893364 response abort_compaction 200
+1798362893365 witness compaction_end true false
+1798362893370 response compact 200
+compact /compact keep details 200 { cancelled: true }
+PASS cancel 2 reload false abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798362894348 request compact 
+1798362894367 witness compaction_start undefined false
+1798362895341 request abort_compaction 
+1798362895360 witness compaction_end true false
+1798362895362 response abort_compaction 200
+PASS cancel 3 reload true abort [ 200, null ] records 0 0 [
+  [ 'compaction_start', undefined, 'manual' ],
+  [ 'compaction_end', true, 'manual' ]
+]
+1798362895475 request compact 
+1798362895491 witness compaction_start undefined false
+1798362895501 witness compaction_end false true
+1798362895503 response compact 500
+real failure 500 internal_error
+observation {"exact":true,"atWait":{"http":true,"sse":false,"count":1},"visible":{"http":true,"sse":false,"count":1},"samples":[{"at":1798362894477,"kind":"dom","http":false,"sse":false,"count":0},{"at":1798362895361,"kind":"sse","type":"compaction_end","id":"8","aborted":true,"error":false},{"at":1798362895491,"kind":"sse","type":"compaction_start","id":"9","error":false},{"at":1798362895502,"kind":"sse","type":"compaction_end","id":"10","aborted":false,"error":true},{"at":1798362895509,"kind":"dom","http":true,"sse":false,"count":1}],"beforeFailure":0,"afterFailure":0}
+1798362897220 request compact 
+1798362897239 witness compaction_start undefined false
+1798362897270 witness compaction_end false false
+1798362897271 response compact 200
+PASS normal button records 0 1
+1798362898520 request compact 
+1798362898545 witness compaction_start undefined false
+1798362898557 witness compaction_end false false
+1798362898559 response compact 200
+PASS normal /compact records 1 2
+1798362899765 request compact 
+1798362899785 witness compaction_start undefined false
+1798362899796 witness compaction_end false false
+1798362899810 response compact 200
+PASS normal /compact retain records 2 3
+PASS continuation

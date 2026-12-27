@@ -1,0 +1,32 @@
+B 01a2b77e-c7f9-7595-ae98-7e7ac024f2d0 B 01a2b77e-c83a-7595-ae98-7e7c17c61c21
+blocked 101 {
+  connection: '993-10',
+  session: '01a2b77e-c7f9-7595-ae98-7e7ac024f2d0',
+  ms: 20351.854627,
+  at: 1798374870531,
+  kind: 'write',
+  length: 98550,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 108,
+  bytes: 49267
+} side frames 108
+B ok 1798374870783
+before resume 273 {
+  connection: '993-10',
+  session: '01a2b77e-c7f9-7595-ae98-7e7ac024f2d0',
+  ms: 21905.217213,
+  at: 1798374872084,
+  kind: 'destroy',
+  length: 98550,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  origin: [ 'fail:102', 'write:110', 'Object.send:151' ]
+} 108 witness 280
+estimated following bytes 8473924 elapsed ms 1553.3625859999993
+browser 280 273 [ [ 'connected', '' ], [ 'error', 90 ], [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 280 [ [ 'connected', '' ], [ 'error', 90 ], [ 'connected', '' ] ]

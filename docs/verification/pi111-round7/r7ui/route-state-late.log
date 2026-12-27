@@ -1,0 +1,7 @@
+1798362873391 start {"id":"01a2b6c7-bb0f-71ae-ad11-1a5234a1efd9","mode":"late"}
+1798362875896 captured {"status":200,"running":true,"compact":true,"streaming":false,"pending":false}
+1798362876102 ended {"compact":false,"streaming":false,"pending":false,"stop":0,"start":1,"trace":[[1798362875818,"connected","",null,false],[1798362875938,"compaction_end","1",false,false]],"errors":[]}
+1798362876111 delivered "late"
+1798362876849 post {"compact":false,"streaming":false,"pending":false,"stop":0,"start":1,"trace":[[1798362875818,"connected","",null,false],[1798362875938,"compaction_end","1",false,false]],"errors":[]}
+1798362877223 continuation true
+PASS late

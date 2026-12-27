@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "scenario": "explicit",
+      "check": "active reconnect received reply and tools unchanged",
+      "tools": [
+        "new_tool",
+        "read"
+      ]
+    },
+    {
+      "scenario": "none",
+      "check": "active reconnect received reply and tools unchanged",
+      "tools": []
+    },
+    {
+      "check": "new composer preference",
+      "preference": "none",
+      "id": "01a2b238-94c2-72ab-96a5-5e5bfc5d8dec",
+      "tools": []
+    },
+    {
+      "check": "new composer preference",
+      "preference": "default",
+      "id": "01a2b238-9c2d-72ab-96a5-5e5c9a0e8080",
+      "tools": [
+        "bash",
+        "edit",
+        "new_tool",
+        "read",
+        "removed_tool",
+        "write"
+      ]
+    },
+    {
+      "check": "before refresh",
+      "isCompacting": true,
+      "gate": {
+        "gated": true,
+        "waiting": 1,
+        "modelRequests": 6
+      }
+    },
+    {
+      "check": "after compaction refresh",
+      "observed": [
+        "connected",
+        "compaction_end"
+      ],
+      "compactionsBefore": 0,
+      "compactionsAfter": 1
+    }
+  ],
+  "mutations": [
+    {
+      "at": 1798286386532,
+      "scenario": "explicit",
+      "method": "POST",
+      "url": "/api/agent/01a2b237-a3f4-7637-bf1f-1eec7f06074f",
+      "type": "compact"
+    }
+  ],
+  "remaining.log": "PASS active reconnect explicit [\"new_tool\",\"read\"]\nPASS active reconnect none []\nPASS browser new composer creation none []\nPASS browser new composer creation default [\"bash\",\"edit\",\"new_tool\",\"read\",\"removed_tool\",\"write\"]\nPASS refresh during confirmed gated compaction: state, completion event, one persisted record, continuation, no implicit mutation",
+  "ui.log": "PASS Chromium cold + refresh restore, no default tool override: default\nPASS Chromium active SSE replacement + reconciled continuation\nPASS Chromium cold + refresh restore, no default tool override: explicit\nPASS explicit UI tool change sent set_tools and took effect\nPASS Chromium cold + refresh restore, no default tool override: none\nPASS Chromium cold + refresh restore, no default tool override: costs\nPASS captured browser requests: exactly one explicit set_tools; no passive override, fixtures displayed with server totals",
+  "billing.log": "live in: 90  |  out: 18  |  cache read: 0  |  cache write: 0  |  Total cost (includes estimates): $2.1060  |  context: 0.1% of 8,192 tokens [ 2.106, 'mixed' ]\nreload in: 90  |  out: 18  |  cache read: 0  |  cache write: 0  |  Total cost (includes estimates): $2.1060  |  context: 0.1% of 8,192 tokens [ 2.106, 'mixed' ]",
+  "tools.log": "SSE [[\"8\",\"toolcall_end\",true,null,null],[\"12\",\"message_start\",false,true,\"tc-badjson\"],[\"13\",\"message_end\",false,true,\"tc-badjson\"],[\"21\",\"prompt_done\",false,null,null],[\"29\",\"toolcall_end\",false,null,null],[\"33\",\"message_start\",false,true,\"tc-badschema\"],[\"34\",\"message_end\",false,true,\"tc-badschema\"],[\"42\",\"prompt_done\",false,null,null],[\"53\",\"prompt_done\",false,null,null]]\nPASS live escaped diagnostics + schema, continuation, executed=0\nPASS reload escaped diagnostics + schema, continuation, executed=0",
+  "path2": "insert \"@types/a.ts \"\ninsert \"\\\"会議　メモ.md\\\" \"\ninsert \"\\\"会議 メモ.md\\\" \"",
+  "model2.log": "PASS actual model display and explicit UI thinking off persisted after reload",
+  "config.log": "PASS real PUT [ 'echo', 'local-img', 'local-dec' ] all overrides and costs unchanged",
+  "abort2.log": "abort responses [ [ 'abort_compaction', 200 ], [ 'compact', 500 ] ] text [\n  'New session',\n  '12:10 PM',\n  'echo',\n  '',\n  'echo:after cancel',\n  '',\n  '10 in · 2 out · Estimated cost: $0.0000',\n  'Copy',\n  '12:10 PM',\n  'Internal error',\n  'Send',\n  'echo',\n  'off',\n  'default',\n  'Compact',\n  'No file open'\n] events []\nPASS continuation"
+}

@@ -1,0 +1,12 @@
+compact button 200 { cancelled: true }
+PASS cancel 0 reload false abort [ 200, null ] records 0 0 [
+compact /compact 200 { cancelled: true }
+PASS cancel 1 reload false abort [ 200, null ] records 0 0 [
+compact /compact keep details 200 { cancelled: true }
+PASS cancel 2 reload false abort [ 200, null ] records 0 0 [
+PASS cancel 3 reload true abort [ 200, null ] records 0 0 [
+real failure 500 internal_error
+locator.waitFor: Timeout 9000ms exceeded.
+  - waiting for getByText('Internal error', { exact: true }).first() to be visible
+    at /tmp/compact.mjs:33:239 {
+  name: 'TimeoutError'

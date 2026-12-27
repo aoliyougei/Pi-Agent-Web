@@ -1,0 +1,16 @@
+1798375170895 start {"mode":"partial","id":"01a2b783-5f61-7755-8d86-523525737eec"}
+1798375173339 command {"type":"get_tools","status":200}
+1798375174042 command {"type":"prompt","status":200}
+1798375174242 command {"type":"prompt","streamingBehavior":"steer","status":200}
+1798375174316 queue {"steer":1,"follow":0,"visible":["QUEUED · 1"]}
+1798375174452 command {"type":"prompt","streamingBehavior":"followUp","status":200}
+1798375174454 queue {"steer":1,"follow":1,"visible":["QUEUED · 2"]}
+1798375176283 captured {"kind":"state","status":200,"compact":false,"stream":true,"q":[1,1]}
+1798375177132 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798375177137 delivered "partial"
+1798375177229 command {"type":"get_tools","status":200}
+1798375177540 queue {"steer":0,"follow":1,"visible":["QUEUED · 1"]}
+1798375183348 queue {"steer":0,"follow":0,"visible":[]}
+1798375183450 settled [[1798375176146,"connected","",null,null,null],[1798375177031,"queue_update","13",null,0,1],[1798375180031,"queue_update","21",null,0,0],[1798375183033,"agent_end","29",null,null,null],[1798375183035,"agent_settled","30",false,null,null],[1798375183035,"prompt_done","31",null,null,null]]
+1798375183749 command {"type":"prompt","status":200}
+1798375183816 PASS {"mode":"partial","id":"01a2b783-5f61-7755-8d86-523525737eec","errors":[]}

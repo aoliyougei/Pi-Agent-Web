@@ -1,0 +1,319 @@
+{
+  "version": {
+    "protocolVersion": 1,
+    "serverVersion": "0.4.1",
+    "piVersion": "1.11.0",
+    "piRevision": "968e93846beaa5c881d32ed95dd8b7be072e323f",
+    "capabilities": [
+      "extension-ui",
+      "custom-ui",
+      "remote-files",
+      "subagents",
+      "session-locks",
+      "project-session-discovery"
+    ]
+  },
+  "web": "PASS actual authenticated version via Web: {\"protocolVersion\":1,\"serverVersion\":\"0.4.1\",\"piVersion\":\"1.11.0\",\"piRevision\":\"968e93846beaa5c881d32ed95dd8b7be072e323f\",\"capabilities\":[\"extension-ui\",\"custom-ui\",\"remote-files\",\"subagents\",\"session-locks\",\"project-session-discovery\"]}\nPASS cold tool restore default [\"read\",\"new_tool\"]\nPASS cold tool restore explicit [\"read\",\"new_tool\"]\nPASS cold tool restore none []\nPASS model list [{\"id\":\"echo\",\"name\":\"Phase 2 Echo\",\"provider\":\"phase2\"}]\nPASS model/thinking/prompt and ordered cursor replay\nPASS actual RPC detail cost flags and malformed diagnostic\nPASS manual compaction + completion event + continuation\nPASS real RPC process restart, cold cwd/detail/SSE before LIST, same JSONL continuation, no implicit set_tools",
+  "auth.1": "missing 401\nwrong 401\nvalid 200\n{\n  protocolVersion: 1,\n  serverVersion: '0.4.1',\n  piVersion: '1.11.0',\n  piRevision: '968e93846beaa5c881d32ed95dd8b7be072e323f',\n  capabilities: [\n    'extension-ui',\n    'custom-ui',\n    'remote-files',\n    'subagents',\n    'session-locks',\n    'project-session-discovery'\n  ]\n}\ntoken mode 400\nread a.ts 200\nread outside.txt 403\nread external.txt 403",
+  "credential.2": "PASS masked, same URL retained, changed URL removed, reconfigured\nRPC restart 902 -> 973",
+  "dirs.3": "global/A/B 1 16 2 B id 6586974bd441c14c9e3e004bc096ede0\nRPC restart 1215 -> 1237\ncold true echo off\ncold trace [\n  'sessions',\n  'get_state',\n  'set_auto_compaction',\n  'prompt',\n  'get_state',\n  'sessions'\n]",
+  "branch.2": "clone { leafId: 'd1dd04dc' } false 01a2b242-8cd1-7585-957d-ecce93b036d9\nchild <tmp>/project/.pi/sessions/2026-12-26T12-10-35-602Z_01a2b242-8cd1-7585-957d-ecce93b036d9.jsonl 4\nfork { entryId: '2c20c55b' } false 01a2b242-8ec6-7585-957d-ecd14a19d901\nchild <tmp>/project/.pi/sessions/2026-12-26T12-10-36-102Z_01a2b242-8ec6-7585-957d-ecd14a19d901.jsonl 2",
+  "locks.2": "RPC restart 999 -> 1036\nCLI conflict 1 true\nRPC conflict via Web  409 application/json; charset=utf-8\n{\"error\":\"Session is already owned by another CLI or RPC runtime\",\"code\":\"session_locked\",\"requestId\":\"unknown\"}\nRPC conflict via Web /events 409 application/json; charset=utf-8\n{\"error\":\"Session is already owned by another CLI or RPC runtime\",\"code\":\"session_locked\",\"requestId\":\"unknown\"}\nCLI released",
+  "duplicate.2": "RPC restart 1100 -> 1125\nsessions/01a2b237-a3f9-7637-bf1f-1efbcf6ff3c0 409\n{\"error\":\"Multiple distinct session files share this session ID\",\"code\":\"session_id_conflict\",\"requestId\":\"unknown\"}\nagent/01a2b237-a3f9-7637-bf1f-1efbcf6ff3c0/events 409\n{\"error\":\"Multiple distinct session files share this session ID\",\"code\":\"session_id_conflict\",\"requestId\":\"unknown\"}",
+  "dialogs.1": "after restart { id: 'echo', provider: 'phase2' } off\ndialogs b:true:typed:edited\ncustom 1 2 true custom:x [\n  'setStatus', 'setWidget',\n  'setTitle',  'set_editor_text',\n  'select',    'confirm',\n  'input',     'editor',\n  'notify',    'custom',\n  'custom',    'custom',\n  'notify'\n]",
+  "config.2": "config providers [ 'joint', 'openrouter' ]\ndefault { provider: 'joint', modelId: 'echo' } custom [ { id: 'echo', name: 'echo', provider: 'joint' } ] error? false\nPASS config seeded",
+  "tools.3": "tools 01a2b23b-6286-7754-80b1-d0f2010a81f0 [ 'meter', 'new_tool', 'read', 'removed_tool' ]\n{\"scenario\":\"badjson\",\"delta\":0,\"callId\":\"tc-badjson\",\"err\":\"Expected ',' or '}' after property value in JSON at position 29 (line 1 column 30)\\n\\nReceived arguments:\\n{\\\"arg\\\":\\\"<script>bad</script>\\\"\",\"id\":\"tc-badjson\",\"failed\":true,\"text\":\"Invalid arguments for tool \\\"meter\\\": Expected ',' or '}' after property value in JSON at position 29 (line 1 column 30)\\n\\nReceived arguments:\\n{\\\"arg\\\":\\\"<script>bad</script>\\\"\",\"stop\":\"stop\"}\n{\"scenario\":\"badschema\",\"delta\":0,\"callId\":\"tc-badschema\",\"id\":\"tc-badschema\",\"failed\":true,\"text\":\"Validation failed for tool \\\"meter\\\":\\n  - arg: expected integer, got string\\n\\nReceived arguments:\\n{\\n  \\\"arg\\\": \\\"not-integer\\\"\\n}\",\"stop\":\"stop\"}\n{\"scenario\":\"validmeter\",\"delta\":1,\"callId\":\"tc-validmeter\",\"id\":\"tc-validmeter\",\"failed\":false,\"text\":\"meter ok\",\"stop\":\"stop\"}\n{\"scenario\":\"readat\",\"delta\":0,\"callId\":\"tc-readat\",\"id\":\"tc-readat\",\"failed\":false,\"text\":\"AT_MARKER\",\"stop\":\"stop\"}\n{\"scenario\":\"readplain\",\"delta\":0,\"callId\":\"tc-readplain\",\"id\":\"tc-readplain\",\"failed\":false,\"text\":\"PLAIN_MARKER\",\"stop\":\"stop\"}\n{\"scenario\":\"readspace\",\"delta\":0,\"callId\":\"tc-readspace\",\"id\":\"tc-readspace\",\"failed\":false,\"text\":\"WIDE_MARKER\",\"stop\":\"stop\"}\n{\"scenario\":\"readnormal\",\"delta\":0,\"callId\":\"tc-readnormal\",\"id\":\"tc-readnormal\",\"failed\":false,\"text\":\"ASCII_MARKER\",\"stop\":\"stop\"}",
+  "billing.2": "usage [ 0.75, 'mixed' ]\ncosts [ 0.5, 'mixed' ]\nexplicit [ 0, 'estimated' ]\nopenrouter 01a2b23a-0b5b-72ab-96a5-5e62a87806ce\n{\"scenario\":\"bill\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"bill\",\"accounting\":{\"cost\":0.125,\"is_byok\":false}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.125,\"totalFromProvider\":true},\"pair\":[0.125,\"provider\"]}\n{\"scenario\":\"zero\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"zero\",\"accounting\":{\"cost\":0,\"is_byok\":false}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0,\"totalFromProvider\":true},\"pair\":[0.125,\"provider\"]}\n{\"scenario\":\"byok\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"byok\",\"accounting\":{\"cost\":0.1,\"is_byok\":true,\"cost_details\":{\"upstream_inference_prompt_cost\":0.6,\"upstream_inference_completions_cost\":0.3,\"upstream_inference_cost\":0.7}}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.7999999999999999,\"totalFromProvider\":true},\"pair\":[0.9249999999999999,\"provider\"]}\n{\"scenario\":\"nulltotal\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"nulltotal\",\"accounting\":{\"cost\":0.1,\"is_byok\":true,\"cost_details\":{\"upstream_inference_prompt_cost\":0.6,\"upstream_inference_completions_cost\":0.3,\"upstream_inference_cost\":null}}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.9999999999999999,\"totalFromProvider\":true},\"pair\":[1.9249999999999998,\"provider\"]}\n{\"scenario\":\"omitted\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"omitted\",\"accounting\":{\"cost\":0.1,\"is_byok\":true,\"cost_details\":{\"upstream_inference_prompt_cost\":0.6,\"upstream_inference_completions_cost\":0.3}}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.014,\"totalFromProvider\":false},\"pair\":[1.9389999999999998,\"mixed\"]}\n{\"scenario\":\"incomplete\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"incomplete\",\"accounting\":{\"cost\":0.1,\"is_byok\":true,\"cost_details\":{\"upstream_inference_cost\":null,\"upstream_inference_prompt_cost\":0.6}}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.014,\"totalFromProvider\":false},\"pair\":[1.9529999999999998,\"mixed\"]}\n{\"scenario\":\"negative\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"negative\",\"accounting\":{\"cost\":-1,\"is_byok\":false}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.014,\"totalFromProvider\":false},\"pair\":[1.9669999999999999,\"mixed\"]}\n{\"scenario\":\"badnum\",\"model\":\"local-account\",\"provider\":\"openrouter\",\"stop\":\"stop\",\"request\":{\"model\":\"local-account\",\"scenario\":\"badnum\",\"accounting\":{\"cost\":\"abc\",\"is_byok\":false}},\"cost\":{\"input\":0.01,\"output\":0.004,\"cacheRead\":0,\"cacheWrite\":0,\"total\":0.014,\"totalFromProvider\":false},\"pair\":[1.9809999999999999,\"mixed\"]}",
+  "array.2": "new 01a2b247-4e2a-7303-ac1d-c2b5e341cac5 [\n  'bash',\n  'edit',\n  'meter',\n  'new_tool',\n  'read',\n  'removed_tool',\n  'write'\n]\nroles [ 'system', 'user', 'assistant', 'toolResult', 'assistant' ] result tc-array true Invalid arguments for tool \"meter\": Tool arguments must be a JSON object\n\nReceived arguments:\n[1,2] argsError true delta 0\nPASS continuation",
+  "stats.1": "before [\n  0.125,\n  0,\n  0.7999999999999999,\n  0.9999999999999999,\n  0.014,\n  0.014,\n  0.014,\n  0.014,\n  0.125\n] [ 2.106, 'mixed' ]\nafter [\n  0.125,\n  0,\n  0.7999999999999999,\n  0.9999999999999999,\n  0.014,\n  0.014,\n  0.014,\n  0.014,\n  0.125,\n  0.028\n] [ 2.134, 'mixed' ]\nRPC restart 838 -> 902\nPASS persisted",
+  "history.1": "history fff11e4a-e667-42dd-9de7-c02c1d14d684 messages visible 3 sum [ 9.75, 'mixed' ]\nwide fallback ASCII_MARKER\nmissing @ true ENOENT: no such file or directory, access '<tmp>/project/@types/a.ts'",
+  "auto.2": "RPC restart 1036 -> 1100\nauto compactions 0 2",
+  "cancel.2": "cancelled agent/01a2b237-a3f8-7637-bf1f-1ef75731990a 500 internal_error Internal error compactions 0 0\nPASS continue",
+  "cursor.1": "RPC 409\nWeb 200 data: {\"type\":\"resync_required\"}\n\n 1",
+  "pressure.1": "PASS blocked twice, replay 2..100 in order\nPASS >8MiB pending closed, resumed from 100 received 101\nwait ms 30510 destroyed true",
+  "replay.1": "PASS >128KiB live and replay [\n  [ 1, 'agent_start', 22 ],\n  [ 2, 'message_start', 1814 ],\n  [ 3, 'message_end', 1812 ],\n  [ 4, 'message_start', 131198 ],\n  [ 5, 'message_end', 131196 ],\n  [ 6, 'message_start', 323 ],\n  [ 7, 'message_update', 88 ],\n  [ 8, 'message_update', 131188 ],\n  [ 9, 'message_update', 131188 ],\n  [ 10, 'message_end', 131556 ],\n  [ 11, 'agent_end', 20 ],\n  [ 12, 'agent_settled', 40 ],\n  [ 13, 'prompt_done', 22 ]\n] after 1 replayed 12",
+  "sub.2": "enabled { enabled: true }\nnew 01a2b247-506f-7303-ac1d-c2b616a30308 [\n  'bash',\n  'edit',\n  'meter',\n  'new_tool',\n  'read',\n  'removed_tool',\n  'write'\n]\nroles [ 'system', 'user', 'assistant', 'toolResult', 'assistant' ] result tc-sub true Tool Agent not found argsError false delta 0",
+  "abort.1": "abort_compaction 200 undefined undefined undefined\ncompact 500 internal_error Internal error unknown\nidle true",
+  "emptyClone": {
+    "cancelled": true
+  },
+  "crossDirectory": 404,
+  "timeline": [
+    [
+      1798286350860,
+      "GET",
+      "events",
+      "13",
+      null
+    ],
+    [
+      1798286351007,
+      "POST",
+      "compact",
+      null,
+      null
+    ],
+    [
+      1798286376875,
+      "GET",
+      "events",
+      "5",
+      null
+    ],
+    [
+      1798286380300,
+      "GET",
+      "events",
+      "5",
+      null
+    ],
+    [
+      1798286386541,
+      "POST",
+      "compact",
+      null,
+      null
+    ],
+    [
+      1798286493336,
+      "POST",
+      "set_tools",
+      null,
+      [
+        "read",
+        "meter"
+      ]
+    ],
+    [
+      1798286538319,
+      "POST",
+      "set_tools",
+      null,
+      []
+    ],
+    [
+      1798286579868,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798286867560,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798286939392,
+      "POST",
+      "clone",
+      null,
+      null
+    ],
+    [
+      1798286939881,
+      "POST",
+      "fork",
+      null,
+      null
+    ],
+    [
+      1798286951944,
+      "POST",
+      "compact",
+      null,
+      null
+    ],
+    [
+      1798286952030,
+      "POST",
+      "abort_compaction",
+      null,
+      null
+    ],
+    [
+      1798286952535,
+      "POST",
+      "compact",
+      null,
+      null
+    ],
+    [
+      1798286970696,
+      "GET",
+      "events",
+      "1",
+      null
+    ],
+    [
+      1798287035589,
+      "POST",
+      "clone",
+      null,
+      null
+    ],
+    [
+      1798287036025,
+      "POST",
+      "fork",
+      null,
+      null
+    ],
+    [
+      1798287048094,
+      "POST",
+      "compact",
+      null,
+      null
+    ],
+    [
+      1798287048180,
+      "POST",
+      "abort_compaction",
+      null,
+      null
+    ],
+    [
+      1798287210106,
+      "POST",
+      "clone",
+      null,
+      null
+    ],
+    [
+      1798287223047,
+      "POST",
+      "compact",
+      null,
+      null
+    ],
+    [
+      1798287223264,
+      "POST",
+      "abort_compaction",
+      null,
+      null
+    ],
+    [
+      1798287311981,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287312562,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287312604,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287312913,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287324738,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287347200,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287347766,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287347805,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287348134,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287365458,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287367779,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287368226,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287398862,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287399006,
+      "GET",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287399037,
+      "PUT",
+      "settings",
+      null,
+      null
+    ],
+    [
+      1798287570704,
+      "GET",
+      "events",
+      "1",
+      null
+    ],
+    [
+      1798287589411,
+      "POST",
+      "clone",
+      null,
+      null
+    ]
+  ]
+}

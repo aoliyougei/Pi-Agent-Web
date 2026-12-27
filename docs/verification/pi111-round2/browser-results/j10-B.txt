@@ -1,0 +1,40 @@
+B 01a2b2a4-ad14-702e-9386-8fdbdfa70348 B 01a2b2a4-ad6e-702e-9386-8fdd5bb7428b
+blocked 81 {
+  connection: '671-8',
+  session: '01a2b2a4-ad14-702e-9386-8fdbdfa70348',
+  ms: 748177.021042,
+  at: 1798293467712,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798293467954
+before resume 253 {
+  connection: '671-8',
+  session: '01a2b2a4-ad14-702e-9386-8fdbdfa70348',
+  ms: 749626.018252,
+  at: 1798293469161,
+  kind: 'destroy',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  origin: [ 'fail:96', 'write:104', 'Object.send:139' ]
+} 88 witness 260
+estimated following bytes 8473913 elapsed ms 1448.9972099999432
+client summary 73 [ [ 'connected', '' ], [ 'error', 73 ], [ 'error', 73 ] ]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 15000ms exceeded.
+    at /tmp/backpressure.mjs:54:27 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

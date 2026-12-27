@@ -1,0 +1,9 @@
+base 200
+version 503
+protocol 503
+without extension-ui 503
+without custom-ui 503
+without remote-files 503
+without subagents 503
+without session-locks 503
+without project-session-discovery 200

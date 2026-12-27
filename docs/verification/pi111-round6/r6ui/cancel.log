@@ -1,0 +1,6 @@
+1798358339660 start {"mode":"cancel","a":"01a2b682-8f75-7216-be98-82291f2911b3","b":"01a2b682-8e9f-7216-be98-8226a279b478"}
+1798358345619 peer clean {"mode":"cancel"}
+1798358346236 abort {"status":200,"executions":0}
+1798358346887 post {"streaming":false,"pending":false,"stop":false,"errors":[],"events":[[1798358341673,"toolcall_start","9"],[1798358341674,"toolcall_delta","10"],[1798358345840,"connected",""],[1798358345840,"message_start",""],[1798358346112,"thinking_end","11"],[1798358346112,"toolcall_end","12"],[1798358346112,"message_end","13"],[1798358346112,"agent_end","14"],[1798358346115,"agent_settled","15"],[1798358346115,"prompt_done","16"]]}
+1798358347098 followup {"turn":2,"errors":[]}
+PASS cancel

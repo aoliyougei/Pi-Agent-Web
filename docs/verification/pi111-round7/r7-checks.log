@@ -1,0 +1,42 @@
+v22.24.0
+base.log
+# tests 630
+# pass 630
+# fail 0
+# skipped 0
+BASE_OK
+red
+not ok 1 - a pending session snapshot restores only fields not superseded by live events
+# tests 1
+# pass 0
+# fail 1
+# skipped 0
+red2
+not ok 1 - a pending session snapshot restores only fields not superseded by live events
+  error: 'a cancelled command must not clear a new compaction'
+# tests 1
+# pass 0
+# fail 1
+# skipped 0
+green
+# tests 55
+# pass 55
+# fail 0
+# skipped 0
+web
+# tests 631
+# pass 631
+# fail 0
+# skipped 0
+contract
+# tests 8
+# pass 8
+# fail 0
+# skipped 0
+relay
+# tests 3
+# pass 3
+# fail 0
+# skipped 0
+0 lint
+tsc --noEmit: exit 0

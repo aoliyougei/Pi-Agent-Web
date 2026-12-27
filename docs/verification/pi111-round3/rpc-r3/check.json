@@ -1,0 +1,1 @@
+{"id":"01a2b526-3def-73de-b4e8-4609b118b4f1","model":{"id":"echo","provider":"phase2"},"thinking":"off","wrongCwd":{"warm":[403,"invalid_request"],"cold":[404,null],"again":[403,"invalid_request"]},"enabled":false,"emptyClone":true,"pid":356,"defaultId":"01a2b524-1c30-7045-9d8f-923a0f829dd1"}

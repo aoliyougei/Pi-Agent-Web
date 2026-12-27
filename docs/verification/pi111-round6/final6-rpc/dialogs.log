@@ -1,0 +1,11 @@
+after restart { id: 'echo', provider: 'phase2' } off
+dialogs b:true:typed:edited
+custom 1 2 true custom:x [
+  'setStatus', 'setWidget',
+  'setTitle',  'set_editor_text',
+  'select',    'confirm',
+  'input',     'editor',
+  'notify',    'custom',
+  'custom',    'custom',
+  'notify'
+]

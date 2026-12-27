@@ -1,0 +1,3 @@
+2026-12-27T08:00:14.658Z session 01a2b683-ad0d-7216-be98-82445b592aac peer 01a2b683-ac24-7216-be98-8242e22aa8e1
+SWITCH {"mode":"events-last","rendered":true,"log":[{"at":1798358419146,"markers":[false,false,false]},{"stateResponse":1798358419384},{"at":1798358420090,"markers":[true,true,false]},{"at":1798358420119,"markers":[true,true,true]}],"ids":[7,8,10],"inFlight":true,"at":1798358420167}
+PASS peer clean, final content once, idle, followup; cursors [ null, null ]

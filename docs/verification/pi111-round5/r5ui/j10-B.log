@@ -1,0 +1,32 @@
+B 01a2b650-b902-7140-be28-6dcb2d407328 B 01a2b650-b97c-7140-be28-6dcc4b3b2428
+blocked 81 {
+  connection: '297-28',
+  session: '01a2b650-b902-7140-be28-6dcb2d407328',
+  ms: 128147.205681,
+  at: 1798355074800,
+  kind: 'write',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  ok: false,
+  id: 88,
+  bytes: 49266
+} side frames 88
+B ok 1798355075070
+before resume 253 {
+  connection: '297-28',
+  session: '01a2b650-b902-7140-be28-6dcb2d407328',
+  ms: 130057.306845,
+  at: 1798355076711,
+  kind: 'destroy',
+  length: 98548,
+  hwm: 65536,
+  need: true,
+  finished: false,
+  origin: [ 'fail:102', 'write:110', 'Object.send:151' ]
+} 88 witness 260
+estimated following bytes 8473913 elapsed ms 1910.1011639999924
+browser 260 253 [ [ 'connected', '' ], [ 'error', 71 ], [ 'connected', '' ] ]
+PASS witness vs browser, continuous IDs and markers, side write byte counts
+client summary 260 [ [ 'connected', '' ], [ 'error', 71 ], [ 'connected', '' ] ]

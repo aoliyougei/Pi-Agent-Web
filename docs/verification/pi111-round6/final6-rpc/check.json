@@ -1,0 +1,28 @@
+{
+  "id": "01a2b68f-d0dd-74d2-a753-af6a41fa90a7",
+  "model": {
+    "id": "echo",
+    "provider": "phase2"
+  },
+  "thinkingLevel": "off",
+  "warm": [
+    403,
+    403
+  ],
+  "cold": [
+    404,
+    404
+  ],
+  "again": [
+    403,
+    403
+  ],
+  "pid": 201,
+  "after": 324,
+  "counts": [
+    1,
+    12,
+    2
+  ],
+  "emptyClone": true
+}
