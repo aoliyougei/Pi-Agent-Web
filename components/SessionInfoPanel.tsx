@@ -1,0 +1,113 @@
+import { useEffect, useState } from "react";
+import { useI18n } from "@/hooks/useI18n";
+import { copyText } from "@/lib/clipboard";
+import type { ContextUsage, SessionStatsInfo } from "@/lib/pi-types";
+import type { SessionInfo } from "@/lib/types";
+
+interface Props {
+  stats: SessionStatsInfo | null;
+  contextUsage: ContextUsage | null;
+  session: SessionInfo | null;
+}
+
+export function sessionCostKey(source: SessionStatsInfo["costSource"]) {
+  if (source === "provider") return "providerCost";
+  if (source === "estimated") return "estimatedCost";
+  if (source === "mixed") return "mixedCost";
+  return "totalCost";
+}
+
+function duration(ms: number | undefined) {
+  if (ms == null) return "—";
+  const seconds = Math.floor(ms / 1000);
+  const minutes = Math.floor(seconds / 60);
+  if (minutes >= 60) return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+  return minutes ? `${minutes}m ${seconds % 60}s` : `${seconds}s`;
+}
+
+function CopyValue({ label, value }: { label: string; value: string }) {
+  const { t } = useI18n();
+  const [feedback, setFeedback] = useState("");
+  useEffect(() => {
+    if (!feedback) return;
+    const timer = setTimeout(() => setFeedback(""), 1400);
+    return () => clearTimeout(timer);
+  }, [feedback]);
+  return <button type="button" title={t("session.copy", { value: label })}
+    onClick={() => void copyText(value).then(() => setFeedback("session.copied"), () => setFeedback("session.copyFailed"))}>
+    <span aria-live="polite">{feedback ? t(feedback) : t("session.copyAction")}</span>
+  </button>;
+}
+
+export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
+  const { t, locale } = useI18n();
+  if (!stats) return <p className="session-dash-empty">{t("session.load")}</p>;
+  const number = (value: number) => value.toLocaleString(locale);
+  const ctx = contextUsage ?? stats.contextUsage;
+  const capacity = ctx?.contextWindow;
+  const used = ctx?.tokens;
+  const known = capacity != null && capacity > 0 && used != null;
+  const percent = ctx?.percent ?? (known ? 100 * used / capacity : null);
+  const tone = percent == null ? undefined : percent >= 90 ? "red" : percent >= 80 ? "orange" : percent >= 60 ? "blue" : "green";
+  const { input, output, cacheRead, cacheWrite, total } = stats.tokens;
+  const denominator = input + cacheRead + cacheWrite;
+  const hitRate = denominator ? cacheRead * 100 / denominator : null;
+  const parts = [
+    ["input", input, "blue"], ["output", output, "purple"],
+    ["cacheRead", cacheRead, "green"], ["cacheWrite", cacheWrite, "orange"],
+  ] as const;
+  const metrics = [
+    ["user", number(stats.userMessages), "green"], ["assistant", number(stats.assistantMessages), "blue"],
+    ["toolCalls", number(stats.toolCalls), "purple"], ["totalActive", duration(stats.totalActiveMs), "teal"],
+    [sessionCostKey(stats.costSource), Number.isFinite(stats.cost) ? `$${stats.cost.toFixed(4)}` : "—", "orange"],
+  ];
+  const rows = [
+    ["name", stats.sessionName ?? session?.name], ["id", stats.sessionId], ["file", stats.sessionFile],
+    ["cwd", session?.cwd], ["root", session?.projectRoot], ["gitBranch", session?.branch],
+    ["gitWorktree", session?.isWorktree ? session.cwd : undefined],
+  ] as const;
+  const rate = (value: number | null) => value == null ? "—" : `${value.toFixed(1)}%`;
+  return <section className="session-dash" aria-label={t("session.overview")}>
+    <div className="sd-metrics">
+      {metrics.map(([key, value, color]) => <div key={key} data-tone={color}>
+        <strong>{value}</strong><span>{t(`session.${key}`)}</span>
+      </div>)}
+    </div>
+    <div className="sd-capacity" data-tone={tone}>
+      <div className="sd-line">
+        <b>{t("session.currentContext")}</b>
+        <span>{used == null ? "—" : number(used)} / {capacity ? number(capacity) : "—"}</span>
+        <span className="sd-end">{t("session.remaining")} {known ? number(Math.max(0, capacity - used)) : "—"}</span>
+        <b>{rate(percent)}</b>
+      </div>
+      <div className="sd-track" aria-hidden="true">{percent != null && <i style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />}</div>
+    </div>
+    <div className="sd-analysis">
+      <div>
+        <div className="sd-line"><b>{t("session.totalTokens")}</b><b className="sd-end">{number(total)}</b></div>
+        <div className="sd-track" aria-hidden="true">{total > 0 && parts.map(([key, value, color]) =>
+          <i key={key} data-tone={color} style={{ width: `${100 * value / total}%` }} />)}</div>
+        <div className="sd-legend">{parts.map(([key, value, color]) =>
+          <div key={key} data-tone={color}>{t(`session.${key}`)} <b>{number(value)}</b></div>)}</div>
+      </div>
+      <div>
+        <div className="sd-line"><b>{t("session.cacheHitRate")}</b><b className="sd-end">{rate(hitRate)}</b></div>
+        <div className="sd-track" aria-hidden="true">{hitRate != null && <i data-tone="green" style={{ width: `${hitRate}%` }} />}</div>
+        <div className="sd-legend">
+          <div>{t("session.toolResults")} <b>{number(stats.toolResults)}</b></div>
+          <div>{t("session.totalMessages")} <b>{number(stats.totalMessages)}</b></div>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>{t("session.details")}</summary>
+      <dl>{rows.map(([key, value]) => {
+        if (!value && key !== "file") return null;
+        const label = t(`session.${key}`);
+        return <div key={key}><dt>{label}</dt><dd>{value || t("session.inMemory")}
+          {value && key !== "name" && <CopyValue key={value} label={label} value={value} />}
+        </dd></div>;
+      })}</dl>
+    </details>
+  </section>;
+}
