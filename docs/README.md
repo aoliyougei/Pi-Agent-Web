@@ -11,6 +11,7 @@
 | Worktree 使用 | [中文](worktrees.zh-CN.md) / [English](worktrees.md) |
 | 工具选择与 Chat only | [ADR 0002](adr/0002-chat-only-tool-selection.md) |
 | 内置子代理开关 | [ADR 0003](adr/0003-built-in-subagent-toggle.md) |
+| 会话信息仪表板 | [上下文、累计用量和缓存命中率口径](superpowers/specs/2026-12-25-session-dashboard-design.md) |
 | 国际化 | [i18n](i18n.md) |
 
 这些文档用于理解对应功能；其中的版本示例、部署命令和实现说明仍需与当前代码及运行环境核对。

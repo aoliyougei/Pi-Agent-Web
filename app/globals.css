@@ -52,6 +52,63 @@ html.dark {
   --bg-subtle: rgba(255,255,255,0.04);
 }
 
+.session-info-popover {
+  container-type: inline-size;
+  background: var(--bg-panel);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.session-dash-empty { padding: 16px; color: var(--text-muted); }
+.session-dash { padding: 14px 18px 10px; display: grid; gap: 12px; overflow-wrap: anywhere; }
+.session-dash [data-tone="green"] { --tone: #16a36a; }
+.session-dash [data-tone="blue"] { --tone: var(--accent); }
+.session-dash [data-tone="orange"] { --tone: #ea8b25; }
+.session-dash [data-tone="purple"] { --tone: #9360dd; }
+.session-dash [data-tone="red"] { --tone: #e04444; }
+.session-dash [data-tone="teal"] { --tone: #0d9488; }
+.sd-metrics, .sd-analysis, .sd-legend { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sd-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sd-metrics > div, .sd-analysis > div {
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.sd-metrics > div { color: color-mix(in srgb, var(--text-muted) 75%, var(--text)); }
+.sd-metrics strong { font-size: 19px; line-height: 1.35; display: block; color: color-mix(in srgb, var(--tone) 72%, var(--text)); }
+.sd-capacity { padding: 0 3px; }
+.sd-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.sd-end { margin-left: auto; }
+.sd-line b { font-size: 13px; font-weight: 600; }
+.sd-track { display: flex; height: 7px; border-radius: 6px; background: var(--border); overflow: hidden; margin-top: 8px; }
+.sd-track i { background: var(--tone); }
+.sd-legend { margin-top: 10px; gap: 5px 18px; }
+.sd-legend > div { display: flex; align-items: center; gap: 5px; }
+.sd-legend [data-tone]::before { content: ''; width: 8px; height: 8px; background: var(--tone); border-radius: 2px; flex: none; }
+.sd-legend b { margin-left: auto; font-weight: 500; }
+.session-dash summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.session-dash dl > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); padding: 5px 0; align-items: baseline; }
+.session-dash dd { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; font-family: var(--font-mono); }
+.session-dash button { flex: none; color: var(--accent); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; cursor: pointer; }
+.session-dash button:hover { background: var(--bg-hover); }
+@container (max-width: 840px) {
+  .sd-analysis { grid-template-columns: 1fr; }
+  .sd-metrics > div, .sd-analysis > div { padding: 8px 10px; }
+}
+@container (max-width: 620px) {
+  .session-dash { padding: 10px; gap: 10px; }
+  .sd-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-metrics > div:last-child { grid-column: span 2; }
+  .sd-metrics > div { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 4px; }
+  .sd-metrics strong { font-size: 16px; }
+  .sd-capacity .sd-end { margin-left: 0; }
+  .sd-capacity b:last-child { margin-left: auto; }
+  .session-dash dl > div { grid-template-columns: 1fr; gap: 4px; }
+  .session-dash button { min-height: 32px; }
+}
+
 /* WebKit reports dvh/innerHeight without the status-bar strip for installed
    home-screen apps even though the layout still starts at the screen's top.
    In standalone mode there is no browser toolbar to make vh unstable, and vh
