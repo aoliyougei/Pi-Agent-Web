@@ -29,6 +29,18 @@ const openA = {
   tabId: "file:/repo/a.ts",
 };
 
+test('line links reuse the tab with a fresh, non-persistent request', () => {
+  const input = { ...openA, line: 128 };
+  const first = openFileTab([tabA], input);
+  assert.equal(first.length, 1);
+  assert.equal(first[0].lineRequest.line, 128);
+  assert.equal(first[0].viewerState, tabA.viewerState);
+  const repeat = openFileTab(first, input);
+  assert.notEqual(first[0].lineRequest, repeat[0].lineRequest);
+  assert.equal(openFileTab(repeat, openA)[0].lineRequest, undefined);
+  assert.equal(openFileTab([], { ...input, remoteSessionId: 'ssh' })[0].lineRequest, undefined);
+});
+
 test("saving viewer state updates only the matching revision", () => {
   const tabs = [tabA, tabB];
   const nextState = { ...tabA.viewerState, scrollTop: 480 };

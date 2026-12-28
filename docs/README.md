@@ -12,7 +12,7 @@
 | 工具选择与 Chat only | [ADR 0002](adr/0002-chat-only-tool-selection.md) |
 | 内置子代理开关 | [ADR 0003](adr/0003-built-in-subagent-toggle.md) · [设置入口、后端全局范围和费用提醒](verification/pi111-round3/README.md#j06-变更与使用) |
 | 会话信息仪表板 | [上下文、累计用量和缓存命中率口径](superpowers/specs/2026-12-25-session-dashboard-design.md) |
-| Pi 1.11.0 展示增强（未发布） | [第一阶段 Web 设计](superpowers/specs/2026-12-28-pi111-web-display-design.md) · [实施计划](superpowers/plans/2026-12-28-pi111-web-display.md) · [第二阶段 RPC 协作需求](pi111-rpc-display-request.md) |
+| Pi 1.11.0 展示增强（本地已验证，未发布） | [第一阶段 Web 设计](superpowers/specs/2026-12-28-pi111-web-display-design.md) · [实施计划](superpowers/plans/2026-12-28-pi111-web-display.md) · [验证记录](superpowers/plans/2026-12-28-display-progress.md) · [第二阶段 RPC 协作需求](pi111-rpc-display-request.md) |
 | 国际化 | [i18n](i18n.md) |
 
 这些文档用于理解对应功能；其中的版本示例、部署命令和实现说明仍需与当前代码及运行环境核对。

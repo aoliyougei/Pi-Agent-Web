@@ -10,6 +10,10 @@
 
 **Spec:** [已确认的第一阶段设计](../specs/2026-12-28-pi111-web-display-design.md)；[第二阶段提案](../../pi111-rpc-display-request.md)不是依赖。
 
+## 执行状态
+
+八项已本地实现。下方保留原始验收清单，勾选状态、失败归因和未覆盖项见[执行与验证记录](2026-12-28-display-progress.md)。
+
 ## Global Constraints
 
 - Web `v0.2.10` (`60a848c`) + RPC `v0.5.0`。不改 RPC、HTTP/SSE、Contract、鉴权、准入、发送顺序或累计口径。不增加依赖、自动调用、轮询、配置写入和历史加载。

@@ -12,6 +12,7 @@ import {
 import {
   hasModelCostDraftValue,
   modelCostToDraft,
+  modelTypeKey,
   parseCompleteModelCost,
   serializeHeaderRows,
   setCompatBool,
@@ -72,6 +73,7 @@ type OAuthLoginState =
 
 interface ModelEntry {
   id: string;
+  type?: string;
   name?: string;
   api?: string;
   reasoning?: boolean;
@@ -2113,6 +2115,7 @@ export function ModelsConfig({ onClose, embedded = false }: { onClose: () => voi
                           <ConfigSidebarText className="is-grow" style={{ color: m.id ? "var(--text-muted)" : "var(--text-dim)" }}>
                              {m.id || t("i18n.newModel")}
                           </ConfigSidebarText>
+                          <small style={{ flexShrink: 0, color: "var(--text-muted)" }}>{t(modelTypeKey(m.type))}</small>
                           {m.reasoning && (
                             <span style={{ fontSize: 9, padding: "1px 4px", background: "rgba(99,102,241,0.12)", color: "rgba(99,102,241,0.8)", borderRadius: 3, flexShrink: 0 }}>T</span>
                           )}

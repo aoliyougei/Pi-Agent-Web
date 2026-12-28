@@ -934,7 +934,7 @@ export function AppShell() {
   const handleOpenFile = useCallback((
     filePath: string,
     fileName: string,
-    options?: { sourceSessionId?: string | null; remoteSessionId?: string; modeHint?: "diff" },
+    options?: { sourceSessionId?: string | null; remoteSessionId?: string; modeHint?: "diff"; line?: number },
   ) => {
     const sourceSessionId = options?.sourceSessionId;
     const remoteSessionId = options?.remoteSessionId;
@@ -944,6 +944,7 @@ export function AppShell() {
       fileName,
       filePath,
       modeHint,
+      line: options?.line,
       remoteSessionId,
       sourceSessionId,
       tabId,
@@ -954,8 +955,8 @@ export function AppShell() {
     if (isMobile) setSidebarOpen(false);
   }, [isMobile]);
 
-  const handleOpenLinkedFile = useCallback((filePath: string) => {
-    handleOpenFile(filePath, getFileName(filePath), { sourceSessionId: selectedSession?.id ?? null });
+  const handleOpenLinkedFile = useCallback((filePath: string, line?: number) => {
+    handleOpenFile(filePath, getFileName(filePath), { sourceSessionId: selectedSession?.id ?? null, line });
   }, [handleOpenFile, selectedSession?.id]);
 
   const handleCloseFileTab = useCallback((tabId: string) => {
@@ -2148,6 +2149,7 @@ export function AppShell() {
               onSessionStatsChange={handleSessionStatsChange}
               onSessionStatsPanelOpen={openSessionStatsPanel}
               onContextUsageChange={handleContextUsageChange}
+              onViewFullHistory={selectedSession ? handleViewFullHistory : undefined}
               onOpenFile={handleOpenLinkedFile}
               onOpenSession={handleOpenSession}
               soundEnabled={soundEnabled}
@@ -2285,6 +2287,9 @@ export function AppShell() {
               gitRefreshKey={explorerRefreshKey}
               initialDisplayMode={activeFileTab.initialDisplayMode}
               initialState={activeFileTab.viewerState}
+              lineRequest={activeFileTab.lineRequest}
+              onLineHandled={request => setFileTabs(tabs => tabs.map(tab =>
+                tab.lineRequest === request ? { ...tab, lineRequest: undefined } : tab))}
               watchEnabled={rightPanelOpen}
               onStateChange={(viewerState) => handleFileViewerStateChange(
                 activeFileTab.id,

@@ -73,6 +73,33 @@ test("a pending session snapshot restores only fields not superseded by live eve
     dormant: { compact: [], queue: [] },
   });
 
+  const old = { tokensBefore: 100, estimatedTokensAfter: 25 };
+  const fresh = { tokensBefore: 200, estimatedTokensAfter: 40 };
+  for (const slash of [false, true]) {
+    for (const order of ['http', 'sse', 'navigate', 'cancel', 'error']) {
+      requested = Promise.withResolvers();
+      response = Promise.withResolvers();
+      renderToStaticMarkup(createElement(Session));
+      assert.equal(session.lastSuccessfulCompact, null);
+      const done = slash ? session.handleBuiltinSlashCommand('/compact') : session.handleCompact();
+      await requested.promise;
+      emit({ type: 'compaction_start', reason: 'manual' });
+      writes.length = 0;
+      if (order === 'navigate') await session.handleNavigate('another');
+      if (order === 'sse') {
+        emit({ type: 'compaction_end', reason: 'manual', result: old });
+        emit({ type: 'auto_compaction_start' });
+        emit({ type: 'auto_compaction_end', result: fresh });
+      }
+      if (order === 'error') emit({ type: 'compaction_end', errorMessage: 'failed' });
+      response.resolve(Response.json({ success: true, data: order === 'cancel' ? { cancelled: true } : old }));
+      await done;
+      if (order === 'http' || order === 'navigate') emit({ type: 'compaction_end', reason: 'manual', result: old });
+      const results = writes.filter(v => v?.tokensBefore !== undefined).map(v => v.tokensBefore);
+      assert.deepEqual(results, order === 'sse' ? [100, 100, 200, 200] : order === 'http' ? [100, 100] : [], order);
+    }
+  }
+
   // A command can finish over HTTP after its SSE end and the next compaction start.
   for (const slash of [false, true]) {
     requested = Promise.withResolvers();

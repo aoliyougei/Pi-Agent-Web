@@ -44,6 +44,46 @@ test("usage honors server total independently of estimated parts and provider-to
   }
 });
 
+test("completed usage expands by message, never estimating a missing or zero total from parts", () => {
+  const usage = { input: 120, output: 100, cacheRead: 1170, cacheWrite: 10,
+    cost: { input: 1, output: 2, cacheRead: 3, cacheWrite: 4, total: 0, totalFromProvider: true } };
+  const msg = { role: 'assistant', provider: 'sample', model: 'echo', content: [{ type: 'text', text: 'done' }], usage };
+  const html = renderMessage(msg);
+  assert.match(html, /<details[^>]*>[\s\S]*sample\/echo[\s\S]*1,400[\s\S]*90\.0%/);
+  assert.match(html, /Provider-reported cost: \$0\.0000/);
+  assert.match(html, /\$4\.0000/);
+  assert.doesNotMatch(html, /\$10\.0000/);
+  for (const input of [0, undefined, NaN]) {
+    const missing = renderMessage({ ...msg, usage: { input, cacheRead: 0, cacheWrite: 0, output: 1 } });
+    assert.match(missing, /—/);
+    assert.doesNotMatch(missing, /NaN|Infinity|\$0\.0000/);
+  }
+  assert.doesNotMatch(renderMessage(msg, { isStreaming: true }), /<details/);
+  assert.doesNotMatch(renderMessage({ ...msg, usage: undefined }), /<details/);
+});
+
+test('compaction shows only its own valid prior count', () => {
+  const summary = tokensBefore => renderMessage({ role: 'custom', customType: 'compaction', display: true,
+    content: 'summary', details: { tokensBefore } });
+  assert.match(summary(1234), /Before: 1,234/);
+  for (const n of [undefined, -1, Infinity]) assert.doesNotMatch(summary(n), /Before:/);
+});
+
+test('tool headers distinguish arguments, activity by id, and paired results', () => {
+  const tool = { type: 'toolCall', toolCallId: 'a', toolName: 'read', input: {} };
+  function header(fields, ids, error) {
+    return renderMessage({ role: 'assistant', content: [{ ...tool, ...fields }] }, {
+      activeToolIds: new Set(ids), toolResults: error === undefined ? undefined : new Map([['a', { content: [], isError: error }]]),
+    });
+  }
+  assert.match(header({}, ['b']), /No result yet/);
+  assert.match(header({ rawInput: '' }, []), /Generating parameters/);
+  assert.match(header({ rawInput: '' }, ['a']), /Running/);
+  assert.match(header({}, ['a'], false), /Succeeded/);
+  assert.match(header({}, ['a'], true), /Failed/);
+  assert.match(header({ argumentsError: 'bad' }, ['a'], false), /Invalid arguments/);
+});
+
 test("malformed tool calls render their argument error safely", () => {
   const html = renderMessage({ role: 'assistant', provider: 'test', model: 'fixture', content: [
     { type: 'toolCall', toolCallId: 'bad', toolName: 'read', input: {}, argumentsError: 'Invalid JSON: <script>bad</script>' },

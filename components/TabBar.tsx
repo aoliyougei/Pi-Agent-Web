@@ -14,6 +14,7 @@ export interface Tab {
   initialDisplayMode?: FileViewerDisplayMode;
   viewerState?: FileViewerState;
   viewerRevision?: number;
+  lineRequest?: { line: number };
 }
 
 interface Props {

@@ -45,7 +45,8 @@ interface Props {
   onSessionStatsChange?: (stats: SessionStatsInfo | null) => void;
   onSessionStatsPanelOpen?: () => void;
   onContextUsageChange?: (usage: { percent: number | null; contextWindow: number; tokens: number | null } | null) => void;
-  onOpenFile?: (filePath: string) => void;
+  onViewFullHistory?: () => void;
+  onOpenFile?: (filePath: string, line?: number) => void;
   onOpenSession?: (sessionId: string) => void;
   /** Completion sound state + controls, owned by AppShell so tasks finishing in
    *  a non-active workspace can still ring. */
@@ -189,7 +190,7 @@ function ProcessDetailsGroup({ messageCount, toolCallCount, defaultExpanded = fa
   );
 }
 
-export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionDraftKey, onAgentEnd, onAttentionNeeded, onSessionCreated, onSessionForked, modelsRefreshKey, chatInputRef, onBranchDataChange, onSystemPromptChange, onSystemToolsChange, onSystemInfoLoaderChange, onSessionStatsChange, onSessionStatsPanelOpen, onContextUsageChange, onOpenFile, onOpenSession, soundEnabled = true, onSoundToggle, playDoneSound = () => {}, unlockAudio }: Props) {
+export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionDraftKey, onAgentEnd, onAttentionNeeded, onSessionCreated, onSessionForked, modelsRefreshKey, chatInputRef, onBranchDataChange, onSystemPromptChange, onSystemToolsChange, onSystemInfoLoaderChange, onSessionStatsChange, onSessionStatsPanelOpen, onContextUsageChange, onViewFullHistory, onOpenFile, onOpenSession, soundEnabled = true, onSoundToggle, playDoneSound = () => {}, unlockAudio }: Props) {
   const { t } = useI18n();
   const isMobile = useIsMobile();
   const completionNotificationsEnabled = session?.relation?.kind !== "subagent";
@@ -219,7 +220,7 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
     loading, error, messages, entryIds, historyCursor, hasEarlierMessages, streamState,
     agentRunning, submittingImages, bashRunning, pendingBash, modelNames, modelList, modelError, modelScopeWarnings, modelThinkingLevels, modelThinkingLevelMaps, toolPreset, thinkingLevel,
     retryInfo, contextUsage, forkingEntryId,
-    isCompacting, compactError, compactResult, displayModel: displayModelValue, modelSwitching, sessionStats,
+    isCompacting, compactError, compactResult, lastSuccessfulCompact, displayModel: displayModelValue, modelSwitching, sessionStats,
     slashCommands, slashCommandsLoading, queuedMessages,
     notices, extensionDialog, extensionCustomUi, extensionStatuses, extensionWidgets, respondToExtensionUi, sendExtensionCustomInput, setNoticePaused,
     isAutoModelSelection,
@@ -357,6 +358,8 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
   // (the streaming message lives in streamState), so memoized MessageViews
   // skip re-rendering on every message_update event. An inline `new Map()`
   // here used to defeat MessageView's memo() on each streamed chunk.
+  const activeToolIds = useMemo(() => agentPhase?.kind === "running_tools"
+    ? new Set(agentPhase.tools.map(tool => tool.id)) : undefined, [agentPhase]);
   const toolResultsMap = useMemo(() => {
     const map = new Map<string, ToolResultMessage>();
     for (const msg of messages) {
@@ -516,10 +519,12 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
       isCompacting={isCompacting}
       compactError={compactError}
       compactResult={compactResult}
+      lastSuccessfulCompact={lastSuccessfulCompact}
       toolPreset={toolPreset}
       onToolPresetChange={session || isNew ? handleToolPresetChange : undefined}
       thinkingLevel={thinkingLevel}
       onThinkingLevelChange={session || isNew ? handleThinkingLevelChange : undefined}
+      modelThinkingLevels={modelThinkingLevels}
       availableThinkingLevels={availableThinkingLevels}
       thinkingLevelMap={currentThinkingLevelMap}
       retryInfo={retryInfo}
@@ -716,6 +721,7 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
                     key={`${keyPrefix}-view-${idx}`}
                     message={msg}
                     toolResults={toolResultsMap}
+                    activeToolIds={activeToolIds}
                     modelNames={modelNames}
                     cwd={messageCwd}
                     onOpenFile={onOpenFile}
@@ -844,12 +850,19 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
                        {t("chat.loadEarlier")}
                     </div>
                   )}
+                  {messages.some(message => message.role === "custom" && message.customType === "compaction") && (
+                    <div data-compacted-history className="py-2 text-center text-xs text-text-muted">
+                      {t("i18n.conversationCompacted")} {onViewFullHistory && (
+                        <button type="button" onClick={onViewFullHistory} className="cursor-pointer underline">{t("history.full")}</button>
+                      )}
+                    </div>
+                  )}
                   {rendered.slice(startIndex)}
                 </>
               );
             })()}
             {streamState.isStreaming && hasStreamingContent && streamState.streamingMessage && (
-              <MessageView message={streamState.streamingMessage as AgentMessage} isStreaming modelNames={modelNames} cwd={messageCwd} onOpenFile={onOpenFile} onOpenSession={onOpenSession} />
+              <MessageView message={streamState.streamingMessage as AgentMessage} isStreaming activeToolIds={activeToolIds} toolResults={toolResultsMap} modelNames={modelNames} cwd={messageCwd} onOpenFile={onOpenFile} onOpenSession={onOpenSession} />
             )}
 
             {agentRunning && !hasStreamingContent && agentPhase && (

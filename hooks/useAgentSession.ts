@@ -248,7 +248,9 @@ function noticeReducer(state: NoticeState, action: NoticeAction): NoticeState {
 function readCompactResult(result: unknown, reason: string): CompactResultInfo | null {
   if (!result || typeof result !== "object") return null;
   const r = result as CompactCommandResult;
-  if (typeof r.tokensBefore !== "number" || typeof r.estimatedTokensAfter !== "number") return null;
+  if (r.cancelled || typeof r.tokensBefore !== "number" || typeof r.estimatedTokensAfter !== "number"
+    || !Number.isFinite(r.tokensBefore) || !Number.isFinite(r.estimatedTokensAfter)
+    || r.tokensBefore < 0 || r.estimatedTokensAfter < 0) return null;
   return { reason, tokensBefore: r.tokensBefore, estimatedTokensAfter: r.estimatedTokensAfter };
 }
 
@@ -339,7 +341,20 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
   // The matching SSE start may arrive after the click; only an end or another command retires it.
   const compactCommandRef = useRef(0);
   const [compactError, setCompactError] = useState<string | null>(null);
-  const [compactResult, setCompactResult] = useState<CompactResultInfo | null>(null);
+  const [compactResult, setCompactFeedback] = useState<CompactResultInfo | null>(null);
+  const [lastSuccessfulCompact, setLastSuccessfulCompact] = useState<CompactResultInfo | null>(null);
+  // A command and its SSE end describe the same operation. Only the first result belongs to this view.
+  const acceptCompactResult = useRef(true);
+  const setCompactResult = useCallback((result: CompactResultInfo | null) => {
+    setCompactFeedback(result);
+    if (result) setLastSuccessfulCompact(result);
+  }, []);
+  const clearCompactView = useCallback(() => {
+    acceptCompactResult.current = false;
+    setCompactFeedback(null);
+    setCompactError(null);
+    setLastSuccessfulCompact(null);
+  }, []);
   const [agentPhase, setAgentPhase] = useState<AgentPhase>(null);
   const [promptAnchorActive, setPromptAnchorActive] = useState(false);
   const [slashCommands, setSlashCommands] = useState<SlashCommandInfo[]>([]);
@@ -758,25 +773,6 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
   const maintainEventsConnected = useCallback((sid: string) => {
     eventConnectionRef.current!.maintain(sid);
   }, []);
-
-  // A different browser can start this session after it was opened here.
-  // The sidebar's lightweight running-state poll gives us a cheap signal to
-  // attach to the existing SSE stream without adding another synchronization
-  // protocol to the chat.
-  useEffect(() => {
-    if (!session?.id || !sessionRunning) return;
-    maintainEventsConnected(session.id);
-    return () => {
-      if (
-        sessionIdRef.current === session.id
-        && !agentRunningRef.current
-        && !eventStreamGraceActiveRef.current
-        && (sessionPropIdRef.current !== session.id || !sessionRunningRef.current)
-      ) {
-        eventConnectionRef.current?.close();
-      }
-    };
-  }, [maintainEventsConnected, session?.id, sessionRunning]);
 
   const respondToExtensionUi = useCallback(async (
     request: ExtensionUiDialogRequest,
@@ -1210,7 +1206,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
           if (msg?.role === "assistant") {
             dispatch({ type: "snapshot", message: msg });
             if (msg.content.length > 0) setAgentPhase(null);
-          } else if (msg) {
+          } else if (msg && msg.role !== "toolResult") {
             setAgentPhase(null);
           }
         } else {
@@ -1262,7 +1258,9 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
           setMessages((prev) => [...prev, normalizeToolCalls(completed)]);
         }
         dispatch({ type: "end" });
-        setAgentPhase({ kind: "waiting_model" });
+        // A parallel tool may still be executing when its sibling's result arrives.
+        setAgentPhase(prev => completed?.role === "toolResult" && prev?.kind === "running_tools"
+          ? prev : { kind: "waiting_model" });
         break;
       }
       case "tool_execution_start": {
@@ -1319,6 +1317,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
       case "auto_compaction_start":
       case "compaction_start":
         setIsCompacting(true);
+        acceptCompactResult.current = true;
         setCompactError(null);
         setCompactResult(null);
         break;
@@ -1326,11 +1325,13 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
       case "compaction_end":
         setIsCompacting(false);
         compactCommandRef.current++;
+        if (!acceptCompactResult.current) break;
+        acceptCompactResult.current = false;
         if (event.errorMessage) {
           setCompactError(event.errorMessage as string);
           setCompactResult(null);
         } else if (!event.aborted) {
-          setCompactResult(readCompactResult(event.result, (event.reason as string | undefined) ?? "auto"));
+          setCompactResult(readCompactResult(event.result, typeof event.reason === "string" ? event.reason : event.type === "auto_compaction_end" ? "auto" : ""));
           if (sessionIdRef.current) loadSession(sessionIdRef.current);
         }
         break;
@@ -1338,7 +1339,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
         handleExtensionUiRequest(event as ExtensionUiRequest);
         break;
     }
-  }, [addNotice, beginQueueRead, cancelEventStreamGrace, handleExtensionUiRequest, loadSession, notifyPromptStage, onAgentEnd, scheduleEventStreamClose, scrollToBottom, setIsCompacting, setQueuedMessages, settleUiStage]);
+  }, [addNotice, beginQueueRead, cancelEventStreamGrace, handleExtensionUiRequest, loadSession, notifyPromptStage, onAgentEnd, scheduleEventStreamClose, scrollToBottom, setCompactResult, setIsCompacting, setQueuedMessages, settleUiStage]);
   handleAgentEventRef.current = handleAgentEvent;
 
   const handleSend = useCallback(async (message: string, images?: AttachedImage[]) => {
@@ -1540,12 +1541,14 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
     const sid = sessionIdRef.current;
     if (!sid) return;
     sendAgentCommand(sid, { type: "navigate_tree", targetId: entryId }).catch(() => {});
+    clearCompactView();
     setActiveLeafId(entryId);
     await loadContext(sid, entryId);
-  }, [loadContext]);
+  }, [clearCompactView, loadContext]);
 
   const handleLeafChange = useCallback(async (leafId: string | null) => {
     if (bashRunningRef.current) return;
+    clearCompactView();
     setActiveLeafId(leafId);
     const sid = sessionIdRef.current;
     if (!sid) return;
@@ -1553,7 +1556,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
     if (leafId) {
       sendAgentCommand(sid, { type: "navigate_tree", targetId: leafId }).catch(() => {});
     }
-  }, [loadContext]);
+  }, [clearCompactView, loadContext]);
 
   const handleModelChange = useCallback(async (provider: string, modelId: string) => {
     if (isNew) {
@@ -1604,21 +1607,26 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
     const sid = sessionIdRef.current;
     if (!sid || isCompacting) return;
     const command = ++compactCommandRef.current;
+    acceptCompactResult.current = true;
     setIsCompacting(true);
     setCompactError(null);
     setCompactResult(null);
     try {
       const result = await sendAgentCommand<CompactCommandResult>(sid, { type: "compact" });
+      if (command !== compactCommandRef.current || !acceptCompactResult.current) return;
+      acceptCompactResult.current = false;
       if (result?.cancelled === true) return;
       setCompactResult(readCompactResult(result, "manual"));
       await loadSession(sid, true);
     } catch (e) {
+      if (command !== compactCommandRef.current || !acceptCompactResult.current) return;
+      acceptCompactResult.current = false;
       setCompactError(e instanceof Error ? e.message : String(e));
       setCompactResult(null);
     } finally {
       if (command === compactCommandRef.current) setIsCompacting(false);
     }
-  }, [isCompacting, loadSession, setIsCompacting]);
+  }, [isCompacting, loadSession, setCompactResult, setIsCompacting]);
 
   const loadModels = useCallback(async (signal?: AbortSignal) => {
     const modelCwd = newSessionCwd ?? session?.cwd ?? "";
@@ -1672,6 +1680,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
         case "compact": {
           if (!sid || isCompacting) return complete({ handled: true, error: "No active session to compact" });
           compactCommand = ++compactCommandRef.current;
+          acceptCompactResult.current = true;
           setIsCompacting(true);
           setCompactError(null);
           setCompactResult(null);
@@ -1679,6 +1688,8 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
             type: "compact",
             ...(args ? { customInstructions: args } : {}),
           });
+          if (compactCommand !== compactCommandRef.current || !acceptCompactResult.current) return { handled: true };
+          acceptCompactResult.current = false;
           if (result?.cancelled === true) return { handled: true };
           setCompactResult(readCompactResult(result, "manual"));
           if (await loadSession(sid, true)) promoteNewSession();
@@ -1748,11 +1759,15 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
           return { handled: false };
       }
     } catch (e) {
+      if (compactCommand !== undefined) {
+        if (compactCommand !== compactCommandRef.current || !acceptCompactResult.current) return { handled: true };
+        acceptCompactResult.current = false;
+      }
       return complete({ handled: true, error: e instanceof Error ? e.message : String(e) });
     } finally {
       if (compactCommand === compactCommandRef.current) setIsCompacting(false);
     }
-  }, [activeLeafId, addNotice, ensureNewSession, isCompacting, loadModels, loadSession, loadSlashCommands, loadTools, promoteNewSession, onSessionForked, onSessionStatsPanelOpen, setIsCompacting]);
+  }, [activeLeafId, addNotice, ensureNewSession, isCompacting, loadModels, loadSession, loadSlashCommands, loadTools, promoteNewSession, onSessionForked, onSessionStatsPanelOpen, setCompactResult, setIsCompacting]);
 
   // Let AgentSession.prompt decide atomically whether to queue against the
   // current run or start a new turn if it settled while the request was in
@@ -1999,6 +2014,22 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Attach to runs observed by the sidebar after mount restores the lifecycle flag, including on effect replay.
+  useEffect(() => {
+    if (!session?.id || !sessionRunning) return;
+    maintainEventsConnected(session.id);
+    return () => {
+      if (
+        sessionIdRef.current === session.id
+        && !agentRunningRef.current
+        && !eventStreamGraceActiveRef.current
+        && (sessionPropIdRef.current !== session.id || !sessionRunningRef.current)
+      ) {
+        eventConnectionRef.current?.close();
+      }
+    };
+  }, [maintainEventsConnected, session?.id, sessionRunning]);
+
   useEffect(() => {
     onSystemPromptChange?.(systemPrompt);
   }, [systemPrompt, onSystemPromptChange]);
@@ -2053,7 +2084,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
 
   useEffect(() => {
     if (!compactResult) return;
-    const t = setTimeout(() => setCompactResult(null), 6000);
+    const t = setTimeout(() => setCompactFeedback(null), 6000);
     return () => clearTimeout(t);
   }, [compactResult]);
 
@@ -2111,7 +2142,7 @@ export function useAgentSession(opts: UseAgentSessionOptions) {
     data, loading, error, activeLeafId, messages, entryIds, historyCursor, hasEarlierMessages, streamState,
     agentRunning, submittingImages, modelNames, modelList, modelError, modelScopeWarnings, modelThinkingLevels, modelThinkingLevelMaps, newSessionModel, toolPreset, thinkingLevel,
     retryInfo, contextUsage, systemPrompt, forkingEntryId,
-    isCompacting, compactError, compactResult, currentModel, displayModel, modelSwitching, sessionStats,
+    isCompacting, compactError, compactResult, lastSuccessfulCompact, currentModel, displayModel, modelSwitching, sessionStats,
     slashCommands, slashCommandsLoading, queuedMessages,
     notices: noticeState.visible, extensionDialog, extensionCustomUi, extensionStatuses, extensionWidgets, respondToExtensionUi, sendExtensionCustomInput,
     isAutoModelSelection: isNew && newSessionModel === null,

@@ -1,3 +1,13 @@
+export function modelTypeKey(type?: string) {
+  switch (type) {
+    case undefined:
+    case "chat": return "models.chatType";
+    case "classifier": return "models.classifierType";
+    case "image": return "models.imageType";
+    default: return "i18n.unknown";
+  }
+}
+
 export interface CompatEntry {
   compat?: Record<string, unknown>;
 }

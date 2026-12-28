@@ -8,6 +8,7 @@ export interface ModelSelectorOption {
   provider: string;
   modelId: string;
   name: string;
+  thinkingLevels?: string[];
 }
 
 interface ModelSelectorProps {
@@ -38,11 +39,12 @@ export function filterModelOptions(options: ModelSelectorOption[], query: string
   const normalizedQuery = query.trim().toLocaleLowerCase();
   if (!normalizedQuery) return options;
 
-  return options.filter((option) => (
-    `${option.name} ${option.modelId}`
-      .toLocaleLowerCase()
-      .includes(normalizedQuery)
-  ));
+  const compact = (value: string) => value.replace(/[\s._-]+/g, "");
+  const short = compact(normalizedQuery);
+  return options.filter(option => [option.name, option.modelId].some(field => {
+    const value = field.toLocaleLowerCase();
+    return value.includes(normalizedQuery) || (short.length > 0 && compact(value).includes(short));
+  }));
 }
 
 export function ModelSelector({
@@ -298,6 +300,7 @@ export function ModelSelector({
                       key={`${option.provider}:${option.modelId}`}
                       active={option.modelId === value?.modelId && option.provider === value?.provider}
                       label={option.name}
+                      levels={option.thinkingLevels?.filter(level => level !== "auto").join(" · ")}
                       onClick={() => choose(option)}
                     />
                   ))}
@@ -311,7 +314,8 @@ export function ModelSelector({
   );
 }
 
-function ModelOptionButton({ active, label, onClick }: { active: boolean; label: string; onClick: () => void }) {
+function ModelOptionButton({ active, label, levels, onClick }: { active: boolean; label: string; levels?: string; onClick: () => void }) {
+  const { t } = useI18n();
   return (
     <button
       type="button"
@@ -325,7 +329,10 @@ function ModelOptionButton({ active, label, onClick }: { active: boolean; label:
       {active
         ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true"><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
         : <span style={{ width: 10, flexShrink: 0 }} />}
-      <span title={label} style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }}>{label}</span>
+      <span style={{ minWidth: 0 }}>
+        <span title={label} style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</span>
+        {levels && <small style={{ display: "block", whiteSpace: "normal", overflowWrap: "anywhere", color: "var(--text-dim)" }}>{t("chat.thinkingLevels")}: {levels}</small>}
+      </span>
     </button>
   );
 }

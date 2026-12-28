@@ -47,6 +47,8 @@ interface Props {
   gitRefreshKey?: number;
   initialDisplayMode?: DisplayMode;
   initialState?: FileViewerState;
+  lineRequest?: { line: number };
+  onLineHandled?: (request: { line: number }) => void;
   onStateChange?: (state: FileViewerState) => void;
   watchEnabled?: boolean;
 }
@@ -942,6 +944,8 @@ export function FileViewer(props: Props) {
 }
 
 function FileViewerContent({
+  lineRequest,
+  onLineHandled,
   filePath,
   cwd,
   sourceSessionId,
@@ -965,6 +969,8 @@ function FileViewerContent({
   }
   return (
     <TextFileViewer
+      lineRequest={lineRequest}
+      onLineHandled={onLineHandled}
       filePath={filePath}
       cwd={cwd}
       sourceSessionId={sourceSessionId}
@@ -981,6 +987,8 @@ function FileViewerContent({
 }
 
 function TextFileViewer({
+  lineRequest,
+  onLineHandled,
   filePath,
   cwd,
   sourceSessionId,
@@ -1177,6 +1185,9 @@ function TextFileViewer({
     void fetchGitDiff(filePath);
   }, [fetchGitDiff, filePath, gitRefreshKey]);
 
+  const lines = useMemo(() => (data?.content ?? "").split("\n"), [data?.content]);
+  const targetLine = lineRequest && lineRequest.line <= lines.length ? lineRequest.line : undefined;
+
   useEffect(() => {
     // HTML gets the same rendered-first treatment as markdown: a generated page
     // is usually more useful viewed than read as source. Both have a preview
@@ -1187,9 +1198,9 @@ function TextFileViewer({
       && (data?.language === "markdown" || data?.language === "html")
     ) {
       defaultPreviewEligibleRef.current = false;
-      updateDisplayMode("preview");
+      if (!targetLine) updateDisplayMode("preview");
     }
-  }, [data?.language, updateDisplayMode]);
+  }, [data?.language, targetLine, updateDisplayMode]);
 
   const hasGitDiff = gitDiff?.supported === true && typeof gitDiff.patch === "string";
   const isDeletedDiff = hasGitDiff && gitDiff.status === "deleted";
@@ -1287,6 +1298,24 @@ function TextFileViewer({
     requestedInitialDisplayMode,
   ]);
 
+  useEffect(() => {
+    if (!lineRequest || loading) return;
+    if (!error && !isDeletedDiff && targetLine) {
+      if (scrollRestorePendingRef.current) return;
+      if (displayMode !== "source") {
+        updateDisplayMode("source");
+        return;
+      }
+      const content = contentRef.current;
+      const target = content?.querySelector<HTMLElement>(`.file-source-line[data-line-number="${lineRequest.line}"]`);
+      if (content && target) {
+        content.scrollTop += target.getBoundingClientRect().top - content.getBoundingClientRect().top - (content.clientHeight - target.offsetHeight) / 2;
+        viewerStateRef.current.scrollTop = content.scrollTop;
+      }
+    }
+    onLineHandled?.(lineRequest);
+  }, [displayMode, error, gitDiffResolved, isDeletedDiff, lineRequest, loading, onLineHandled, targetLine, updateDisplayMode]);
+
   if (loading || (requestedInitialDisplayMode === "diff" && gitDiffLoading && !data)) {
     return (
       <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", fontSize: 13 }}>
@@ -1311,7 +1340,6 @@ function TextFileViewer({
   const isMarkdown = language === "markdown";
   const hasPreview = isHtml || isMarkdown;
   const markdownDirectory = getFileDirectory(filePath);
-  const lines = content.split("\n");
   const useLightweightSource = lines.length > SOURCE_HIGHLIGHT_MAX_LINES;
   const effectiveDisplayMode = isDeletedDiff ? "diff" : displayMode;
   const displayModes: DisplayMode[] = isDeletedDiff

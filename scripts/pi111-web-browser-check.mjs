@@ -171,11 +171,11 @@ try {
       if (outcome === 'cancel') {
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         if (detailRequests !== before) regressions.push(`${text || 'button'} reloaded session`);
-        if (/Compacted context|Command completed|tokens \(.* saved\)|Internal error|fixture compaction failed/.test(await page.locator('body').innerText())) {
+        if (/Compacted context|Command completed|After \(estimated\)|Last successful compaction|Internal error|fixture compaction failed/.test(await page.locator('body').innerText())) {
           regressions.push(`${text || 'button'} displayed a result`);
         }
       } else if (outcome === 'success') {
-        await page.getByText(/800 -> 300 tokens/).first().waitFor();
+        await page.getByText(/Manual · Before: 800 → After \(estimated\): 300 tokens \(-62\.5%\)/).first().waitFor();
         if (text) await page.getByText('Compacted context', { exact: true }).first().waitFor();
       } else {
         await page.getByText('fixture compaction failed', { exact: true }).first().waitFor();

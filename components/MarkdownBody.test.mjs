@@ -30,6 +30,14 @@ test("opens non-file markdown links in a safe new tab", () => {
   assert.doesNotMatch(html, /\snode=/);
 });
 
+test('line links retain their href and stay in the app', () => {
+  for (const suffix of [':128:3', '#L128']) {
+    const html = renderMarkdown(`[file](src/a.ts${suffix})`);
+    assert.ok(html.includes(`href="src/a.ts${suffix}"`));
+    assert.doesNotMatch(html, /target=/);
+  }
+});
+
 test("keeps local file markdown links in the app", () => {
   const html = renderMarkdown("[file](components/MarkdownBody.tsx)");
 

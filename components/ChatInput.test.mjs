@@ -13,6 +13,18 @@ const { ModelSelector } = await jiti.import("./ModelSelector.tsx");
 const { clearDraft, getDraft, mergeRestoredSubmissionDraft, mergeRestoredSubmissionText, rekeyDraft, setDraft } = await jiti.import("@/lib/draft-store.ts");
 const { I18nProvider } = await jiti.import("@/hooks/useI18n");
 
+test('recent compaction compares exact counts without claiming savings for growth', () => {
+  for (const [tokensBefore, estimatedTokensAfter, change] of [[100, 25, '-75.0%'], [0, 10, '—'], [10, 12, '+20.0%']]) {
+    const lastSuccessfulCompact = { reason: 'manual', tokensBefore, estimatedTokensAfter };
+    const html = renderToStaticMarkup(React.createElement(I18nProvider, null,
+      React.createElement(ChatInput, { lastSuccessfulCompact, isStreaming: false, onCompact() {} })));
+    assert.match(html, /<summary[^>]*>Last successful compaction/);
+    assert.ok(html.includes(change));
+    assert.match(html, /Manual.*estimated/i);
+    assert.doesNotMatch(html, / saved/);
+  }
+});
+
 test("renders the upstream model error", () => {
   const html = renderToStaticMarkup(
     React.createElement(ModelErrorBanner, {
@@ -137,6 +149,17 @@ test("filters model options by name and id", () => {
   assert.equal(filterModelOptions(options, "anthropic/claude").length, 0);
   assert.equal(filterModelOptions(options, "missing").length, 0);
   assert.equal(filterModelOptions(options, "  "), options);
+});
+
+test("searches compact model versions without joining unrelated fields", () => {
+  const opus = { name: 'Claude Opus 5.6', modelId: 'foo', provider: 'sample' };
+  const gpt = { name: 'Astra', modelId: 'gpt-6.3_astra', provider: 'sample' };
+  const options = [opus, gpt];
+  assert.deepEqual(filterModelOptions(options, 'Opus56'), [opus]);
+  assert.deepEqual(filterModelOptions(options, 'gpt 63'), [gpt]);
+  assert.deepEqual(filterModelOptions(options, '56foo'), []);
+  assert.deepEqual(filterModelOptions(options, '---'), []);
+  assert.deepEqual(filterModelOptions(options, 'sample'), []);
 });
 
 test("renders the shared field model selector as a disabled gray control", () => {

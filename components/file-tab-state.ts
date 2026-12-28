@@ -5,12 +5,14 @@ interface OpenFileTabInput {
   fileName: string;
   filePath: string;
   modeHint?: "diff";
+  line?: number;
   remoteSessionId?: string;
   sourceSessionId?: string | null;
   tabId: string;
 }
 
 export function openFileTab(tabs: Tab[], input: OpenFileTabInput): Tab[] {
+  const lineRequest = input.line && !input.remoteSessionId ? { line: input.line } : undefined;
   const existing = tabs.find((tab) => tab.id === input.tabId);
   if (!existing) {
     return [...tabs, {
@@ -27,6 +29,7 @@ export function openFileTab(tabs: Tab[], input: OpenFileTabInput): Tab[] {
         scrollLeft: 0,
       } : undefined,
       viewerRevision: 0,
+      lineRequest,
     }];
   }
 
@@ -34,11 +37,11 @@ export function openFileTab(tabs: Tab[], input: OpenFileTabInput): Tab[] {
     input.sourceSessionId && existing.sourceSessionId !== input.sourceSessionId,
   );
   const sourceUnchanged = !sourceChanged;
-  if (sourceUnchanged && !input.modeHint) return tabs;
+  if (sourceUnchanged && !input.modeHint && !lineRequest && !existing.lineRequest) return tabs;
 
   return tabs.map((tab) => {
     if (tab.id !== input.tabId) return tab;
-    const next: Tab = { ...tab };
+    const next: Tab = { ...tab, lineRequest };
     if (sourceChanged) next.sourceSessionId = input.sourceSessionId;
     if (input.modeHint) {
       next.initialDisplayMode = input.modeHint;

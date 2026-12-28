@@ -26,6 +26,12 @@ test("uses shared sidebar sizing for providers and matching indented model rows"
   assert.match(cssSource, /\.models-sidebar-indented-item \{[\s\S]*?padding-left: 26px/);
 });
 
+test('model row labels use declared purpose, not input modalities', async () => {
+  const { modelTypeKey } = await jiti.import('./models-config-helpers.ts');
+  assert.deepEqual([undefined, 'chat', 'classifier', 'image', 'future'].map(modelTypeKey),
+    ['models.chatType', 'models.chatType', 'models.classifierType', 'models.imageType', 'i18n.unknown']);
+});
+
 test("ignores malformed auth provider responses", () => {
   assert.match(
     source,

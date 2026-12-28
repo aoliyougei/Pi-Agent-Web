@@ -13,10 +13,6 @@ function normalizeFilePathSlashes(filePath: string): string {
   return filePath;
 }
 
-function stripLineSuffix(filePath: string): string {
-  return filePath.replace(/:\d+(?::\d+)?$/, "");
-}
-
 function normalizeLocalPath(filePath: string): string {
   const normalized = normalizeFilePathSlashes(filePath);
   const isWindowsDrive = /^[a-zA-Z]:\//.test(normalized);
@@ -79,6 +75,14 @@ export function resolveLocalFileHref(
   baseDir?: string,
   relativeRoot = baseDir,
 ): string | null {
+  return resolveLocalFileLink(href, baseDir, relativeRoot)?.filePath ?? null;
+}
+
+export function resolveLocalFileLink(
+  href: string | undefined,
+  baseDir?: string,
+  relativeRoot = baseDir,
+): { filePath: string; line?: number } | null {
   if (!href) return null;
 
   const cleanHref = href.split("#", 1)[0].split("?", 1)[0].trim();
@@ -113,9 +117,12 @@ export function resolveLocalFileHref(
 
   if (!candidate) return null;
 
-  const filePath = stripLineSuffix(normalizeLocalPath(candidate));
+  const path = normalizeLocalPath(candidate);
+  const suffix = /:(\d+)(?::\d+)?$/.exec(path);
+  const filePath = suffix ? path.slice(0, suffix.index) : path;
   if (candidateKind === "relative" && relativeRoot && !isPathInside(filePath, relativeRoot)) return null;
-  return filePath;
+  const line = Number(href.trim().match(/#L(\d+)$/)?.[1] ?? suffix?.[1]);
+  return Number.isSafeInteger(line) && line > 0 ? { filePath, line } : { filePath };
 }
 
 /** Resolve a filesystem path without applying URL or source-location syntax. */

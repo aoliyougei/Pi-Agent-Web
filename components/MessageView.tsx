@@ -180,11 +180,12 @@ function loadThinkingContent(sessionId: string, entryId: string, blockIndex: num
 
 interface Props {
   message: AgentMessage;
+  activeToolIds?: ReadonlySet<string>;
   isStreaming?: boolean;
   toolResults?: Map<string, ToolResultMessage>;
   modelNames?: Record<string, string>;
   cwd?: string;
-  onOpenFile?: (filePath: string) => void;
+  onOpenFile?: (filePath: string, line?: number) => void;
   onOpenSession?: (sessionId: string) => void;
   entryId?: string;
   onFork?: (entryId: string) => void;
@@ -250,12 +251,12 @@ function haveSameRelevantToolResults(
   return true;
 }
 
-export const MessageView = memo(function MessageView({ message, isStreaming, toolResults, modelNames, cwd, onOpenFile, onOpenSession, entryId, onFork, forking, onNavigate, prevAssistantEntryId, onEditContent, showTimestamp, prevTimestamp, sessionId, writtenFiles }: Props) {
+export const MessageView = memo(function MessageView({ message, isStreaming, activeToolIds, toolResults, modelNames, cwd, onOpenFile, onOpenSession, entryId, onFork, forking, onNavigate, prevAssistantEntryId, onEditContent, showTimestamp, prevTimestamp, sessionId, writtenFiles }: Props) {
   if (message.role === "user") {
     return <UserMessageView message={message as UserMessage} cwd={cwd} onOpenFile={onOpenFile} entryId={entryId} onFork={onFork} forking={forking} onNavigate={onNavigate} prevAssistantEntryId={prevAssistantEntryId} onEditContent={onEditContent} />;
   }
   if (message.role === "assistant") {
-    return <AssistantMessageView message={message as AssistantMessage} isStreaming={isStreaming} toolResults={toolResults} modelNames={modelNames} cwd={cwd} onOpenFile={onOpenFile} onOpenSession={onOpenSession} showTimestamp={showTimestamp} prevTimestamp={prevTimestamp} sessionId={sessionId} entryId={entryId} writtenFiles={writtenFiles} />;
+    return <AssistantMessageView message={message as AssistantMessage} isStreaming={isStreaming} activeToolIds={activeToolIds} toolResults={toolResults} modelNames={modelNames} cwd={cwd} onOpenFile={onOpenFile} onOpenSession={onOpenSession} showTimestamp={showTimestamp} prevTimestamp={prevTimestamp} sessionId={sessionId} entryId={entryId} writtenFiles={writtenFiles} />;
   }
   if (message.role === "toolResult") {
     // Rendered inline under its toolCall — skip standalone rendering if paired
@@ -263,7 +264,7 @@ export const MessageView = memo(function MessageView({ message, isStreaming, too
   }
   if (message.role === "custom") {
     if ((message as CustomMessage).customType === "compaction") {
-      return <CompactionMessageView message={message as CustomMessage} />;
+      return <CompactionMessageView message={message as CustomMessage} cwd={cwd} onOpenFile={onOpenFile} />;
     }
     return <CustomMessageView message={message as CustomMessage} cwd={cwd} onOpenFile={onOpenFile} />;
   }
@@ -275,6 +276,9 @@ export const MessageView = memo(function MessageView({ message, isStreaming, too
   return prev.message === next.message
     && prev.isStreaming === next.isStreaming
     && haveSameRelevantToolResults(prev.message, prev.toolResults, next.toolResults)
+    && (prev.activeToolIds === next.activeToolIds || prev.message.role !== "assistant"
+      || prev.message.content.every(block => block.type !== "toolCall"
+        || !!prev.activeToolIds?.has(block.toolCallId) === !!next.activeToolIds?.has(block.toolCallId)))
     && prev.modelNames === next.modelNames
     && prev.cwd === next.cwd
     && prev.onOpenFile === next.onOpenFile
@@ -574,6 +578,7 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
 function AssistantMessageView({
   message,
   isStreaming,
+  activeToolIds,
   toolResults,
   modelNames,
   cwd,
@@ -586,6 +591,7 @@ function AssistantMessageView({
   writtenFiles,
 }: {
   message: AssistantMessage;
+  activeToolIds?: ReadonlySet<string>;
   isStreaming?: boolean;
   toolResults?: Map<string, ToolResultMessage>;
   modelNames?: Record<string, string>;
@@ -774,7 +780,7 @@ function AssistantMessageView({
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         {blockItems.map(({ block, originalIndex }) => (
-          <BlockView key={`${entryId ?? "stream"}-${originalIndex}`} block={block} toolResults={toolResults} isStreaming={isStreaming} streamingDuration={streamingDurations.get(originalIndex) ?? (block.type === "thinking" ? thinkingDurationFromFile : undefined)} toolCallDurations={toolCallDurations} cwd={cwd} onOpenFile={onOpenFile} onOpenSession={onOpenSession} sessionId={sessionId} entryId={entryId} blockIndex={originalIndex} />
+          <BlockView key={`${entryId ?? "stream"}-${originalIndex}`} block={block} activeToolIds={activeToolIds} toolResults={toolResults} isStreaming={isStreaming} streamingDuration={streamingDurations.get(originalIndex) ?? (block.type === "thinking" ? thinkingDurationFromFile : undefined)} toolCallDurations={toolCallDurations} cwd={cwd} onOpenFile={onOpenFile} onOpenSession={onOpenSession} sessionId={sessionId} entryId={entryId} blockIndex={originalIndex} />
         ))}
       </div>
 
@@ -807,9 +813,7 @@ function AssistantMessageView({
         display: "flex", alignItems: "center", gap: 8, marginTop: 4,
       }}>
         {message.usage && !isStreaming && (
-          <div style={{ fontSize: 11, color: "var(--text-dim)" }}>
-            {formatUsage(message.usage, t(message.usage.cost?.totalFromProvider === true ? "session.providerCost" : "session.estimatedCost"))}
-          </div>
+          <MessageUsage usage={message.usage} model={message.model} provider={message.provider} />
         )}
         {textContent && !isStreaming && (
           <button
@@ -852,7 +856,7 @@ function AssistantMessageView({
   );
 }
 
-function BlockView({ block, toolResults, isStreaming, streamingDuration, toolCallDurations, cwd, onOpenFile, onOpenSession, sessionId, entryId, blockIndex }: { block: AssistantContentBlock; toolResults?: Map<string, ToolResultMessage>; isStreaming?: boolean; streamingDuration?: number; toolCallDurations?: Map<string, number>; cwd?: string; onOpenFile?: (filePath: string) => void; onOpenSession?: (sessionId: string) => void; sessionId?: string; entryId?: string; blockIndex: number }) {
+function BlockView({ block, activeToolIds, toolResults, isStreaming, streamingDuration, toolCallDurations, cwd, onOpenFile, onOpenSession, sessionId, entryId, blockIndex }: { block: AssistantContentBlock; activeToolIds?: ReadonlySet<string>; toolResults?: Map<string, ToolResultMessage>; isStreaming?: boolean; streamingDuration?: number; toolCallDurations?: Map<string, number>; cwd?: string; onOpenFile?: (filePath: string) => void; onOpenSession?: (sessionId: string) => void; sessionId?: string; entryId?: string; blockIndex: number }) {
   if (block.type === "text") {
     return <TextBlock block={block as TextContent} isStreaming={isStreaming} cwd={cwd} onOpenFile={onOpenFile} />;
   }
@@ -863,7 +867,7 @@ function BlockView({ block, toolResults, isStreaming, streamingDuration, toolCal
     const tc = block as ToolCallContent;
     const result = toolResults?.get(tc.toolCallId);
     const duration = toolCallDurations?.get(tc.toolCallId);
-    return <ToolCallBlock block={tc} result={result} duration={duration} onOpenSession={onOpenSession} />;
+    return <ToolCallBlock block={tc} running={activeToolIds?.has(tc.toolCallId)} result={result} duration={duration} onOpenSession={onOpenSession} />;
   }
   return null;
 }
@@ -960,7 +964,7 @@ function isSubagentToolDetails(value: unknown): value is SubagentToolDetails {
   return details.kind === "pi-web-subagent" && typeof details.sessionId === "string";
 }
 
-function ToolCallBlock({ block, result, duration, onOpenSession }: { block: ToolCallContent; result?: ToolResultMessage; duration?: number; onOpenSession?: (sessionId: string) => void }) {
+function ToolCallBlock({ block, running, result, duration, onOpenSession }: { block: ToolCallContent; running?: boolean; result?: ToolResultMessage; duration?: number; onOpenSession?: (sessionId: string) => void }) {
   const { t } = useI18n();
   const [expanded, setExpanded] = useState(false);
   const inputStr = getToolCallInputText(block);
@@ -974,7 +978,11 @@ function ToolCallBlock({ block, result, duration, onOpenSession }: { block: Tool
     : null;
   const resultImages = getMessageImages(result?.content ?? []);
   const resultIsEmpty = resultText === null ? false : (resultText.trim() === "(no output)" || resultText.trim() === "");
-  const isError = result?.isError ?? false;
+  const isError = !!block.argumentsError || !!result?.isError;
+  const status = block.argumentsError ? t("chat.invalidArguments")
+    : result ? t(result.isError ? "i18n.failed" : "chat.toolSucceeded")
+    : running ? t("agentSwitcher.status.running")
+    : isStreamingInput ? t("chat.generatingToolInput") : t("chat.noResult");
   const subagent = isSubagentToolDetails(result?.details) ? result.details : null;
 
   return (
@@ -983,8 +991,8 @@ function ToolCallBlock({ block, result, duration, onOpenSession }: { block: Tool
         borderRadius: 7,
         overflow: "hidden",
         fontSize: 12,
-        border: isError ? "1px solid rgba(248,113,113,0.45)" : "1px solid rgba(34,197,94,0.25)",
-        background: isError ? "rgba(248,113,113,0.05)" : "rgba(34,197,94,0.04)",
+        border: isError ? "1px solid rgba(248,113,113,0.45)" : result ? "1px solid rgba(34,197,94,0.25)" : "1px solid var(--border)",
+        background: isError ? "rgba(248,113,113,0.05)" : result ? "rgba(34,197,94,0.04)" : "var(--bg-subtle)",
       }}
     >
       {/* ── Tool call header ── */}
@@ -1006,11 +1014,12 @@ function ToolCallBlock({ block, result, duration, onOpenSession }: { block: Tool
             textAlign: "left",
           }}
         >
-          <span style={{ color: isError ? "#f87171" : "#16a34a", fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: 11, flexShrink: 0 }}>
+          <span style={{ color: isError ? "#f87171" : result ? "#16a34a" : "var(--text-muted)", fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: 11, overflowWrap: "anywhere", maxWidth: "35%" }}>
             {block.toolName}
           </span>
+          <span style={{ fontSize: 11, maxWidth: "48%" }}>{status}</span>
           <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>
-            {isStreamingInput ? t("chat.generatingToolInput") : getToolPreview(block)}
+            {!isStreamingInput && getToolPreview(block)}
           </span>
           {duration !== undefined && (
             <span style={{ fontSize: 11, color: "var(--text-dim)", flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{duration}s</span>
@@ -1382,10 +1391,11 @@ function PairedResult({ text, images, isEmpty, isError }: {
   );
 }
 
-function CompactionMessageView({ message }: { message: CustomMessage }) {
+function CompactionMessageView({ message, cwd, onOpenFile }: { message: CustomMessage } & Pick<Props, "cwd" | "onOpenFile">) {
   const { t } = useI18n();
   const summary = getMessageText(message.content);
   const parsedSummary = useMemo(() => parseCompactionSummary(summary), [summary]);
+  const before = (message.details as { tokensBefore?: unknown } | undefined)?.tokensBefore;
   const time = formatTime(message.timestamp);
 
   return (
@@ -1420,10 +1430,13 @@ function CompactionMessageView({ message }: { message: CustomMessage }) {
              {t("i18n.conversationCompacted")}
           </div>
           <div style={{ marginTop: 3, marginBottom: 10, color: "var(--text)", fontSize: 14, lineHeight: 1.5 }}>
+             {typeof before === "number" && Number.isFinite(before) && before >= 0 && (
+               <div>{t("chat.beforeCompact")}: {before.toLocaleString()} tokens</div>
+             )}
              {t("i18n.compactionDescription")}
           </div>
           {parsedSummary.body ? (
-            <MarkdownBody className="markdown-compaction-message">{parsedSummary.body}</MarkdownBody>
+            <MarkdownBody className="markdown-compaction-message" cwd={cwd} onOpenFile={onOpenFile}>{parsedSummary.body}</MarkdownBody>
           ) : (
              <span style={{ color: "var(--text-dim)", fontSize: 12 }}>{t("i18n.noSummary")}</span>
           )}
@@ -1692,20 +1705,28 @@ function getToolPreview(block: ToolCallContent): string {
   return String(first).slice(0, 120);
 }
 
-function formatUsage(usage: {
-  input: number;
-  output: number;
-  cacheRead: number;
-  cacheWrite: number;
-  cost: { total: number };
-}, costLabel: string): string {
-  const parts = [];
-  if (usage.input) parts.push(`${usage.input.toLocaleString()} in`);
-  if (usage.output) parts.push(`${usage.output.toLocaleString()} out`);
-  if (usage.cacheRead) parts.push(`${usage.cacheRead.toLocaleString()} cache R`);
-  if (usage.cacheWrite) parts.push(`${usage.cacheWrite.toLocaleString()} cache W`);
-  if (Number.isFinite(usage.cost?.total)) parts.push(`${costLabel}: $${usage.cost.total.toFixed(4)}`);
-  return parts.join(" · ");
+function MessageUsage({ usage, provider, model }: Required<Pick<AssistantMessage, "usage" | "provider" | "model">>) {
+  const { t } = useI18n();
+  const keys = ["input", "output", "cacheRead", "cacheWrite"] as const;
+  const valid = (n: number) => Number.isFinite(n) && n >= 0;
+  const { input, output, cacheRead, cacheWrite, cost } = usage;
+  const prompt = [input, cacheRead, cacheWrite].every(valid) ? input + cacheRead + cacheWrite : NaN;
+  const total = valid(output) ? prompt + output : NaN;
+  const parts = keys.filter(key => Number.isFinite(cost?.[key]));
+  const summary = keys.filter(key => valid(usage[key]) && usage[key] > 0)
+    .map(key => `${t(`session.${key}`)} ${usage[key].toLocaleString()}`);
+  if (Number.isFinite(cost?.total)) {
+    summary.push(`${t(cost.totalFromProvider === true ? "session.providerCost" : "session.estimatedCost")}: $${cost.total.toFixed(4)}`);
+  }
+  return (
+    <details style={{ minWidth: 0, fontSize: 11, color: "var(--text-muted)", overflowWrap: "anywhere" }}>
+      <summary style={{ cursor: "pointer", paddingBlock: 4 }}>{summary.join(" · ") || t("chat.messageUsage")}</summary>
+      <div>{t("chat.messageUsage")} · {[provider, model].filter(Boolean).join("/") || "—"}</div>
+      <div>{keys.map(key => `${t(`session.${key}`)}: ${valid(usage[key]) ? usage[key].toLocaleString() : "—"}`).join(" · ")}</div>
+      <div>{t("session.total")}: {valid(total) ? total.toLocaleString() : "—"} · {t("chat.cacheHit")}: {valid(prompt) && prompt > 0 ? `${(cacheRead / prompt * 100).toFixed(1)}%` : "—"}</div>
+      {parts.length > 0 && <div style={{ marginTop: 4 }}>{t("chat.referenceCosts")}: {parts.map(key => `${t(`session.${key}`)} $${cost[key].toFixed(4)}`).join(" · ")}</div>}
+    </details>
+  );
 }
 
 function BashExecutionView({ message, sessionId }: { message: BashExecutionMessage; sessionId?: string }) {
