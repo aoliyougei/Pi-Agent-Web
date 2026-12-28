@@ -645,11 +645,9 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
                 <span style={{ fontSize: 28, fontWeight: 700, letterSpacing: 0, color: "var(--text)", flexShrink: 0, whiteSpace: "nowrap" }}>π</span>
                 <span style={{ fontSize: 22, color: "var(--text)", fontWeight: 700, letterSpacing: 0, flexShrink: 0, whiteSpace: "nowrap" }}>Pi Web</span>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 2, flexShrink: 0 }}>
-                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>
-                  pi-agent-web <span style={{ color: "var(--text)" }}>v{process.env.NEXT_PUBLIC_PROJECT_VERSION ?? "unknown"}</span>
-                </span>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 2, flexShrink: 0, fontSize: 11, color: "var(--text-muted)" }}>
                 <AgentVersion />
+                <span>pi-agent-web <span style={{ color: "var(--text)" }}>v{process.env.NEXT_PUBLIC_PROJECT_VERSION ?? "unknown"}</span></span>
               </div>
             </div>
             {chatInputElement}

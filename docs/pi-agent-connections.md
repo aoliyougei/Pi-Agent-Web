@@ -10,6 +10,8 @@ Without `PI_AGENT_RPC_URL`, there is no implicit default card: Web starts with a
 
 Selection is a same-origin, SameSite=Strict cookie containing only the profile ID. It covers fetch, native EventSource, file download and image requests. Tabs in the same browser share this cookie. Other open tabs reload when they detect a change (focus/visibility and a 500 ms poll). A stale tab's fetch requests are blocked as soon as its selected cookie changes, before it can send commands to the new backend. Existing streams may finish receiving events until the tab reloads. Switching removes session/cwd URL parameters and closes existing file tabs; server tasks keep running. Unsent in-memory drafts are lost. Local workspace and last-session memories are scoped per backend.
 
+Above the new-session input, the three lines show the selected backend's Pi version (`piVersion`), its `pi-agent-rpc` version (`serverVersion`), and the current `pi-agent-web` build version. The first two come from the same `/api/agent/version` response. They refresh every 30 seconds and on window focus, and show “Unknown” when unavailable. The Web version is independent of the backend.
+
 ## Standalone container
 
 ```sh

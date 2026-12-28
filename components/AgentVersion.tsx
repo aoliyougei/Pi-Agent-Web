@@ -25,7 +25,10 @@ export function AgentVersion() {
     window.addEventListener("focus", refresh);
     return () => { controller?.abort(); window.clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, []);
-  return <span style={{ fontSize: 11, color: "var(--text-muted)" }} title={version ? `Pi v${version.piVersion}` : undefined}>
-    pi-agent-rpc <span style={{ color: "var(--text)" }}>{version ? `v${version.serverVersion}` : t("backends.versionUnknown")}</span>
-  </span>;
+  return (
+    <>
+      <span>Pi <span style={{ color: "var(--text)" }}>{version ? `v${version.piVersion}` : t("i18n.unknown")}</span></span>
+      <span>pi-agent-rpc <span style={{ color: "var(--text)" }}>{version ? `v${version.serverVersion}` : t("i18n.unknown")}</span></span>
+    </>
+  );
 }
