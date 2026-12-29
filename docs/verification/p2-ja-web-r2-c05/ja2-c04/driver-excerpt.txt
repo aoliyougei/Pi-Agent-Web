@@ -1,0 +1,11 @@
+19:let n=0;async function checkpoint(name){const path=join(root,'meter');const rows=()=>existsSync(path)?readFileSync(path,'utf8').trim().split('\n'):[];const before=rows().length;child.kill('SIGUSR2');await until(()=>rows().length>before);const m=JSON.parse(rows().at(-1));console.log(JSON.stringify({name,n,...m}));n=0;return m;}
+21:const provider = createServer(async (req, res) => {
+22:  n++;let raw = '';
+51:    NODE_OPTIONS:'--import=/tmp/supp/meter.mjs',
+87:  await ask(id, 'warm');await checkpoint('warm');
+89:  await checkpoint('restart');mode = 'delegate'; await ask(id, 'delegate-now'); mode = 'echo';
+90:  await checkpoint('delegation');const file = (await cmd(id, 'get_session_stats')).sessionFile;
+99:  const {statSync}=await import('node:fs');const ino=p=>statSync(p).ino;const hash=p=>readFileSync(p);const before=hash(file);console.log(JSON.stringify({id,childId,parent:ino(file),child:ino(childFile)}));await checkpoint('setup');
+101:    if(!path)await cmd(id,'get_session_stats');else await request(name==='models'?'/api/models?cwd='+encodeURIComponent(root):'/api/sessions/'+id+path);assert.equal(n,0);const m=await checkpoint(name);assert.equal(m.calls['session-stats.js:computeSessionStats']??0,['detail','stats'].includes(name)?1:0);assert.ok(!m.calls['resolve.js:refreshStoredOAuthCredential']);assert.ok(!m.calls['session-runtime.js:startRpcSession']);
+103:  mode='burst';await cmd(id,'prompt',{message:'burst'});await until(async()=>!(await cmd(id,'get_state')).isPromptRunning);assert.equal((await cmd(id,'get_last_assistant_text')).text.length,124);assert.equal(n,1);const burst=await checkpoint('120chunks');assert.ok(!burst.calls['session-stats.js:computeSessionStats']);console.log('PASS');
+107:  rmSync(root, { recursive: true, force: true });

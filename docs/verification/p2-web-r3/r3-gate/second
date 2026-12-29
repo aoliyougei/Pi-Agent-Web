@@ -1,0 +1,4 @@
+{"phase":"full","live":true,"events":["initial","full","connected","summary"],"opened":1,"visible":1,"approvals":0,"errors":[]}
+{"phase":"full","live":false,"events":["initial","full","connected","summary"],"opened":0,"visible":0,"approvals":0,"errors":[]}
+{"phase":"summary","live":true,"events":["initial","full","summary","connected","summary"],"opened":1,"visible":1,"approvals":0,"errors":[]}
+{"phase":"summary","live":false,"events":["initial","full","summary","connected","summary"],"opened":0,"visible":0,"approvals":0,"errors":[]}

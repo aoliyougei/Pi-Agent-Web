@@ -1,0 +1,6 @@
+{"name":"warm","n":1,"seen":1,"calls":{"resolve.js:resolveProviderAuth":1,"resolve.js:refreshStoredOAuthCredential":1,"session-runtime.js:startRpcSession":3,"model-runtime.js:streamSimple":1,"sdk.js:createAgentSession":3,"provider-composer.js:streamSimple":1,"lazy.js:streamSimple":1,"openai-completions.js:streamSimple":1},"reads":{"205778141":24576}}
+{"name":"restart","n":0,"seen":1,"calls":{"resolve.js:refreshStoredOAuthCredential":1,"session-runtime.js:startRpcSession":1,"sdk.js:createAgentSession":1},"reads":{"205778141":18804}}
+{"name":"delegation","n":3,"seen":0,"calls":{"resolve.js:resolveProviderAuth":3,"model-runtime.js:streamSimple":3,"sdk.js:createAgentSession":1,"provider-composer.js:streamSimple":3,"lazy.js:streamSimple":3,"openai-completions.js:streamSimple":3},"reads":{"205778141":32768,"205786274":8192}}
+{"id":"01a2bcd9-1804-7082-9237-f7b9c5b9528d","childId":"01a2bcd9-2910-707e-a8b4-af1823b435de","parent":205778141,"child":205786274}
+{"name":"setup","n":0,"seen":0,"calls":{"session-stats.js:addUsage":5,"session-stats.js:computeSessionStats":2},"reads":{"205778141":16384,"205786274":20480}}
+{"name":"passive+detail+stats+models","n":0,"seen":0,"calls":{"session-stats.js:addUsage":8,"session-stats.js:computeSessionStats":2},"reads":{"205778141":32768,"205786274":30902}}

@@ -1,0 +1,11 @@
+PASS effective override, price tiers and same ID
+PASS virtual selection vs physical usage
+mixed 1 280 0.875 { knownCount: 5, missingCount: 2 }
+mixed 50 280 0.875 { knownCount: 5, missingCount: 2 }
+tier 99 0.000097
+tier 100 0.000098
+tier 101 0.000495
+OK abort
+OK expire
+OK overlap
+PASS independent usage and parallel classified requests 3 -> 0

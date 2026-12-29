@@ -1,0 +1,3 @@
+PASS independent SDK usage event and snapshot
+PASS extension-ui-e2e: ordinary methods round-trip and fire-and-forget events
+PASS custom-ui-e2e: frame/input/stale revision/close keyboard round-trip

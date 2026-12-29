@@ -1,0 +1,19 @@
+400 1000
+{
+  actual: {
+    protocolVersion: 1,
+    serverVersion: '0.6.0',
+    piVersion: '1.11.0',
+    piRevision: '968e93846beaa5c881d32ed95dd8b7be072e323f',
+    capabilities: [
+      'extension-ui',
+      'custom-ui',
+      'remote-files',
+      'subagents',
+      'session-locks',
+      'project-session-discovery'
+    ]
+  },
+  no: 401,
+  at: 2026-12-29T00:03:07.629Z
+}

@@ -119,42 +119,7 @@ export interface BashExecutionMessage {
 export type AgentMessage = UserMessage | AssistantMessage | ToolResultMessage | CustomMessage | BashExecutionMessage;
 
 export type ExtensionUiRequest =
-  | {
-      type: "extension_ui_request";
-      id: string;
-      method: "select";
-      title: string;
-      options: string[];
-      timeout?: number;
-      expiresAt?: number;
-    }
-  | {
-      type: "extension_ui_request";
-      id: string;
-      method: "confirm";
-      title: string;
-      message: string;
-      timeout?: number;
-      expiresAt?: number;
-    }
-  | {
-      type: "extension_ui_request";
-      id: string;
-      method: "input";
-      title: string;
-      placeholder?: string;
-      timeout?: number;
-      expiresAt?: number;
-    }
-  | {
-      type: "extension_ui_request";
-      id: string;
-      method: "editor";
-      title: string;
-      prefill?: string;
-      timeout?: number;
-      expiresAt?: number;
-    }
+  | import('@aoliyougei/pi-agent-contract').OrdinaryExtensionUiRequest
   | {
       type: "extension_ui_request";
       id: string;

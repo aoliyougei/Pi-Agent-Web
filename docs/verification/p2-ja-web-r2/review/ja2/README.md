@@ -1,0 +1,5 @@
+# RPC-WEB-PI111-PHASE2-JA-R2-01 — initial backend evidence
+
+Web pi-agent-web:0.2.12-p2-r3-candidate sha256:c46ba1fe0eab3ffb778cd8a0e179a9d2de48b9bbae982841698ce46e9f854fd7 + pi-agent-rpc:0.6.0-p2-r2-candidate sha256:c0f148d0c2aa952cc8e83c0601f5cc10350d744820efe30c7a4b7c61564c526b. Both inspected linux/amd64 Node 22.23.2. A–D matrix and E/F controls accepted per WEB-RPC-PI111-PHASE2-R3-01. No paired browser claim.
+
+RPC-only p2-ja2-rpc 61192c87bf13d93b522885639c8e954bf6bb8f832c9f351516fd3f53b1abd411, network none, 2 CPU/6 GiB. Run tests/p2-preflight.mjs 0.6.0 with no server injection. Compare ../base3.jsonl. summary.jsonl r = median ms, nearest-rank p95 ms (X cold max of two), peak MiB, median cgroup CPU ms, max ms; delta % vs old, budget first three fields only. All five fixture hashes and +132 B active open checked. Separate extra-client G 1 via tests/p2-extra.mjs, p2-trace S diagnostic, ../r2/r2-ui.mjs after tests/p2-history.mjs /tmp/mixed, r4-runtime, sse-replay-lifecycle. Times follow results order. SHA256SUMS excludes this note. Pending Web native browser, RC07 case correlation, remaining coverage and cross-review; no final score.

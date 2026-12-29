@@ -1,0 +1,2 @@
+/tmp/stream:Error: ENOENT: no such file or directory, open '/tmp/r2-http.ndjson'
+/tmp/bootstrap:Error: EACCES: permission denied, copyfile 'fixtures/pi140/phase2.ts.txt' -> 'phase2.ts'

@@ -1,0 +1,8 @@
+{"pair":"A","at":"2026-12-28T08:21:23.449Z","key":"unavailable","start":true}
+{"pair":"A","at":"2026-12-28T08:21:27.796Z"}
+{"pair":"A","at":"2026-12-28T08:21:28.483Z","status":500,"code":"prompt_rejected","accepted":false,"alert":0,"audit":[]}
+{"pair":"A","at":"2026-12-28T08:21:28.606Z","key":"unavailable","result":"PASS"}
+{"pair":"A","at":"2026-12-28T08:21:28.606Z","key":"pressure","start":true}
+{"pair":"A","at":"2026-12-28T08:21:32.817Z","parse":{"bytes":111399,"parse":3.0999999046325684}}
+{"pair":"A","at":"2026-12-28T08:21:33.043Z","ms":29.600000143051147,"dom":{"nodes":76,"hiddenRows":0},"reads":1}
+{"pair":"A","at":"2026-12-28T08:21:33.104Z","key":"pressure","result":"PASS"}

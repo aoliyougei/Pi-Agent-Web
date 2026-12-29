@@ -1,0 +1,3 @@
+{"at":1798443703597,"kind":"approval","mode":"before","status":null,"fixtureExecutions":0,"deliveredStatus":0}
+{"at":1798443704045,"kind":"approval","mode":"after","status":200,"fixtureExecutions":1,"deliveredStatus":0}
+{"at":1798443704463,"kind":"approval","mode":"delay","status":200,"fixtureExecutions":1,"deliveredStatus":200}

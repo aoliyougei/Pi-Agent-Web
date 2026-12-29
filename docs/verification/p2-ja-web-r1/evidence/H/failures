@@ -1,0 +1,28 @@
+configui.err
+locator.click: Timeout 8000ms exceeded.
+    at /tmp/run/ui.mjs:24:89 {
+resume-blocks-natural.err
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    at file:///tmp/run/resume-blocks.mjs:53:10
+second-events-last.err
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    at file:///tmp/run/resume-blocks.mjs:53:10
+second-natural.err
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    at file:///tmp/run/resume-blocks.mjs:53:10
+second-state-last.err
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    at file:///tmp/run/resume-blocks.mjs:53:10
+tcp-A.err
+TypeError: fetch failed
+    at async fetchState (file:///tmp/run/backpressure.mjs:7:39)
+    at async info (file:///tmp/run/backpressure.mjs:14:33)
+    at async file:///tmp/run/backpressure.mjs:63:55 {
+  [cause]: Error: connect ECONNREFUSED 127.0.0.1:8087
+    code: 'ECONNREFUSED',
+tcp-B.err
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    at file:///tmp/run/backpressure.mjs:9:77
+tcp-C.err
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+    at file:///tmp/run/backpressure.mjs:9:77

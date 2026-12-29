@@ -1,0 +1,2 @@
+before global 2 copy false
+before project 44 copy true

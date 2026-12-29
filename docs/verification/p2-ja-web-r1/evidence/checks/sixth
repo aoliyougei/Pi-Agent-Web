@@ -1,0 +1,3 @@
+{"pair":"D","at":"2026-12-28T08:53:29.856Z","key":"processed","start":true}
+{"pair":"D","at":"2026-12-28T08:53:34.905Z","id":"01a2bbda-d30f-73f9-8f67-ee487177d1b6","mode":"processed","prev":"11","events":[{"t":1798448014076,"event":"connected","id":""},{"t":1798448014076,"event":"extension_ui_request","id":"12"},{"t":1798448014076,"event":"prompt_done","id":"13"}],"reads":[{"t":1798448014059,"path":"events","full":false,"tail":null,"cursor":"11"},{"t":1798448014086,"path":"state","full":false,"tail":null,"cursor":null}],"audit":["accepted"],"hist":[{"v":"none","t":1798448010548}],"posts":[{"t":1798448012114,"type":"get_tools"},{"t":1798448012576,"type":"prompt"}]}
+{"pair":"D","at":"2026-12-28T08:53:34.906Z","key":"processed","result":"PASS"}

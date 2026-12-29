@@ -1,0 +1,13 @@
+D/third before:PASS after:PASS P:FAIL R:PASS A:PASS B:PASS C:PASS D:FAIL E:PASS F:PASS G:FAIL H:PASS I:PASS J:PASS K:PASS L:FAIL M:PASS N:FAIL Q:PASS Gdebug:FAIL
+follow/fourth P:PASS L:PASS body:PASS late:FAIL D:PASS
+late 01a2bbd2-4b84-73f9-8f67-ee3de78132dd 1798447453549 1798447453612 1798447454290
+checks/fifth replay:PASS processed:FAIL merge:PASS late:FAIL
+late 01a2bbd9-d4d9-73f9-8f67-ee4649f4d073 1798447947042 1798447947274 1798447947985
+checks/sixth processed:PASS
+supp/seventh cross:PASS delayed:PASS virtual:PASS
+latest/eighth stale:PASS render:PASS
+ninth same:PASS
+TCP A 83 90 drain
+TCP B 253 260 1486.3391239999983
+TCP C 81 88 30000.046586000004
+archive consistency verified

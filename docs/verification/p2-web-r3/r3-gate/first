@@ -1,0 +1,10 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 6000ms exceeded.
+    at /tmp/run/gated.mjs:44:16 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

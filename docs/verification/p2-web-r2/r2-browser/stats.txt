@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sample \/ echo:1/. Input:
+
+'Usage breakdown\nAll branches in this file, not an account bill'
+
+    at Object.stats (file:///tmp/run/pi111-phase2-browser-check.mjs:89:12)
+    at async run (file:///tmp/run/pi111-phase2-browser-check.mjs:236:3)
+    at async file:///tmp/run/pi111-phase2-browser-check.mjs:245:90 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Usage breakdown\nAll branches in this file, not an account bill',
+  expected: /sample \/ echo:1/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

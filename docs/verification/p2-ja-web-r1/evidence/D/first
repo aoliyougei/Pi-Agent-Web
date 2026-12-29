@@ -1,0 +1,16 @@
+{"pair":"D","at":"2026-12-28T08:17:58.987Z","key":"pair","start":true}
+{"pair":"D","at":"2026-12-28T08:17:59.239Z","v":{"protocolVersion":1,"serverVersion":"0.6.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"browser":"159.0.8154.58"}
+{"pair":"D","at":"2026-12-28T08:18:08.989Z","purposeRows":["Conversation · 80 Token · $0.5000","Unknown purpose · 60 Token · — · Missing costs: 1","Cache warming · 50 Token · $0.0000","Branch summaries · 40 Token · $0.2500","Compaction · 30 Token · $0.1250","Tools · 20 Token · — · Missing costs: 1"],"modelRows":["phase2 / echo · 130 Token · $0.5000","Unattributed · 90 Token · $0.3750 · Missing costs: 1","fixture / echo · 60 Token · — · Missing costs: 1"]}
+{"pair":"D","at":"2026-12-28T08:18:09.445Z","prices":true,"zero":true}
+{"pair":"D","at":"2026-12-28T08:18:09.598Z","runtime":false,"passiveAudit":[],"posts":[]}
+{"pair":"D","at":"2026-12-28T08:18:16.144Z","id":"01a2bbba-78a4-73f9-8f67-ee0f056ee3d1","posts":[{"t":1798445894153,"type":"get_commands"},{"t":1798445894288,"type":"get_tools"},{"t":1798445894540,"type":"prompt"},{"t":1798445895301,"type":"extension_ui_response","id":"627fe3d6-4e29-4049-b9ea-71aaee5f7caf"},{"t":1798445895798,"type":"prompt"}],"full":0,"events":["connected","extension_ui_request","prompt_done","agent_start","message_start","message_end","message_start","message_update","message_update","message_update","message_end","agent_end","agent_settled","prompt_done"],"provider":["start","accepted"]}
+{"pair":"D","at":"2026-12-28T08:18:16.244Z","key":"pair","result":"PASS"}
+{"pair":"D","at":"2026-12-28T08:18:16.245Z","key":"costs","start":true}
+{"pair":"D","at":"2026-12-28T08:18:19.305Z","id":"missing","val":"—"}
+{"pair":"D","at":"2026-12-28T08:18:21.104Z","id":"zero","val":"$0.0000"}
+{"pair":"D","at":"2026-12-28T08:18:23.144Z","id":"empty","val":"—"}
+{"pair":"D","at":"2026-12-28T08:18:23.157Z","key":"costs","result":"PASS"}
+{"pair":"D","at":"2026-12-28T08:18:23.157Z","key":"unavailable","start":true}
+{"pair":"D","at":"2026-12-28T08:18:24.898Z","availability":"unknown"}
+{"pair":"D","at":"2026-12-28T08:18:25.203Z","status":500,"code":"prompt_rejected","accepted":false,"alert":0,"audit":["start"]}
+{"pair":"D","at":"2026-12-28T08:18:25.271Z","key":"unavailable","result":"PASS"}

@@ -1,0 +1,3 @@
+PASS stats en 1440
+PASS stats zh-CN 390
+PASS stats zh-TW 320

@@ -1,0 +1,5 @@
+file-only parent 3 0
+file-only child 1 0
+PASS J06 default, enable/reload, Chat only, new, restart, Agent execution and completed child, disable
+PASS J09 abort 200/null, compact 200/cancelled, actual failure internal_error, retry, one record and continuation
+PASS J12 parent and child shared the same model runtime; one persistent write before both settlements and exit

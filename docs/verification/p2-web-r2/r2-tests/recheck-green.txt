@@ -1,0 +1,6 @@
+# tests 18
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 1169.732112

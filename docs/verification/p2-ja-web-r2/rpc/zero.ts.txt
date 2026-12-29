@@ -1,0 +1,6 @@
+// Isolated D only. Insert an independent zero-valued record under a different identity.
+export default function(pi:any) {
+  pi.registerCommand('p2-zero',{handler:async()=>{
+    pi.appendUsage({kind:'fixture',provider:'synthetic-zero',model:'same',usage:{input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,cost:{total:0}}});
+  }});
+}

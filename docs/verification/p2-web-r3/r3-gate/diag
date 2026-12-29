@@ -1,0 +1,39 @@
+
+7deddc85b7ffd1dc-s.p.woff2
+ec14413c594b3356-s.p.woff2
+9bcd6051db4f8890.css
+2e02eb61d678895a.css
+b94041a74d6362d2.css
+webpack-b552524e3e9dee77.js
+4bd1b696-8a4ab4fdf0ae305a.js
+3794-d29203733ca4633c.js
+main-app-f968df8d9638aba3.js
+layout-6776ad2bdf82fbdd.js
+d3ac728e-7964f816a1ca64e5.js
+1714-004b49d65f393509.js
+page-ec23e556eb1d0421.js
+icon-192.png
+sessions
+running
+home
+agent-backends
+worktrees
+fixture
+status
+version
+models
+project-trust
+validate
+running
+running
+{ phase: 'full', events: [], errors: [] } { stream: false, opened: 0, ready: 'complete' }
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 6000ms exceeded.
+    at /tmp/r3-gate/diag.mjs:44:16 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

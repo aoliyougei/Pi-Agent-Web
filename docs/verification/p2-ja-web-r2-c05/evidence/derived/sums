@@ -1,0 +1,3 @@
+{"scope":"all","n":49,"runtimeCount":62,"sdkCreate":62,"sdkStream":108,"providerCallCount":106,"authResolution":108,"oauthRefresh":0,"approvalCount":9}
+{"scope":"pass","n":48,"runtimeCount":61,"sdkCreate":61,"sdkStream":108,"providerCallCount":106,"authResolution":108,"oauthRefresh":0,"approvalCount":8}
+{"scope":"H","n":31,"runtimeCount":44,"sdkCreate":44,"sdkStream":93,"providerCallCount":91,"authResolution":93,"oauthRefresh":0,"approvalCount":1}

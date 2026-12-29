@@ -1,0 +1,5 @@
+{"scale":"S","count":1000,"bytes":266075,"hash":"d2c812048374a01f8d46b14ea6edb9c704d283e2980caf5b0f202380b6ed264e"}
+{"scale":"M","count":10000,"bytes":2658665,"hash":"7ad8393edf25d3e83c4c5a0a2f973c6ca81464b15ca468a89daafd3be633eb30"}
+{"scale":"L","count":100000,"bytes":26584605,"hash":"bbb7c6c54e27dde587fb4a0a226cd498016a802fd42383d9796f21c3e4eeb7fe"}
+{"scale":"H","count":10000,"bytes":102658665,"hash":"cbc83b42f9c539b7b3b8fadb189f1f1b9a33be7815b9abeaf856156c10b35040"}
+{"scale":"X","count":10000,"bytes":522658665,"hash":"f42383322d74d4e8933d2ca90b8bed41deb2055a6279753a18080a5cb6f18766"}

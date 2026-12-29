@@ -1,0 +1,7 @@
+not ok 9 - failed terminal reconciliation blocks actions but keeps the form mounted until rechecked
+# tests 18
+# pass 17
+# fail 1
+# cancelled 0
+# skipped 0
+# duration_ms 470.613375

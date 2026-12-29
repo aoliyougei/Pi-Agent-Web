@@ -1,0 +1,6 @@
+diag1: OK
+diag2: OK
+extra.err: OK
+extra.exit: OK
+extra.jsonl: OK
+mem: OK

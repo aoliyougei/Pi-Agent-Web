@@ -7,6 +7,28 @@ const { createElement: h } = await jiti.import('react');
 const { renderToStaticMarkup } = await jiti.import('react-dom/server');
 const { I18nProvider } = await jiti.import('@/hooks/useI18n');
 const { SessionInfoPanel } = await jiti.import('./SessionInfoPanel.tsx');
+test('missing, empty, zero and legacy are distinct',()=>{
+  const block = (knownCount,missingCount) => {
+    const bucket={input:300,output:30,cacheRead:0,cacheWrite:0,totalTokens:330,usageCount:knownCount+missingCount,missingCostCount:missingCount,
+      ...(knownCount?{cost:0,costSource:'provider'}:{})};
+    return {scope:'session_file_all_entries',costCoverage:{knownCount,missingCount},byModel:bucket.usageCount?[{...bucket,unattributed:true}]:[],byPurpose:bucket.usageCount?[{...bucket,purpose:'tool'}]:[]};
+  };
+  const html=(k,m)=>render(null,{usageBreakdown:block(k,m)});
+  assert.doesNotMatch(html(0,2),/\$0\.0000/);
+  assert.doesNotMatch(render(null,{breakdownState:'pending'}),/\$0\.0000/);
+  assert.doesNotMatch(render(null,{breakdownState:'stale'}),/\$0\.0000/);
+  assert.match(html(1,0),/\$0\.0000/);
+  assert.match(html(0,0),/No usage records/);
+  assert.match(html(1,1),/Known cost/);
+  assert.doesNotMatch(html(1,1),/Unattributed/);
+  assert.doesNotMatch(render(),/data-usage-breakdown/);
+});
+test('collapsed breakdown never enumerates or mounts high-cardinality model groups',()=>{
+  let reads=0;
+  const html=render(null,{usageBreakdown:{scope:'session_file_all_entries',costCoverage:{knownCount:10001,missingCount:0},
+    get byModel(){reads++;return [];},byPurpose:[]}});
+  assert.match(html,/data-usage-breakdown/);assert.equal(reads,0);
+});
 const snapshot = { percent: 65.2, tokens: 130400, contextWindow: 200000 };
 const stats = {
   sessionId: 'abc', userMessages: 28, assistantMessages: 126, toolCalls: 98,

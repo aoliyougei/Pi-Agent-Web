@@ -1,0 +1,3 @@
+PASS zh-CN light 1440 [ 295, 36, 0 ]
+PASS en dark 1180 [ 295, 36, 0 ]
+PASS zh-TW light 390 [ 438, 36, 0 ]

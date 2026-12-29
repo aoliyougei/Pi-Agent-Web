@@ -1,0 +1,4 @@
+file-only count 3
+file-only count 2
+file-only count 0
+PASS runtime-command-e2e: model/thinking/settings/prompt/queue/abort/bash/compact/fork/clone and SSE replay

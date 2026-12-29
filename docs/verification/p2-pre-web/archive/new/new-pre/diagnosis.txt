@@ -1,0 +1,10 @@
+/api/sessions 200
+{ textareas: 0, editable: 0, info: 0 }
+/api/sessions 200
+{ textareas: 0, editable: 0, info: 0 }
+{
+  at: 2026-12-28T07:39:49.004Z,
+  detail: 200,
+  code: undefined,
+  messages: 0
+}

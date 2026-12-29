@@ -1,0 +1,6 @@
+before global 2 copy false
+before project 44 copy true
+before other 3 copy false
+after global 3 copy true
+after project 44 copy true
+after other 4 copy true

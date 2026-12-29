@@ -1,0 +1,13 @@
+{"scale":"S","stages":12,"full":[0,1,1,0,0,2,1,0,0,0,0,0],"stats":[0,1,0,0,0,0,0,0,0,0,1,1],"cold":1003,"hot":1004,"hotPageEntries":1004,"initialBytes":266339}
+{"scale":"M","stages":12,"full":[0,1,1,0,0,2,1,0,0,0,0,0],"stats":[0,1,0,0,0,0,0,0,0,0,1,1],"cold":10002,"hot":10003,"hotPageEntries":10003,"initialBytes":2658797}
+{"scale":"L","stages":12,"full":[0,1,1,0,0,2,1,0,0,0,0,0],"stats":[0,1,0,0,0,0,0,0,0,0,1,1],"cold":100002,"hot":100003,"hotPageEntries":100003,"initialBytes":26584737}
+{"scale":"H","stages":12,"full":[0,1,1,0,0,2,1,0,0,0,0,0],"stats":[0,1,0,0,0,0,0,0,0,0,1,1],"cold":10002,"hot":10003,"hotPageEntries":10003,"initialBytes":102658797}
+{"scale":"X","stages":12,"full":[0,1,1,0,0,2,1,0,0,0,0,0],"stats":[0,1,0,0,0,0,0,0,0,0,1,1],"cold":10002,"hot":10003,"hotPageEntries":10003,"initialBytes":522658797}
+{"scale":"G","stages":12,"full":[0,1,1,0,0,2,1,0,0,0,0,0],"stats":[0,1,0,0,0,0,0,0,0,0,1,1],"cold":10002,"hot":10003,"hotPageEntries":10003,"initialBytes":2679257}
+{"meterNamesAbsentFromProbe":["authResolution"],"child":141766625,"childBytes":4096,"http120":1}
+{"pair":"A","attempts":2,"missingRuntime":["A/first:pair","A/first:unavailable"],"missingOAuth":2}
+{"pair":"B","attempts":2,"missingRuntime":["B/first:pair","B/first:unavailable"],"missingOAuth":2}
+{"pair":"C","attempts":2,"missingRuntime":["C/first:pair","C/first:unavailable"],"missingOAuth":2}
+{"pair":"D","attempts":44,"missingRuntime":["D/first:pair","D/first:unavailable","D/first:costs","D/first:virtual","D/critical:D","D/critical:G","D/critical:late","D/critical:body","D/critical:L","D/critical:before","D/critical:after","D/critical:P","D/rest:A","D/rest:processed","D/rest:C","D/rest:E","D/rest:cross","D/rest:delayed","D/rest:H","D/rest:I","D/rest:J","D/rest:K","D/rest:Q","D/rest:R","D/rest:usage","D/rest:merge","D/rest:replay","D/rest:stale","D/rest:same","D/extra:pressure","D/extra:fullLive","D/extra:fullEnded","D/extra:checkLive","D/extra:checkEnded","D/extra:race","D/extra:duplicate","D/extra:custom","D/extra:spa","D/next:classify","D/next:switchLate","D/next:notify","D/next:pagination","D/next:pages","D/reach:pages"],"missingOAuth":44}
+{"pair":"E","attempts":4,"missingRuntime":["E/first:D","E/first:G","E/first:late","E/first:body"],"missingOAuth":4}
+{"pair":"F","attempts":1,"missingRuntime":["F/first:L"],"missingOAuth":1}

@@ -1,0 +1,3 @@
+PASS dialogs en 1440
+PASS dialogs zh-CN 390
+PASS dialogs zh-TW 320

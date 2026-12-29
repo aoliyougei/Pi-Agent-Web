@@ -1,0 +1,17 @@
+config providers [ 'joint', 'openrouter' ]
+default { provider: 'openrouter', modelId: 'local-account' } custom [
+  {
+    id: 'echo',
+    name: 'echo',
+    provider: 'joint',
+    metadata: {
+      type: 'chat',
+      contextWindow: 8192,
+      maxTokens: 512,
+      reasoning: false,
+      input: [Array],
+      pricing: [Object]
+    }
+  }
+] error? false
+PASS config seeded

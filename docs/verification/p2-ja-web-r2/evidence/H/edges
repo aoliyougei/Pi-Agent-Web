@@ -1,0 +1,15 @@
+{"at":"2026-12-28T13:09:59.094Z","id":"01a2bcc5-9478-7463-a0cb-ec32f6e51298","name":"Explicit","shown":1}
+{"at":"2026-12-28T13:09:59.255Z","id":"01a2bcc5-9478-7463-a0cb-ec32f6e51298","name":"Negative","shown":0}
+{"at":"2026-12-28T13:09:59.395Z","id":"01a2bcc5-9478-7463-a0cb-ec32f6e51298","name":"Unset","shown":0}
+{"at":"2026-12-28T13:09:59.425Z","label":"prices","startedAt":"2026-12-28T13:09:54.901Z","result":"PASS"}
+{"at":"2026-12-28T13:10:03.213Z","id":"01a2bcc5-a62a-7463-a0cb-ec346b22d7f6","method":"confirm","hasKind":false,"posts":["get_tools","get_commands","prompt","extension_ui_response"],"providerCallCount":0}
+{"at":"2026-12-28T13:10:03.227Z","label":"invalid","startedAt":"2026-12-28T13:09:59.451Z","result":"PASS"}
+{"at":"2026-12-28T13:10:06.501Z","sid":"1f4fadb6-214d-444e-be95-3566e2e5b1c6","cold":{"provider":"google-ai-ultra","modelId":"gemini-helium","status":"unknown","source":"history"},"hot":{"provider":"google-ai-ultra","modelId":"gemini-helium","placeholder":true,"source":"runtime","status":"unavailable","reason":"provider_unavailable"},"posts":["get_tools"]}
+{"at":"2026-12-28T13:10:06.842Z","id":"1f4fadb6-214d-444e-be95-3566e2e5b1c6","status":500,"code":"prompt_rejected","accepted":false,"restored":true,"posts":["get_tools","prompt"],"providerCallCount":0}
+{"at":"2026-12-28T13:10:09.390Z","sid":"68e70e9a-42f8-4709-b606-b0a1289ecdac","cold":{"provider":"openai","modelId":"gpt-4o","status":"unknown","source":"history"},"hot":{"provider":"openai","modelId":"gpt-4o","placeholder":true,"source":"runtime","status":"unavailable","reason":"authentication_required"},"posts":[]}
+{"at":"2026-12-28T13:10:09.409Z","label":"restore","startedAt":"2026-12-28T13:10:03.250Z","result":"PASS"}
+{"at":"2026-12-28T13:10:12.270Z","id":"01a2bcb6-a6a4-7017-be3d-835d65fc0fbb","total":12,"row":"joint / echo · 12 Token · $0.0000"}
+{"at":"2026-12-28T13:10:15.278Z","id":"01a2bcb6-7d5b-7002-8d32-fc2eed6a1e66","total":60,"row":"joint / echo · 60 Token · $0.0000"}
+{"at":"2026-12-28T13:10:18.263Z","id":"01a2bcb4-ecb9-7002-8d32-fbffd50f93d8","total":28,"row":"joint / echo · 28 Token · $0.0000"}
+{"at":"2026-12-28T13:10:21.315Z","id":"01a2bcb4-ef2c-7002-8d32-fc00077b5cb7","total":12,"row":"joint / echo · 12 Token · $0.0000"}
+{"at":"2026-12-28T13:10:21.336Z","label":"child","startedAt":"2026-12-28T13:10:09.409Z","result":"PASS"}

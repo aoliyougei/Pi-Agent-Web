@@ -1,0 +1,14 @@
+[
+  [ 'system', undefined, false ],
+  [ 'user', undefined, false ],
+  [ 'assistant', 'stop', true ]
+] [
+  [ 1798462332767, 'prompt' ],
+  [ 1798462332795, 'get_state' ],
+  [ 1798462332824, 'GET' ],
+  [ 1798462332846, 'set_session_name' ],
+  [ 1798462335338, 'GET' ],
+  [ 1798462335340, 'GET' ],
+  [ 1798462341683, 'GET' ],
+  [ 1798462399009, 'GET' ]
+]

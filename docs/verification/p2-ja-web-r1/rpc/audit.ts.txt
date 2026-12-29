@@ -1,0 +1,10 @@
+import {appendFileSync} from 'node:fs';
+export default function(pi:any){
+ const mark=(s:string)=>appendFileSync('/tmp/j/audit',s+'\n');
+ pi.on('session_start',()=>{mark('start')});
+ pi.on('before_provider_request',()=>{mark('provider')});
+ pi.registerCommand('audit-one',{handler:async (_:string,ctx:any)=>{
+   const answer=await ctx.ui.confirm('Fixture','Synthetic',{blockedKind:'permission',timeout:60000});
+   mark(answer?'accepted':'dismissed');
+ }});
+}

@@ -48,10 +48,11 @@ interface Props {
   model?: { provider: string; modelId: string } | null;
   isAutoModelSelection?: boolean;
   modelNames?: Record<string, string>;
-  modelList?: { id: string; name: string; provider: string }[];
+  modelList?: { id: string; name: string; provider: string; metadata?: ModelSelectorOption['metadata'] }[];
   modelError?: string | null;
   /** Diagnostics from resolving `enabledModels`, e.g. a pattern that matched nothing. */
   modelScopeWarnings?: string[];
+  modelAvailability?: import('@/hooks/useAgentSession').ModelAvailability;
   onModelChange?: (provider: string, modelId: string) => void;
   modelSwitching?: boolean;
   onCompact?: () => void;
@@ -433,7 +434,7 @@ export function ModelScopeWarningBanner({ warnings }: { warnings?: string[] }) {
 }
 
 export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
-  onSend, onAbort, onSteer, onFollowUp, isStreaming, submittingImages, model, isAutoModelSelection, modelNames, modelList, modelError, modelScopeWarnings, onModelChange, modelSwitching,
+  onSend, onAbort, onSteer, onFollowUp, isStreaming, submittingImages, model, isAutoModelSelection, modelNames, modelList, modelError, modelScopeWarnings, modelAvailability, onModelChange, modelSwitching,
   onCompact, onAbortCompaction, isCompacting, compactError, compactResult, lastSuccessfulCompact, toolPreset, onToolPresetChange,
   thinkingLevel, onThinkingLevelChange, modelThinkingLevels, availableThinkingLevels, thinkingLevelMap,
   retryInfo, queuedMessages, inputHistory = [], onRecallQueue,
@@ -447,6 +448,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
   const { t } = useI18n();
   const isMobile = useIsMobile();
   const [value, setValue] = useState(() => (draftKey ? getDraft(draftKey)?.value ?? "" : ""));
+  const modelTrigger = useRef<HTMLButtonElement>(null);
   const [toolDropdownOpen, setToolDropdownOpen] = useState(false);
   const [thinkingDropdownOpen, setThinkingDropdownOpen] = useState(false);
   const [controlsMenuOpen, setControlsMenuOpen] = useState(false);
@@ -1349,7 +1351,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
   const modelOptions: ModelSelectorOption[] = (() => {
     if (modelList && modelList.length > 0) {
       return modelList.map((m) => ({
-        provider: m.provider, modelId: m.id, name: m.name,
+        provider: m.provider, modelId: m.id, name: m.name, metadata: m.metadata,
         thinkingLevels: modelThinkingLevels?.[`${m.provider}:${m.id}`],
       }));
     }
@@ -1425,6 +1427,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
         }}
       />
       <div style={{ maxWidth: 820, margin: "0 auto" }}>
+        {modelAvailability?.status === 'unavailable' && model?.provider === modelAvailability.provider && model.modelId === modelAvailability.modelId && (
+          <div data-model-unavailable role="status" style={{fontSize:13,padding:8,overflowWrap:'anywhere',background:'var(--bg-panel)'}}>
+            ⚠ {t('chat.modelUnavailable')}: {model.provider} / {model.modelId}
+            {modelAvailability.reason && ['provider_unavailable','model_unavailable','authentication_required','configuration_error'].includes(modelAvailability.reason)
+              && <> · {t(`chat.${modelAvailability.reason}`)}</>}
+            {' '}{onModelChange && modelOptions.some(o=>o.provider!==model.provider || o.modelId!==model.modelId)
+              ? <button type="button" disabled={isStreaming || modelSwitching} style={{color:'var(--accent)',padding:6}}
+                  onClick={()=>{ modelTrigger.current?.focus(); modelTrigger.current?.click(); }}>{t('chat.pickAnother')}</button>
+              : t('chat.noAlternatives')}
+          </div>
+        )}
         <ModelErrorBanner error={modelError} />
         <ModelScopeWarningBanner warnings={modelScopeWarnings} />
         {/* Queued steering / follow-up messages (delivered by pi on upcoming turns) */}
@@ -2114,6 +2127,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             {(modelOptions.length > 0 || model || modelError) && onModelChange && (
               <ModelSelector
                 options={modelOptions}
+                triggerRef={modelTrigger}
                 value={model}
                 onChange={onModelChange}
                 disabled={isStreaming}

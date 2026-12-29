@@ -1,0 +1,1 @@
+{"time":"2026-12-28T07:58:05.293Z","ms":2096.013,"kind":"regression-passed","note":"All event frames received exactly once, in order; streams stay open until intentional client abort. Cursors and payloads are synthetic."}

@@ -1,0 +1,10 @@
+// H only, installed as an external extension after the main matrix.
+export default function(pi:any){
+  pi.registerCommand('ja-invalid',{handler:async(_:string,ctx:any)=>{await ctx.ui.confirm('Fixture','Fixture',{blockedKind:'other',timeout:30000})}});
+  const base={reasoning:false,input:['text'],contextWindow:8192,maxTokens:512};
+  pi.registerProvider('fixture-price',{api:'openai-completions',apiKey:'JOINT_LOCAL_KEY',baseUrl:'http://127.0.0.1:8083/v1',models:[
+    {...base,id:'unset',name:'Unset'},
+    {...base,id:'negative',name:'Negative',cost:{input:-1,output:2,cacheRead:0,cacheWrite:0}},
+    {...base,id:'explicit',name:'Explicit',cost:{input:0,output:0,cacheRead:0,cacheWrite:0}},
+  ]});
+}

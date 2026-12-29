@@ -1,0 +1,8 @@
+{"pair":"D","at":"2026-12-28T08:56:58.154Z","key":"stale","start":true}
+{"pair":"D","at":"2026-12-28T08:57:02.616Z","id":"01a2bbde-00ae-73f9-8f67-ee51efeb0322","old":4,"rows":["Cache warming · 11 Token · $0.0000","Unknown purpose · 11 Token · $0.0000","Conversation · 4 Token · $0.0000"],"reads":[{"t":1798448221637,"path":"01a2bbde-00ae-73f9-8f67-ee51efeb0322","full":false,"tail":"1","cursor":null},{"t":1798448221670,"path":"01a2bbde-00ae-73f9-8f67-ee51efeb0322","full":false,"tail":"1","cursor":null}],"current":26}
+{"pair":"D","at":"2026-12-28T08:57:02.617Z","key":"stale","result":"PASS"}
+{"pair":"D","at":"2026-12-28T08:57:02.655Z","key":"render","start":true}
+{"pair":"D","at":"2026-12-28T08:59:56.868Z","action":"expand","result":{"elapsed":169688.29999995232,"rows":10001,"open":true},"h0":15312000,"h1":70430884,"used":70515452,"calls":0}
+{"pair":"D","at":"2026-12-28T08:59:57.752Z","action":"purpose","result":{"elapsed":767.0999999046326,"rows":2,"open":true},"h0":15312000,"h1":70430884,"used":67587312,"calls":0}
+{"pair":"D","at":"2026-12-28T09:00:01.369Z","action":"model","result":{"elapsed":3597.9000000953674,"rows":10001,"open":true},"h0":15312000,"h1":70430884,"used":62819544,"calls":0}
+{"pair":"D","at":"2026-12-28T09:00:01.370Z","key":"render","result":"PASS"}

@@ -1,0 +1,19 @@
+{"pair":"D","at":"2026-12-28T12:26:38.740Z","key":"pair","start":true}
+{"pair":"D","at":"2026-12-28T12:26:39.040Z","v":{"protocolVersion":1,"serverVersion":"0.6.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"browser":"159.0.8154.58"}
+{"pair":"D","at":"2026-12-28T12:26:54.026Z","purposeRows":["Conversation · 80 Token · $0.5000","Unknown purpose · 60 Token · — · Missing costs: 1","Cache warming · 50 Token · $0.0000","Branch summaries · 40 Token · $0.2500","Compaction · 30 Token · $0.1250","Tools · 20 Token · — · Missing costs: 1"],"modelRows":["phase2 / echo · 130 Token · $0.5000","Unattributed · 90 Token · $0.3750 · Missing costs: 1","fixture / echo · 60 Token · — · Missing costs: 1"]}
+{"pair":"D","at":"2026-12-28T12:26:54.456Z","prices":true,"zero":true}
+{"pair":"D","at":"2026-12-28T12:26:54.587Z","runtime":false,"passiveAudit":[],"posts":[]}
+{"pair":"D","at":"2026-12-28T12:27:02.467Z","id":"01a2bc9e-355d-705b-a20e-a645adf28ce8","posts":[{"t":1798460819624,"type":"get_tools"},{"t":1798460820219,"type":"get_commands"},{"t":1798460820340,"type":"prompt"},{"t":1798460820996,"type":"extension_ui_response","id":"a9886f59-d441-48d2-b23f-68452346737e"},{"t":1798460821883,"type":"prompt"}],"full":0,"events":["connected","extension_ui_request","prompt_done","agent_start","message_start","message_end","message_start","message_update","message_update","message_update","message_end","agent_end","agent_settled","prompt_done"],"provider":["start","streamSimple","accepted","streamSimple"]}
+{"pair":"D","at":"2026-12-28T12:27:02.544Z","key":"pair","startedAt":"2026-12-28T12:26:38.266Z","result":"PASS","providerCallCount":2,"sessionStart":1,"accepted":1,"approvalCount":1,"full":0,"httpStatus":[200,null],"sessions":["running","p2-mixed","new","01a2bc9e-355d-705b-a20e-a645adf28ce8"],"range":[0,78]}
+{"pair":"D","at":"2026-12-28T12:27:02.548Z","key":"unavailable","start":true}
+{"pair":"D","at":"2026-12-28T12:27:05.955Z","availability":"unknown"}
+{"pair":"D","at":"2026-12-28T12:27:06.743Z","status":500,"code":"prompt_rejected","accepted":false,"alert":0,"audit":["start"]}
+{"pair":"D","at":"2026-12-28T12:27:07.044Z","key":"unavailable","startedAt":"2026-12-28T12:27:02.544Z","result":"PASS","providerCallCount":0,"sessionStart":1,"accepted":0,"approvalCount":0,"full":0,"httpStatus":[200,null,500],"sessions":["running","unavailable"],"range":[82,105]}
+{"pair":"D","at":"2026-12-28T12:27:07.137Z","key":"costs","start":true}
+{"pair":"D","at":"2026-12-28T12:27:12.136Z","id":"missing","val":"—"}
+{"pair":"D","at":"2026-12-28T12:27:17.897Z","id":"zero","val":"$0.0000"}
+{"pair":"D","at":"2026-12-28T12:27:19.906Z","id":"empty","val":"—"}
+{"pair":"D","at":"2026-12-28T12:27:19.937Z","key":"costs","startedAt":"2026-12-28T12:27:07.044Z","result":"PASS","providerCallCount":0,"sessionStart":0,"accepted":0,"approvalCount":0,"full":0,"httpStatus":[200],"sessions":["running","missing","zero","empty"],"range":[105,150]}
+{"pair":"D","at":"2026-12-28T12:27:19.942Z","key":"virtual","start":true}
+{"pair":"D","at":"2026-12-28T12:27:23.118Z","id":"01a2bc9e-981b-705b-a20e-a646fb1c8fb8","source":"runtime","selection":"p2-router","usage":"phase2","posts":[{"t":1798460842380,"type":"get_tools"}]}
+{"pair":"D","at":"2026-12-28T12:27:23.139Z","key":"virtual","startedAt":"2026-12-28T12:27:19.937Z","result":"PASS","providerCallCount":1,"sessionStart":1,"accepted":0,"approvalCount":0,"full":0,"httpStatus":[200],"sessions":["new","01a2bc9e-981b-705b-a20e-a646fb1c8fb8","running"],"range":[150,171]}

@@ -1,0 +1,24 @@
+PASS effective override, price tiers and same ID
+[pi-web] session_start dispatched to extensions for session 01a2bc8c-c2e9-729b-ac19-34bec79542ac
+PASS virtual selection vs physical usage
+mixed 1 280 0.875 { knownCount: 5, missingCount: 2 }
+mixed 50 280 0.875 { knownCount: 5, missingCount: 2 }
+tier 99 0.000097
+tier 100 0.000098
+tier 101 0.000495
+abort 01a2bc8c-c2e9-729b-ac19-34bec79542ac 57e95cfa-abca-4a8f-a430-044a1c97d5c5 command malformed/wrong 400
+abort command stale 404
+abort wrong=400 stale=404
+OK abort
+expire 01a2bc8c-c2e9-729b-ac19-34bec79542ac c009b447-88c9-49ad-a4c2-1e1bf5069fec command malformed/wrong 400
+expire command stale 404
+expire wrong=400 stale=404
+OK expire
+overlap 01a2bc8c-c2e9-729b-ac19-34bec79542ac 4d22df28-4c40-4f62-9bcd-ac81d12e162e command malformed/wrong 400
+overlap command stale 404
+overlap wrong=400 stale=404
+OK overlap
+input parallel terminal=200,404
+confirm parallel terminal=200,404
+select parallel terminal=200,404
+PASS independent usage and parallel classified requests 3 -> 0

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import {setTimeout as sleep} from 'node:timers/promises';
+const cwd='/tmp/j/home/project',q='?cwd='+encodeURIComponent(cwd),web='http://127.0.0.1:30141/api/',direct='http://127.0.0.1:8080/internal/v1/api/agent/';
+const post=async(url,data,local=false)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json',...(local?{authorization:'Bearer '+fs.readFileSync('/tmp/j/key','utf8')}: {})},body:JSON.stringify(data)});return [r.status,await r.json()]};
+const [,init]=await post(web+'agent/new',{type:'ensure_session',cwd,provider:'phase2',modelId:'echo'});const id=init.sessionId;assert.ok(id);
+const agent=web+'agent/'+id+q,cmd=(type,x)=>post(agent,{cwd,type,...x});const pending=async()=> (await (await fetch(web+'sessions/'+id+'/state'+q)).json()).state.pendingExtensionUi;
+const start=fs.existsSync('/tmp/j/audit')?fs.readFileSync('/tmp/j/audit','utf8').length:0;
+const active=cmd('prompt',{message:'/audit-one'});let rid;for(let i=0;i<120&&!rid;i++){rid=(await pending())[0]?.id;if(!rid)await sleep(30)}assert.ok(rid);
+const a=data=>cmd('extension_ui_response',{id:rid,...data}),b=data=>post(direct+id+'/extension-ui/'+rid+'/response'+q,data,true);const wrong={value:'wrong'},right={confirmed:true};
+const errors=[await a(wrong),await b(wrong)];assert.equal((await pending())[0].id,rid);
+const race=await Promise.all([a(right),b(right)]);assert.equal((await active)[0],200);const stale=[await a(right),await b(right)];const statuses=[...errors,...race,...stale].map(([s,d],i)=>[s,(i%2?d.error?.code:d.code)??null]);const left=(await pending()).length;
+const accepted=fs.readFileSync('/tmp/j/audit','utf8').slice(start).split('\n').filter(s=>s==='accepted').length;console.log(JSON.stringify({id,rid,statuses,accepted,left}));assert.deepEqual(statuses.map(([s])=>s).sort(),[200,400,400,404,404,404]);assert.deepEqual(race.map(([s])=>s).sort(),[200,404]);assert.ok(statuses.every(([s,c])=>s===200||c==='invalid_request'));assert.equal(accepted,1);assert.equal(left,0);

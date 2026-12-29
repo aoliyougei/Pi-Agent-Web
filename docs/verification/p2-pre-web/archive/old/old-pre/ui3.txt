@@ -1,0 +1,11 @@
+{"at":"2026-12-28T07:40:17.853Z","stage":"A:version:false","name":"A","reload":false,"web":"0.2.11","rpc":"0.5.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:40:18.793Z","stage":"A:version:true","name":"A","reload":true,"web":"0.2.11","rpc":"0.5.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:40:18.881Z","stage":"A:directory","route":"cwd/validate","status":200}
+{"at":"2026-12-28T07:40:18.902Z","stage":"A:directory","route":"models","status":200}
+{"at":"2026-12-28T07:40:18.904Z","stage":"A:directory","providers":["p2-router","phase2"]}
+{"at":"2026-12-28T07:40:20.693Z","stage":"C:version:false","name":"C","reload":false,"web":"0.2.12","rpc":"0.5.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:40:21.711Z","stage":"C:version:true","name":"C","reload":true,"web":"0.2.12","rpc":"0.5.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:40:21.736Z","stage":"C:directory","route":"cwd/validate","status":200}
+{"at":"2026-12-28T07:40:21.754Z","stage":"C:directory","route":"models","status":200}
+{"at":"2026-12-28T07:40:21.755Z","stage":"C:directory","providers":["p2-router","phase2"]}
+{"at":"2026-12-28T07:40:21.775Z","stage":"C:directory","preflight":"PASS"}

@@ -1,0 +1,9 @@
+{"pair":"A","at":"2026-12-28T12:26:38.586Z","key":"pair","start":true}
+{"pair":"A","at":"2026-12-28T12:26:39.018Z","v":{"protocolVersion":1,"serverVersion":"0.5.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"browser":"159.0.8154.58"}
+{"pair":"A","at":"2026-12-28T12:26:54.205Z","runtime":false,"passiveAudit":[],"posts":[]}
+{"pair":"A","at":"2026-12-28T12:27:02.113Z","id":"01a2bc9e-33f5-74b9-b124-bc44309378ec","posts":[{"t":1798460818770,"type":"get_tools"},{"t":1798460819371,"type":"get_commands"},{"t":1798460819849,"type":"prompt"},{"t":1798460820678,"type":"extension_ui_response","id":"56924051-5336-4b8f-ae5b-90f5e13b65f6"},{"t":1798460821496,"type":"prompt"}],"full":0,"events":["connected","extension_ui_request","prompt_done","agent_start","message_start","message_end","message_start","message_update","message_update","message_update","message_end","agent_end","agent_settled","prompt_done"],"provider":["start","streamSimple","accepted","streamSimple"]}
+{"pair":"A","at":"2026-12-28T12:27:02.406Z","key":"pair","startedAt":"2026-12-28T12:26:38.480Z","result":"PASS","providerCallCount":2,"sessionStart":1,"accepted":1,"approvalCount":1,"full":0,"httpStatus":[200,null],"sessions":["running","p2-mixed","new","01a2bc9e-33f5-74b9-b124-bc44309378ec"],"range":[0,82]}
+{"pair":"A","at":"2026-12-28T12:27:02.409Z","key":"unavailable","start":true}
+{"pair":"A","at":"2026-12-28T12:27:05.710Z"}
+{"pair":"A","at":"2026-12-28T12:27:06.524Z","status":500,"code":"prompt_rejected","accepted":false,"alert":0,"audit":["start"]}
+{"pair":"A","at":"2026-12-28T12:27:06.644Z","key":"unavailable","startedAt":"2026-12-28T12:27:02.406Z","result":"PASS","providerCallCount":0,"sessionStart":1,"accepted":0,"approvalCount":0,"full":0,"httpStatus":[200,null,500],"sessions":["running","unavailable"],"range":[82,103]}

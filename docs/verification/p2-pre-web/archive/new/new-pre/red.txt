@@ -1,0 +1,14 @@
+not ok 1 - one-shot before
+  error: "Cannot find module '/tmp/check/control.mjs' imported from /tmp/check/control.test.mjs"
+not ok 2 - one-shot after
+  error: "Cannot find module '/tmp/check/control.mjs' imported from /tmp/check/control.test.mjs"
+not ok 3 - one-shot delay
+  error: "Cannot find module '/tmp/check/control.mjs' imported from /tmp/check/control.test.mjs"
+not ok 4 - match only state
+  error: "Cannot find module '/tmp/check/control.mjs' imported from /tmp/check/control.test.mjs"
+not ok 5 - match only full
+  error: "Cannot find module '/tmp/check/control.mjs' imported from /tmp/check/control.test.mjs"
+not ok 6 - match only detail
+  error: "Cannot find module '/tmp/check/control.mjs' imported from /tmp/check/control.test.mjs"
+# pass 0
+# fail 6

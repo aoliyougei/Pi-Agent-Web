@@ -93,6 +93,11 @@ html.dark {
 .session-dash dd { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; font-family: var(--font-mono); }
 .session-dash button { flex: none; color: var(--accent); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; cursor: pointer; }
 .session-dash button:hover { background: var(--bg-hover); }
+.session-dash [data-usage-breakdown] { min-width: 0; overflow-wrap: anywhere; }
+.session-dash [data-usage-breakdown] .sd-line { margin: 8px 0; }
+.session-dash button[aria-pressed=true] { background: var(--bg-selected); border-color: var(--accent); }
+.session-dash [data-usage-breakdown] details { padding: 5px 0; border-top: 1px solid var(--border); }
+@media (max-width: 520px) { .session-dash [data-usage-breakdown] summary span { display: block; } }
 @container (max-width: 840px) {
   .sd-analysis { grid-template-columns: 1fr; }
   .sd-metrics > div, .sd-analysis > div { padding: 8px 10px; }

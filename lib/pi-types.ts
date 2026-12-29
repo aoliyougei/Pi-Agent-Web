@@ -5,6 +5,8 @@ export interface ContextUsage {
 }
 
 export interface SessionStatsInfo {
+  usageBreakdown?: import('./session-stats').UsageBreakdown;
+  breakdownState?: 'pending' | 'stale';
   sessionFile?: string;
   sessionId: string;
   sessionName?: string;

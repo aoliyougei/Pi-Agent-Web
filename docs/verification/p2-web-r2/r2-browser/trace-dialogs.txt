@@ -1,0 +1,40 @@
+1798454544224 start state
+1798454544231 done state
+1798454544268 connected
+1798454544371 start state
+1798454544382 done state
+1798454544604 start state
+1798454544608 done state
+1798454544774 start state
+1798454544779 done state
+1798454547406 start state
+1798454547411 done state
+1798454547423 connected
+1798454547424 start full
+1798454547472 failed full
+1798454547487 start state
+1798454547491 done state
+1798454547503 start full
+1798454547508 done full
+1798454547518 start state
+1798454547523 done state
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2 !== 1
+
+    at Object.dialogs (file:///tmp/r2-browser/trace.mjs:41:12)
+    at async run (file:///tmp/r2-browser/trace.mjs:239:3)
+    at async file:///tmp/r2-browser/trace.mjs:248:90 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

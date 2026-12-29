@@ -1,0 +1,9 @@
+{"pair":"B","at":"2026-12-28T08:17:58.531Z","key":"pair","start":true}
+{"pair":"B","at":"2026-12-28T08:17:58.858Z","v":{"protocolVersion":1,"serverVersion":"0.6.0","piVersion":"1.11.0","piRevision":"968e93846beaa5c881d32ed95dd8b7be072e323f","capabilities":["extension-ui","custom-ui","remote-files","subagents","session-locks","project-session-discovery"]},"browser":"159.0.8154.58"}
+{"pair":"B","at":"2026-12-28T08:18:08.103Z","runtime":false,"passiveAudit":[],"posts":[]}
+{"pair":"B","at":"2026-12-28T08:18:13.755Z","id":"01a2bbba-72e4-7304-94c4-030a2d0b83b4","posts":[{"t":1798445892227,"type":"get_commands"},{"t":1798445892228,"type":"get_tools"},{"t":1798445892451,"type":"prompt"},{"t":1798445892786,"type":"extension_ui_response","id":"49e5f827-9607-4a5f-8202-b0a0e300bd14"},{"t":1798445893292,"type":"prompt"}],"full":0,"events":["connected","extension_ui_request","prompt_done","agent_start","message_start","message_end","message_start","message_update","message_update","message_update","message_end","agent_end","agent_settled","prompt_done"],"provider":["start","accepted"]}
+{"pair":"B","at":"2026-12-28T08:18:13.794Z","key":"pair","result":"PASS"}
+{"pair":"B","at":"2026-12-28T08:18:13.795Z","key":"unavailable","start":true}
+{"pair":"B","at":"2026-12-28T08:18:17.590Z","availability":"unknown"}
+{"pair":"B","at":"2026-12-28T08:18:18.232Z","status":500,"code":"prompt_rejected","accepted":false,"alert":0,"audit":["start"]}
+{"pair":"B","at":"2026-12-28T08:18:26.773Z","key":"unavailable","stage":"rejection","error":"TimeoutError","line":["    at Object.unavailable (/tmp/run/main.mjs:34:514)","    at async file:///tmp/run/main.mjs:36:81"],"result":"FAIL"}

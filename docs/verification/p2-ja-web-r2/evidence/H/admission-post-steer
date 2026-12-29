@@ -1,0 +1,14 @@
+{"at":1798462333612,"mode":"post","behavior":"steer","step":"start","id":"01a2bcb5-5f0a-7002-8d32-fc06931a3537","peer":null,"browser":"159.0.8154.58"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByText('echo:home', { exact: true }).first() to be visible
+
+    at /tmp/admission.mjs:57:58 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

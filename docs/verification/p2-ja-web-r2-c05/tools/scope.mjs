@@ -1,0 +1,14 @@
+import {api,cmd,ctl,root,cwd,b,f,detail,q,web} from './api.mjs';import assert from 'node:assert/strict';import fs from 'node:fs';
+const id=f.copy.id;const log=x=>console.log(JSON.stringify({at:Date.now(),id,...x}));
+if(process.argv[2]==='setup'){
+ const dir=root+'/agent/';const cfg=JSON.parse(fs.readFileSync(dir+'models.json'));const settings=JSON.parse(fs.readFileSync(dir+'settings.json'));
+ const echo=cfg.providers.joint.models.find(m=>m.id==='echo');const model={...echo,id:'noprices',name:'NoPrices'};delete model.cost;cfg.providers.joint.models.push(model);settings.enabledModels=['joint/noprices'];fs.writeFileSync(dir+'models.json',JSON.stringify(cfg));fs.writeFileSync(dir+'settings.json',JSON.stringify(settings));
+ await ctl('restart',true);await api('cwd/validate',{cwd});await api('cwd/validate',{cwd:b});
+ const list=(await api('models'+q)).modelList;log({visible:list.map(m=>m.provider+'/'+m.id)});assert.deepEqual(list.map(m=>m.id),['noprices']);
+ const flags=async()=>Promise.all(['',cwd,b].map(async d=>(await api('sessions?force=1'+(d?'&cwd='+encodeURIComponent(d):''))).sessions.some(s=>s.id===id)));
+ const cold=(await detail(id)).modelAvailability,before=await flags(),hot=(await cmd(id,'get_state')).modelAvailability,after=await flags();log({cold,hot,before,after});assert.deepEqual(before,[false,true,false]);assert.deepEqual(after,[true,true,true]);assert.equal(hot.status,'configured');assert.equal(hot.modelId,'echo');
+}else if(process.argv[2]==='child'){
+ for(const [i,sid] of process.argv.slice(3).entries()){const stats=(await detail(sid)).stats;const total=stats.tokens.total;log({sid,total,coverage:stats.usageBreakdown.costCoverage});assert.equal(total,[12,60,28,12][i]);}
+}else{
+ const {chromium}=await import('/tmp/web-browser/node_modules/playwright/index.mjs');const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});try{const p=await browser.newPage({locale:'en-US'});p.setDefaultTimeout(10000);const posts=[];p.on('request',r=>{if(r.method()==='POST'&&new URL(r.url()).pathname.endsWith('/agent/'+id))posts.push(r.postDataJSON().type)});await p.addInitScript(({cwd,id})=>localStorage.setItem('pi-web:session-cwd:default',JSON.stringify({[id]:cwd})),{cwd,id});await p.goto(web.slice(0,-4)+'/?session='+id);await p.locator('.model-selector.is-toolbar > button:visible').first().click();await p.locator('[data-model-details]').first().click();const text=await p.locator('[data-model-pricing]').innerText();const alert=await p.locator('[data-model-unavailable]').count();log({posts,alert,zero:/Input 0/.test(text),free:/free/i.test(text)});assert.equal(alert,0);assert.ok(!posts.includes('set_model'));assert.match(text,/Input 0/);assert.doesNotMatch(text,/free/i)}finally{await browser.close()}
+}

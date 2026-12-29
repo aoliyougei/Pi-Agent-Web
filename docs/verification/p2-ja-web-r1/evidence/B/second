@@ -1,0 +1,4 @@
+{"pair":"B","at":"2026-12-28T08:21:23.592Z","key":"unavailable","start":true}
+{"pair":"B","at":"2026-12-28T08:21:27.831Z","availability":"unavailable"}
+{"pair":"B","at":"2026-12-28T08:21:28.706Z","status":500,"code":"prompt_rejected","accepted":false,"alert":0,"audit":[]}
+{"pair":"B","at":"2026-12-28T08:21:28.927Z","key":"unavailable","result":"PASS"}

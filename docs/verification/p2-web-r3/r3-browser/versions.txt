@@ -1,0 +1,6 @@
+{"at":"2026-12-28T11:38:17.568Z","width":1440,"reload":false,"versions":["Pi v1.11.0","pi-agent-rpc v0.6.0","pi-agent-web v0.2.12"],"rpc":"fixture","result":"PASS"}
+{"at":"2026-12-28T11:38:18.260Z","width":1440,"reload":true,"versions":["Pi v1.11.0","pi-agent-rpc v0.6.0","pi-agent-web v0.2.12"],"rpc":"fixture","result":"PASS"}
+{"at":"2026-12-28T11:38:19.656Z","width":390,"reload":false,"versions":["Pi v1.11.0","pi-agent-rpc v0.6.0","pi-agent-web v0.2.12"],"rpc":"fixture","result":"PASS"}
+{"at":"2026-12-28T11:38:20.268Z","width":390,"reload":true,"versions":["Pi v1.11.0","pi-agent-rpc v0.6.0","pi-agent-web v0.2.12"],"rpc":"fixture","result":"PASS"}
+{"at":"2026-12-28T11:38:21.659Z","width":320,"reload":false,"versions":["Pi v1.11.0","pi-agent-rpc v0.6.0","pi-agent-web v0.2.12"],"rpc":"fixture","result":"PASS"}
+{"at":"2026-12-28T11:38:22.252Z","width":320,"reload":true,"versions":["Pi v1.11.0","pi-agent-rpc v0.6.0","pi-agent-web v0.2.12"],"rpc":"fixture","result":"PASS"}

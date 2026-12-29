@@ -1,0 +1,7 @@
+{"pair":"D","at":"2026-12-28T08:21:23.652Z","key":"usage","start":true}
+{"pair":"D","at":"2026-12-28T08:21:30.857Z","id":"01a2bbbd-6f74-73f9-8f67-ee11eb10120b","events":[{"t":1798446089604,"event":"entry_appended","id":"12","entry":"usage"},{"t":1798446089604,"event":"entry_appended","id":"13","entry":"usage"},{"t":1798446089604,"event":"prompt_done","id":"14"}],"reads":[{"t":1798446089642,"path":"01a2bbbd-6f74-73f9-8f67-ee11eb10120b","full":false,"tail":"1","cursor":null},{"t":1798446089684,"path":"01a2bbbd-6f74-73f9-8f67-ee11eb10120b","full":false,"tail":"1","cursor":null}],"rows":["Cache warming · 11 Token · $0.0000","Unknown purpose · 11 Token · $0.0000","Conversation · 4 Token · $0.0000"],"before":4,"after":26,"errors":[]}
+{"pair":"D","at":"2026-12-28T08:21:30.875Z","key":"usage","result":"PASS"}
+{"pair":"D","at":"2026-12-28T08:21:30.876Z","key":"pressure","start":true}
+{"pair":"D","at":"2026-12-28T08:21:34.677Z","parse":{"bytes":1961043,"parse":18.5,"n":10001}}
+{"pair":"D","at":"2026-12-28T08:21:36.123Z","ms":1089.5999999046326,"dom":{"nodes":130096,"open":false,"hiddenRows":10001},"reads":1}
+{"pair":"D","at":"2026-12-28T08:21:56.454Z","key":"pressure","stage":"expand","error":"TimeoutError","line":["    at act (/tmp/run/main.mjs:23:261)","    at async Object.pressure (/tmp/run/main.mjs:24:485)"],"result":"FAIL"}

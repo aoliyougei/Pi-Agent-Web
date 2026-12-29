@@ -1,0 +1,3 @@
+PASS availability en 1440
+PASS availability zh-CN 390
+PASS availability zh-TW 320

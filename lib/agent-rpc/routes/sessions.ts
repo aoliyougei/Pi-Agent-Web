@@ -39,7 +39,13 @@ export function createRemoteSessionRoutes(send: AgentFetch) {
     DETAIL: (request: Request, context: SessionContext) => session(request, context),
     MUTATE: (request: Request, context: SessionContext) => session(request, context),
     CONTEXT: (request: Request, context: SessionContext) => session(request, context, "/context"),
-    STATE: (request: Request, context: SessionContext) => session(request, context, "/state"),
+    STATE: async (request: Request, context: SessionContext) => {
+      const response = await session(request, context, "/state");
+      if (new URL(request.url).searchParams.get('pendingExtensionUi') === 'full') {
+        response.headers.set('cache-control', 'no-store');
+      }
+      return response;
+    },
     AUTO_NAME: (request: Request, context: SessionContext) => session(request, context, "/auto-name"),
     EXPORT: (request: Request, context: SessionContext) => session(request, context, "/export", EXPORT_HEADERS),
     THINKING: (request: Request, context: EntryContext) => entry(request, context, "thinking"),

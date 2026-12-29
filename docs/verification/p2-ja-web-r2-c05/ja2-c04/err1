@@ -1,0 +1,25 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+-   0,
+    null,
++   'SIGTERM'
+  ]
+
+    at stop (file:///tmp/supp/probe.mjs:60:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///tmp/supp/probe.mjs:104:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ null, 'SIGTERM' ],
+  expected: [ 0, null ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

@@ -1,6 +1,59 @@
 import type { AgentMessage, AgentUsage, CostSource, SessionEntry } from "./types";
 
+export interface CostCoverage { knownCount: number; missingCount: number }
+export interface UsageBucket {
+  usageCount: number; missingCostCount: number;
+  input: number; output: number; cacheRead: number; cacheWrite: number; totalTokens: number;
+  cost?: number; costSource?: CostSource;
+}
+type UsagePurpose = 'conversation' | 'tool' | 'branch_summary' | 'compaction' | 'cache_warm' | 'unknown';
+export interface UsageBreakdown {
+  scope: 'session_file_all_entries';
+  costCoverage: CostCoverage;
+  byModel: (UsageBucket & ({unattributed:true} | {provider:string; modelId:string; unattributed?:false}))[];
+  byPurpose: (UsageBucket & {purpose: UsagePurpose})[];
+}
+export function costCoverageKind(coverage?: CostCoverage) {
+  if (!coverage) return 'legacy';
+  if (!coverage.knownCount) return coverage.missingCount ? 'missing' : 'empty';
+  return coverage.missingCount ? 'partial' : 'complete';
+}
+export function validBreakdown(value: UsageBreakdown | undefined, totals: Pick<SessionFileStats,'tokens'|'cost'>): value is UsageBreakdown {
+  if (value?.scope !== 'session_file_all_entries' || !value.costCoverage) return false;
+  const count = (n:number) => Number.isSafeInteger(n) && n >= 0;
+  const {knownCount,missingCount} = value.costCoverage;
+  if (!count(knownCount) || !count(missingCount)) return false;
+  for (const rows of [value.byModel,value.byPurpose]) {
+    if (!Array.isArray(rows)) return false;
+    let records = 0, missing = 0, cost = 0;
+    const tokens = {input:0, output:0, cacheRead:0, cacheWrite:0};
+    const identities = new Set<string>();
+    for (const row of rows) {
+      if (!row || ![row.input,row.output,row.cacheRead,row.cacheWrite,row.totalTokens,row.usageCount,row.missingCostCount].every(count)
+          || row.totalTokens !== row.input + row.output + row.cacheRead + row.cacheWrite
+          || !row.usageCount || row.missingCostCount > row.usageCount) return false;
+      if (row.usageCount > row.missingCostCount) {
+        if (!Number.isFinite(row.cost) || !['provider','estimated','mixed'].includes(row.costSource ?? '')) return false;
+        cost += row.cost!;
+      } else if (row.cost !== undefined || row.costSource !== undefined) return false;
+      if (('purpose' in row) !== (rows === value.byPurpose)) return false;
+      const key = 'purpose' in row ? row.purpose : row.unattributed ? 'unattributed' : JSON.stringify([row.provider,row.modelId]);
+      if (identities.has(key)) return false;
+      identities.add(key);
+      for (const k of ['input','output','cacheRead','cacheWrite'] as const) tokens[k] += row[k];
+      records += row.usageCount;
+      missing += row.missingCostCount;
+    }
+    if (records !== knownCount + missingCount || missing !== missingCount) return false;
+    if (!Number.isFinite(cost) || !Number.isFinite(totals.cost) || Math.abs(cost - totals.cost) > 1e-9 + 1e-9 * Math.max(Math.abs(cost),Math.abs(totals.cost))) return false;
+    for (const k of ['input','output','cacheRead','cacheWrite'] as const) if (tokens[k] !== totals.tokens?.[k]) return false;
+  }
+  return value.byModel.every(r => r.unattributed === true ? !('provider' in r || 'modelId' in r)
+    : typeof r.provider === 'string' && !!r.provider && typeof r.modelId === 'string' && !!r.modelId)
+    && value.byPurpose.every(r => ['conversation','compaction','branch_summary','cache_warm','tool','unknown'].includes(r.purpose));
+}
 export interface SessionFileStats {
+  usageBreakdown?: UsageBreakdown;
   userMessages: number;
   assistantMessages: number;
   toolCalls: number;

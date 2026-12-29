@@ -1,0 +1,9 @@
+# {"mode":"live","reads":["full","summary","full","summary"],"fullCount":2,"shown":true}
+not ok 1 - first connect during passive full: live
+# {"mode":"ended","reads":["full","summary"],"fullCount":1,"shown":false}
+# tests 2
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# duration_ms 971.505446

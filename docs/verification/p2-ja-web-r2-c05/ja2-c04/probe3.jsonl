@@ -1,0 +1,12 @@
+{"name":"warm","n":1,"seen":1,"calls":{"resolve.js:resolveProviderAuth":1,"resolve.js:refreshStoredOAuthCredential":1,"session-runtime.js:startRpcSession":3,"model-runtime.js:streamSimple":1,"sdk.js:createAgentSession":3,"provider-composer.js:streamSimple":1,"lazy.js:streamSimple":1,"openai-completions.js:streamSimple":1},"reads":{"141644068":16384}}
+{"name":"restart","n":0,"seen":1,"calls":{"resolve.js:refreshStoredOAuthCredential":1,"session-runtime.js:startRpcSession":1,"sdk.js:createAgentSession":1},"reads":{"141644068":18803}}
+{"name":"delegation","n":3,"seen":0,"calls":{"resolve.js:resolveProviderAuth":3,"model-runtime.js:streamSimple":3,"sdk.js:createAgentSession":1,"provider-composer.js:streamSimple":3,"lazy.js:streamSimple":3,"openai-completions.js:streamSimple":3},"reads":{"141644068":32768,"141766625":8192}}
+{"id":"01a2bcd9-6b69-75af-af71-7679727eaaec","childId":"01a2bcd9-7f12-7488-be9b-c32355267058","parent":141644068,"child":141766625}
+{"name":"setup","n":0,"seen":0,"calls":{"session-stats.js:addUsage":5,"session-stats.js:computeSessionStats":2},"reads":{"141644068":16384,"141766625":20480}}
+{"name":"minimal","n":0,"seen":0,"calls":{},"reads":{"141644068":8192,"141766625":4096}}
+{"name":"full","n":0,"seen":0,"calls":{},"reads":{"141644068":8192,"141766625":4096}}
+{"name":"detail","n":0,"seen":0,"calls":{"session-stats.js:addUsage":4,"session-stats.js:computeSessionStats":1},"reads":{"141644068":8192,"141766625":4096}}
+{"name":"stats","n":0,"seen":0,"calls":{"session-stats.js:addUsage":4,"session-stats.js:computeSessionStats":1},"reads":{"141644068":8192,"141766625":4096}}
+{"name":"models","n":0,"seen":0,"calls":{},"reads":{"141766625":14518}}
+{"name":"120chunks","n":1,"seen":0,"calls":{"resolve.js:resolveProviderAuth":1,"model-runtime.js:streamSimple":1,"provider-composer.js:streamSimple":1,"lazy.js:streamSimple":1,"openai-completions.js:streamSimple":1},"reads":{"141644068":32768,"141766625":16384}}
+PASS

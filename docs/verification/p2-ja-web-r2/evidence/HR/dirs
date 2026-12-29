@@ -1,0 +1,20 @@
+global/A/B 3 10 4 B id 1262a1c4d5e4c9fe8f168cd31e87f7f3
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!g.includes(f.copy.id)&&a.includes(f.copy.id)&&!other.includes(f.copy.id))
+
+    at file:///tmp/joint/runtime.mjs:22:134
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

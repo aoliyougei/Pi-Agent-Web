@@ -1,0 +1,6 @@
+# tests 678
+# pass 678
+# fail 0
+# cancelled 0
+# skipped 0
+# duration_ms 19224.156639

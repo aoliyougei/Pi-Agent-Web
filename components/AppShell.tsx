@@ -22,6 +22,7 @@ import { useIsMobile, useIsNarrowMobile } from "@/hooks/useIsMobile";
 import { useViewportHeight } from "@/hooks/useViewportHeight";
 import { useResizablePanel } from "@/hooks/useResizablePanel";
 import { useAudio } from "@/hooks/useAudio";
+import { costCoverageKind } from '@/lib/session-stats';
 import { SessionInfoPanel, sessionCostKey } from "./SessionInfoPanel";
 import { getFileName } from "@/lib/file-paths";
 import { buildAtMentionText, buildFileAtMentionsText, buildFileLineMentionText } from "@/lib/file-fuzzy";
@@ -1577,7 +1578,13 @@ export function AppShell() {
       : value >= 1000
         ? `${(value / 1000).toFixed(0)}k`
         : String(value);
-    const costText = cost > 0 ? (cost >= 0.01 ? `$${cost.toFixed(2)}` : `<$0.01`)
+    const coverage = sessionStats?.usageBreakdown?.costCoverage;
+    const kind = costCoverageKind(coverage);
+    const costText = sessionStats?.breakdownState || kind === 'empty' ? null
+      : kind === 'missing' ? '—'
+      : kind === 'partial' ? `${translate('usage.known')} $${cost.toFixed(4)}`
+      : cost < 0 || (kind === 'complete' && cost === 0) ? `$${cost.toFixed(4)}`
+      : cost > 0 ? (cost >= 0.01 ? `$${cost.toFixed(2)}` : `<$0.01`)
       : cost === 0 && sessionStats?.costSource ? "$0.00" : null;
 
     let contextColor = "var(--text-muted)";
@@ -1599,7 +1606,10 @@ export function AppShell() {
       tooltipParts.push(`out: ${tokens.output.toLocaleString(locale)}`);
       tooltipParts.push(`cache read: ${tokens.cacheRead.toLocaleString(locale)}`);
       tooltipParts.push(`cache write: ${tokens.cacheWrite.toLocaleString(locale)}`);
-      if (costText) tooltipParts.push(`${costLabel}: $${cost.toFixed(4)}`);
+      if (sessionStats?.breakdownState) tooltipParts.push(translate(`usage.${sessionStats.breakdownState}`));
+      if (kind === 'empty') tooltipParts.push(translate('usage.empty'));
+      if (costText && kind !== 'missing') tooltipParts.push(`${costLabel}: $${cost.toFixed(4)}`);
+      if (coverage?.missingCount) tooltipParts.push(translate('usage.missing',{count:coverage.missingCount}));
     }
     if (contextUsage?.contextWindow) {
       const percent = contextUsage.percent;
@@ -1620,6 +1630,7 @@ export function AppShell() {
         disabled={!showChat || covered}
         tabIndex={covered ? -1 : undefined}
         title={tooltip || translate("session.title")}
+        aria-describedby={tooltip ? `session-stats-description-${mobile ? 'mobile' : 'desktop'}` : undefined}
         aria-label={translate("session.title")}
         aria-pressed={activeTopPanel === "session"}
         aria-expanded={activeTopPanel === "session"}
@@ -1653,6 +1664,7 @@ export function AppShell() {
           event.currentTarget.style.color = activeTopPanel === "session" ? "var(--text)" : "var(--text-muted)";
         }}
       >
+        {tooltip && <span hidden id={`session-stats-description-${mobile ? 'mobile' : 'desktop'}`}>{tooltip}</span>}
         {mobile ? (
           <>
             {tokens && tokens.input > 0 && (

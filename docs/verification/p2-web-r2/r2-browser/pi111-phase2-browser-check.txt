@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2 !== 1
+
+    at Object.dialogs (file:///tmp/run/pi111-phase2-browser-check.mjs:41:12)
+    at async run (file:///tmp/run/pi111-phase2-browser-check.mjs:236:3)
+    at async file:///tmp/run/pi111-phase2-browser-check.mjs:245:90 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

@@ -1,0 +1,8 @@
+not ok 10 - command idle fallback reconciles a dialog even without prompt_done
+not ok 11 - a contradictory full snapshot does not retire a still-live ID or accept a changed deadline
+# tests 20
+# pass 18
+# fail 2
+# cancelled 0
+# skipped 0
+# duration_ms 547.957979

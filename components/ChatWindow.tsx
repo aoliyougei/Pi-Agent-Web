@@ -220,9 +220,10 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
     loading, error, messages, entryIds, historyCursor, hasEarlierMessages, streamState,
     agentRunning, submittingImages, bashRunning, pendingBash, modelNames, modelList, modelError, modelScopeWarnings, modelThinkingLevels, modelThinkingLevelMaps, toolPreset, thinkingLevel,
     retryInfo, contextUsage, forkingEntryId,
-    isCompacting, compactError, compactResult, lastSuccessfulCompact, displayModel: displayModelValue, modelSwitching, sessionStats,
+    isCompacting, compactError, compactResult, lastSuccessfulCompact, displayModel: displayModelValue, modelAvailability, modelSwitching, sessionStats,
     slashCommands, slashCommandsLoading, queuedMessages,
-    notices, extensionDialog, extensionCustomUi, extensionStatuses, extensionWidgets, respondToExtensionUi, sendExtensionCustomInput, setNoticePaused,
+    dialogSubmitting, dialogUncertain, dialogRevision, announceDialog,
+    notices, extensionDialog, pendingDialogCount, pendingFailed, recheckDialogs, extensionCustomUi, extensionStatuses, extensionWidgets, respondToExtensionUi, sendExtensionCustomInput, setNoticePaused,
     isAutoModelSelection,
     agentPhase,
     isNew,
@@ -242,13 +243,13 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
 
   useEffect(() => {
     if (
-      !completionNotificationsEnabled
+      !completionNotificationsEnabled || !soundEnabledRef.current || !announceDialog
       || !extensionDialog
       || soundedExtensionDialogIdRef.current === extensionDialog.id
     ) return;
     soundedExtensionDialogIdRef.current = extensionDialog.id;
     playDoneSoundRef.current();
-  }, [completionNotificationsEnabled, extensionDialog]);
+  }, [completionNotificationsEnabled, announceDialog, extensionDialog]);
 
   // Register the abort handler for the global Esc shortcut
   useEffect(() => {
@@ -333,7 +334,7 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
   sessionStatsRef.current = sessionStats;
   useEffect(() => {
     onSessionStatsChange?.(sessionStatsRef.current);
-  }, [statsKey, onSessionStatsChange]);
+  }, [statsKey, sessionStats?.usageBreakdown, sessionStats?.breakdownState, onSessionStatsChange]);
   useEffect(() => () => { onSessionStatsChange?.(null); }, [onSessionStatsChange]);
 
   // Push context usage up to AppShell as well.
@@ -510,6 +511,7 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
       isAutoModelSelection={isAutoModelSelection}
       modelNames={modelNames}
       modelList={modelList}
+      modelAvailability={modelAvailability}
       modelError={modelError}
       modelScopeWarnings={modelScopeWarnings}
       onModelChange={handleModelChange}
@@ -600,8 +602,17 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
         </div>
       )}
 
+      {dialogUncertain && !extensionDialog && <div role="status">{t('pending.uncertain')}</div>}
+      {pendingFailed && !extensionDialog && <div role="status" style={{padding:8,fontSize:13}}>
+        {t('pending.failed')} <button type="button" data-recheck onClick={recheckDialogs}>{t('pending.check')}</button>
+      </div>}
       {extensionDialog && (
         <ExtensionDialog
+          key={JSON.stringify([extensionDialog.id,dialogRevision])}
+          submitting={dialogSubmitting || pendingFailed}
+          onRecheck={pendingFailed ? recheckDialogs : undefined}
+          uncertain={dialogUncertain}
+          count={pendingDialogCount}
           request={extensionDialog}
           onRespond={respondToExtensionUi}
         />
@@ -1020,18 +1031,20 @@ function NoticeShelf({ notices, floating = false, onPauseChange }: { notices: No
 type ExtensionDialogRequest = Extract<ExtensionUiRequest, { method: "select" | "confirm" | "input" | "editor" }>;
 
 function ExtensionDialog({
-  request,
+  request, count, submitting, uncertain, onRecheck,
   onRespond,
 }: {
+  count: number;
+  submitting?: boolean;
+  uncertain?: boolean;
+  onRecheck?: () => void;
   request: ExtensionDialogRequest;
   onRespond: (request: ExtensionDialogRequest, response: { value: string } | { confirmed: boolean } | { cancelled: true }) => void;
 }) {
   const { t } = useI18n();
   const [value, setValue] = useState(request.method === "editor" ? request.prefill ?? "" : "");
 
-  useEffect(() => {
-    setValue(request.method === "editor" ? request.prefill ?? "" : "");
-  }, [request]);
+  const kind = request.method !== 'editor' ? request.blockedKind : undefined;
 
   const cancel = useCallback(() => {
     onRespond(request, { cancelled: true });
@@ -1074,8 +1087,12 @@ function ExtensionDialog({
     >
       <div
         role="dialog"
+        data-extension-dialog
+        aria-busy={submitting}
+        aria-label={request.title}
         aria-modal="true"
         style={{
+          overflowWrap: 'anywhere',
           width: "min(560px, 100%)",
           maxHeight: "min(760px, calc(100% - 40px))",
           display: "flex",
@@ -1090,10 +1107,16 @@ function ExtensionDialog({
         <div style={{ flexShrink: 0, display: "flex", alignItems: "flex-start", gap: 12, padding: "12px 14px", borderBottom: "1px solid var(--border)" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ color: "var(--text)", fontSize: 14, fontWeight: 650 }}>{request.title}</div>
-            <div style={{ marginTop: 3, color: "var(--text-dim)", fontSize: 11, fontFamily: "var(--font-mono)" }}>{t("chat.extensionRequest")}</div>
+            <div style={{ marginTop: 3, color: "var(--text-dim)", fontSize: 11, fontFamily: "var(--font-mono)" }}>{t("chat.extensionRequest")}
+              {kind && ['permission','question','auth'].includes(kind) && <b data-kind={kind}> · {t(`pending.${kind}`)}</b>}
+              {count > 1 && <span data-queued> · {t('pending.more',{count:count-1})}</span>}
+              {onRecheck && <div role="status">{t('pending.failed')} <button type="button" data-recheck onClick={onRecheck}>{t('pending.check')}</button></div>}
+              {uncertain && <div role="status" data-uncertain>{t('pending.uncertain')}</div>}
+            </div>
           </div>
           <button
             type="button"
+            disabled={submitting}
             aria-label={t("chat.close")}
             onClick={cancel}
             style={{
@@ -1130,6 +1153,7 @@ function ExtensionDialog({
               {request.options.map((option) => (
                 <button
                   key={option}
+                  disabled={submitting}
                   onClick={() => onRespond(request, { value: option })}
                   style={{
                     width: "100%",
@@ -1152,6 +1176,7 @@ function ExtensionDialog({
           {request.method === "input" && (
             <input
               autoFocus
+              disabled={submitting}
               value={value}
               placeholder={request.placeholder}
               onChange={(e) => setValue(e.target.value)}
@@ -1173,6 +1198,7 @@ function ExtensionDialog({
           {request.method === "editor" && (
             <textarea
               autoFocus
+              disabled={submitting}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               onKeyDown={(e) => {
@@ -1198,6 +1224,7 @@ function ExtensionDialog({
 
         <div style={{ flexShrink: 0, display: "flex", justifyContent: "flex-end", gap: 8, padding: "10px 14px", borderTop: "1px solid var(--border)", background: "var(--bg-panel)" }}>
           <button
+            disabled={submitting}
             onClick={cancel}
             style={{
               padding: "6px 10px",
@@ -1212,6 +1239,7 @@ function ExtensionDialog({
           </button>
           {request.method === "confirm" ? (
             <button
+              disabled={submitting}
               onClick={submitValue}
               style={{
                 padding: "6px 10px",
@@ -1226,6 +1254,7 @@ function ExtensionDialog({
             </button>
           ) : request.method !== "select" ? (
             <button
+              disabled={submitting}
               onClick={submitValue}
               style={{
                 padding: "6px 10px",

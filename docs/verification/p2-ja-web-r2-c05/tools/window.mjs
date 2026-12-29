@@ -1,0 +1,14 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {createHash} from 'node:crypto';
+const [pair,name,script,...args]=process.argv.slice(2),h=pair==='H',path='/tmp/'+pair+'/'+name;
+fs.mkdirSync('/tmp/'+pair,{recursive:true,mode:0o700});assert.ok(!fs.existsSync(path));
+const url='http://127.0.0.1:',get=async(p,post=false)=>{const r=await fetch(url+p,{method:post?'POST':'GET',headers:{connection:'close'}});assert.ok(r.ok);return r.json()};
+const cut=()=>get(h?'8081/cut':'8089/cut',true),sample=()=>get(h?'8081/sample':'8085/counts');
+const identity=createHash('sha256').update(fs.readFileSync(script)).digest('hex');
+const before=await sample(),baseline=await cut(),startedAt=new Date();
+const run=spawnSync('node',[script,...args],{encoding:'utf8',timeout:120000,env:{...process.env,PAIR:pair}});
+const end=await cut(),after=await sample(),finishedAt=new Date();
+const requests=after.rows.slice(before.rows.length),marks=h?[]:after.audit.slice(before.audit.length);
+const cases=run.stdout.trim().split('\n');const out=h?cases.filter(x=>/^(missing |wrong |valid |read |PASS|global\/A|cold |CLI |RPC conflict|in-flight|Chat only|openrouter |child |clone |fork |live |reload |token mode|reserved |settings GET|UI |resumed cursor|\{.*"(at|label|counts|id|scope|event|total|test)"|\d+ (post|pre|end|done|before|after|final))/.test(x)&&!/(?:Bearer |authorization|apiKey|"message"|"text"|"content"|"arguments"|"body"|"input":")/i.test(x)):cases;
+const error=run.stderr.split('\n').filter(x=>/Error[: ]|^ +at .*mjs:|^ +(?:actual|expected|code|operator):/.test(x)&&!/Bearer|authorization|apiKey|content|\[object|"text"/i.test(x)).map(x=>x.slice(0,180)).slice(0,9);
+const data={pair,name,script,args,identity,startedAt,finishedAt,status:run.status,signal:run.signal,baseline,end,requests,marks,providerHTTP:h?after.http-before.http:null,out,error};
+fs.writeFileSync(path,JSON.stringify(data)+'\n',{flag:'wx',mode:0o600});console.log(pair,name,run.status,requests.length,JSON.stringify(error).slice(0,220));process.exitCode=run.status??1;

@@ -4,7 +4,10 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
+import type { ModelMetadata } from '@/lib/model-metadata';
+
 export interface ModelSelectorOption {
+  metadata?: ModelMetadata;
   provider: string;
   modelId: string;
   name: string;
@@ -12,6 +15,7 @@ export interface ModelSelectorOption {
 }
 
 interface ModelSelectorProps {
+  triggerRef?: React.Ref<HTMLButtonElement>;
   options: ModelSelectorOption[];
   value?: { provider: string; modelId: string } | null;
   onChange: (provider: string, modelId: string) => void;
@@ -48,7 +52,7 @@ export function filterModelOptions(options: ModelSelectorOption[], query: string
 }
 
 export function ModelSelector({
-  options,
+  triggerRef, options,
   value,
   onChange,
   onClear,
@@ -68,7 +72,10 @@ export function ModelSelector({
   const [open, setOpen] = useState(false);
   const [anchorRect, setAnchorRect] = useState<{ top: number; right: number; bottom: number; left: number; width: number } | null>(null);
   const [filter, setFilter] = useState("");
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const enhanced = options.some(o => o.metadata);
   const locked = disabled || busy;
+  useEffect(() => { if (!open) setExpanded(null); }, [open]);
   const sortedOptions = useMemo(() => [...options].sort(compareModelOptions), [options]);
   const filteredOptions = filterModelOptions(sortedOptions, filter);
   const showFilter = sortedOptions.length > MODEL_FILTER_THRESHOLD;
@@ -158,14 +165,20 @@ export function ModelSelector({
         if (event.key !== "Escape" || !open) return;
         event.preventDefault();
         event.stopPropagation();
+        if (expanded) {
+          setExpanded(null);
+          panelRef.current?.querySelector<HTMLButtonElement>('[data-model-details][aria-expanded=true]')?.focus();
+          return;
+        }
         setFilter("");
         setOpen(false);
       }}
     >
       <button
         type="button"
+        ref={triggerRef}
         aria-label={ariaLabel}
-        aria-haspopup="listbox"
+        aria-haspopup={enhanced ? undefined : 'listbox'}
         aria-expanded={open}
         aria-busy={busy || undefined}
         disabled={locked}
@@ -233,8 +246,8 @@ export function ModelSelector({
         return (
           <div
             ref={panelRef}
-            role="listbox"
-            aria-label={ariaLabel}
+            role={enhanced ? 'group' : 'listbox'}
+            aria-label={ariaLabel ?? t('chat.filterModels')}
             style={{
               position: "fixed",
               ...verticalPosition,
@@ -254,7 +267,7 @@ export function ModelSelector({
               <div style={{ flexShrink: 0, padding: "6px 8px", borderBottom: "1px solid var(--border)" }}>
                 <input
                   value={filter}
-                  onChange={(event) => setFilter(event.target.value)}
+                  onChange={(event) => { setExpanded(null); setFilter(event.target.value); }}
                   placeholder={t("chat.filterModels")}
                   aria-label={t("chat.filterModels")}
                   autoFocus
@@ -295,15 +308,29 @@ export function ModelSelector({
                       {group.provider}
                     </div>
                   )}
-                  {group.options.map((option) => (
+                  {group.options.map((option) => {
+                    const key = JSON.stringify([option.provider, option.modelId]);
+                    const meta = option.metadata;
+                    return <div key={key}>
                     <ModelOptionButton
-                      key={`${option.provider}:${option.modelId}`}
+                      enhanced={enhanced}
+                      meta={meta}
                       active={option.modelId === value?.modelId && option.provider === value?.provider}
                       label={option.name}
                       levels={option.thinkingLevels?.filter(level => level !== "auto").join(" · ")}
                       onClick={() => choose(option)}
                     />
-                  ))}
+                    {meta && <>
+                      <button type="button" data-model-details aria-expanded={expanded === key}
+                        aria-label={`${t('chat.capabilities')}: ${option.provider} / ${option.name}`}
+                        style={{color:'var(--accent)',fontSize:12,padding:'6px 12px 8px 30px'}}
+                        onClick={() => setExpanded(expanded === key ? null : key)}>
+                        {expanded === key ? '▾' : '▸'} {t('chat.capabilities')}
+                      </button>
+                      {expanded === key && <ModelDetails meta={meta} />}
+                    </>}
+                    </div>;
+                  })}
                 </div>
               ))}
             </div>
@@ -314,13 +341,36 @@ export function ModelSelector({
   );
 }
 
-function ModelOptionButton({ active, label, levels, onClick }: { active: boolean; label: string; levels?: string; onClick: () => void }) {
+function ModelDetails({ meta }: {meta:ModelMetadata}) {
+  const {t,locale} = useI18n();
+  const p = meta.pricing;
+  const rates = (r: NonNullable<ModelMetadata['pricing']> | Pick<NonNullable<ModelMetadata['pricing']>, 'input'|'output'|'cacheRead'|'cacheWrite'>) =>
+    (['input','output','cacheRead','cacheWrite'] as const).map(k => `${t(`session.${k}`)} ${r[k]}`).join(' · ');
+  return <div style={{padding:'8px 12px',background:'var(--bg-panel)',fontSize:12,lineHeight:1.65,overflowWrap:'anywhere'}}>
+    {meta.label && <div>{meta.label}</div>}
+    {meta.contextWindow && <div>{t('models.contextWindow')}: {meta.contextWindow.toLocaleString(locale)}</div>}
+    {meta.maxTokens && <div>{t('models.maxOutputTokens')}: {meta.maxTokens.toLocaleString(locale)}</div>}
+    {meta.input && <div>{t('session.input')}: {meta.input.map(x=>t(x==='image'?'models.imageInput':'chat.textInput')).join(' · ')}</div>}
+    {meta.reasoning !== undefined && <div>{t('models.reasoning')}: {t(meta.reasoning?'chat.supported':'chat.unsupported')}</div>}
+    {p && <div data-model-pricing>
+      <strong>{t('chat.catalogPrice')}</strong>
+      <div>{rates(p)}</div>
+      {p.imageOutput !== undefined && <div>{t('chat.imageOutput')}: {p.imageOutput}</div>}
+      {p.tiers?.map(tier => <div key={tier.inputTokensAbove}>{t('chat.totalInput')} &gt; {tier.inputTokensAbove.toLocaleString(locale)}: {rates(tier)}</div>)}
+      {!!p.tiers?.length && <div>{t('chat.wholeRequest')}</div>}
+      {t('chat.actualCost')}
+    </div>}
+  </div>;
+}
+
+function ModelOptionButton({ active, label, levels, onClick, enhanced, meta }: { enhanced?: boolean; meta?: ModelMetadata; active: boolean; label: string; levels?: string; onClick: () => void }) {
   const { t } = useI18n();
   return (
     <button
       type="button"
-      role="option"
-      aria-selected={active}
+      role={enhanced ? undefined : 'option'}
+      aria-pressed={enhanced ? active : undefined}
+      aria-selected={enhanced ? undefined : active}
       onClick={onClick}
       style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "7px 12px", border: "none", background: active ? "var(--bg-selected)" : "none", color: active ? "var(--text)" : "var(--text-muted)", cursor: "pointer", fontSize: 12, fontWeight: active ? 600 : 400, textAlign: "left", whiteSpace: "nowrap" }}
       onMouseEnter={(event) => { if (!active) event.currentTarget.style.background = "var(--bg-hover)"; }}
@@ -331,6 +381,12 @@ function ModelOptionButton({ active, label, levels, onClick }: { active: boolean
         : <span style={{ width: 10, flexShrink: 0 }} />}
       <span style={{ minWidth: 0 }}>
         <span title={label} style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</span>
+        {meta && <small style={{display:'block',whiteSpace:'normal',overflowWrap:'anywhere'}}>{[
+          meta.providerRecommended && t('chat.recommended'),
+          meta.contextWindow && `${t('chat.window')} ${meta.contextWindow.toLocaleString()}`,
+          meta.maxTokens && `${t('session.output')} ${meta.maxTokens.toLocaleString()}`,
+          meta.input?.includes('image') && t('models.imageInput'),
+        ].filter(Boolean).join(' · ')}</small>}
         {levels && <small style={{ display: "block", whiteSpace: "normal", overflowWrap: "anywhere", color: "var(--text-dim)" }}>{t("chat.thinkingLevels")}: {levels}</small>}
       </span>
     </button>

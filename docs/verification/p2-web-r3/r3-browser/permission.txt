@@ -1,0 +1,3 @@
+sha256sum: can't open 'r2.mjs': Permission denied
+sha256sum: can't open 'versions.mjs': Permission denied
+sha256sum: can't open 'trace.mjs': Permission denied

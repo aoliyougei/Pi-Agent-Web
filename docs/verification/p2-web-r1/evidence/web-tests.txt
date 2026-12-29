@@ -1,0 +1,9 @@
+1..651
+# tests 670
+# suites 9
+# pass 670
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30775.363713

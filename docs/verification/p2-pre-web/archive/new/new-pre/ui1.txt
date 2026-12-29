@@ -1,0 +1,4 @@
+{"at":"2026-12-28T07:37:56.475Z","stage":"D:version:false","name":"D","reload":false,"web":"0.2.12","rpc":"0.6.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:37:57.845Z","stage":"D:version:true","name":"D","reload":true,"web":"0.2.12","rpc":"0.6.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:37:57.972Z","stage":"D:directory","providers":["p2-router","phase2"]}
+{"at":"2026-12-28T07:37:58.112Z","stage":"D:dual-init","error":"AssertionError","code":"ERR_ASSERTION","reason":"Expected values to be strictly equal:","errors":[]}

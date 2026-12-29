@@ -1,0 +1,16 @@
+{ restarted: true, pid: 743 }
+[
+  [
+    'explicit',
+    {
+      currency: 'USD',
+      unitTokens: 1000000,
+      input: 0,
+      output: 0,
+      cacheRead: 0,
+      cacheWrite: 0
+    }
+  ],
+  [ 'negative', undefined ],
+  [ 'unset', undefined ]
+] false

@@ -1,0 +1,8 @@
+{"at":"2026-12-28T07:39:15.020Z","stage":"D:version:false","name":"D","reload":false,"web":"0.2.12","rpc":"0.6.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:39:15.918Z","stage":"D:version:true","name":"D","reload":true,"web":"0.2.12","rpc":"0.6.0","browser":"159.0.8154.58","errors":[]}
+{"at":"2026-12-28T07:39:15.992Z","stage":"D:directory","route":"cwd/validate","status":200}
+{"at":"2026-12-28T07:39:16.014Z","stage":"D:directory","route":"models","status":200}
+{"at":"2026-12-28T07:39:16.016Z","stage":"D:directory","providers":["p2-router","phase2"]}
+{"at":"2026-12-28T07:39:16.136Z","stage":"D:dual-init","route":"agent/new","status":200}
+{"at":"2026-12-28T07:39:16.138Z","stage":"D:dual-init","id":"01a2bb96-dcdf-75d9-ab1e-c9b1c01a69e1"}
+{"at":"2026-12-28T07:39:29.296Z","stage":"D:dual-init","error":"TimeoutError","reason":"locator.waitFor: Timeout 12000ms exceeded.","errors":[]}

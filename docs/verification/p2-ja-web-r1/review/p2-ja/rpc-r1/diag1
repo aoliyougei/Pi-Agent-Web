@@ -1,0 +1,27 @@
+{"name":"validate","size":266207,"inode":221710547,"ranges":[],"counts":[],"live":false}
+{"name":"detail","size":266207,"inode":221710547,"ranges":[["sync",0,4096],["sync",0,4096],["sync",0,4096],["sync",0,266207]],"counts":[1,1002,1000,500,500,2,0,0],"live":false}
+{"name":"passive","size":266207,"inode":221710547,"ranges":[["sync",0,4096],["sync",0,4096]],"counts":[],"live":false}
+{"name":"list","size":266207,"inode":221710547,"ranges":[["sync",0,4096],["sync",0,4096],["stream",0,266207],["sync",0,4096],["sync",0,4096],["sync",0,266207]],"counts":[],"live":false}
+[pi-web] session_start dispatched to extensions for session p2-scale-S
+{"name":"open","size":266207,"inode":221710547,"ranges":[["sync",0,4096],["sync",0,4096],["sync",0,4096],["sync",0,266207]],"counts":[],"live":true}
+{"name":"stats","size":266339,"inode":221710547,"ranges":[["sync",0,4096],["sync",0,4096]],"counts":[1,1003,1000,500,500,3,0,0],"live":true}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(counts.includes(1002))
+
+    at phase (file:///app/p2-trace.mjs:33:64)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///app/p2-trace.mjs:41:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

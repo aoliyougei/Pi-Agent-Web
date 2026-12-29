@@ -1,0 +1,1 @@
+PASS release smoke: Pi/server versions, Secret enforcement, unauthorized/ready/live, configured healthcheck port, bash persistence, restart and graceful shutdown

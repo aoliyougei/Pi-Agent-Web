@@ -1,0 +1,3 @@
+PASS effective override, price tiers and same ID
+PASS virtual selection vs physical usage
+PASS independent usage and parallel classified requests 3 -> 0

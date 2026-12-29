@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/hooks/useI18n";
 import { copyText } from "@/lib/clipboard";
 import type { ContextUsage, SessionStatsInfo } from "@/lib/pi-types";
+import { costCoverageKind, type UsageBreakdown } from '@/lib/session-stats';
 import type { SessionInfo } from "@/lib/types";
 
 interface Props {
@@ -15,6 +16,53 @@ export function sessionCostKey(source: SessionStatsInfo["costSource"]) {
   if (source === "estimated") return "estimatedCost";
   if (source === "mixed") return "mixedCost";
   return "totalCost";
+}
+
+const USAGE_PAGE_SIZE = 50;
+
+function UsageDetails({data, status}: {data?:UsageBreakdown; status?:SessionStatsInfo['breakdownState']}) {
+  const {t,locale} = useI18n();
+  const [byModel,setByModel] = useState(true);
+  const [open,setOpen] = useState(false);
+  const [page,setPage] = useState(0);
+  const rows = open && data ? (byModel ? data.byModel : data.byPurpose) : undefined;
+  const sorted = useMemo(() => (rows ?? []).map(row => ({row, key:
+    'purpose' in row ? row.purpose : row.unattributed ? 'unattributed' : JSON.stringify([row.provider,row.modelId])
+  })).sort((a,b)=>b.row.totalTokens-a.row.totalTokens || a.key.localeCompare(b.key)), [rows]);
+  const pages = Math.ceil(sorted.length / USAGE_PAGE_SIZE);
+  const current = Math.min(page, Math.max(0,pages-1));
+  const onToggle = (event: React.ToggleEvent<HTMLDetailsElement>) => setOpen(event.currentTarget.open);
+  if (!data) return <details data-usage-breakdown onToggle={onToggle}>
+    <summary>{t('usage.details')} · <span role="status">{t(`usage.${status}`)}</span></summary>
+  </details>;
+  const coverage = data.costCoverage;
+  const count = coverage.knownCount + coverage.missingCount;
+  return <details data-usage-breakdown onToggle={onToggle}>
+    <summary>{t('usage.details')}</summary>
+    <div>{t('usage.scope')}</div>
+    {!count ? t('usage.empty') : open && <>
+      <div className="sd-line">
+        <button type="button" aria-pressed={byModel} onClick={()=>{setByModel(true);setPage(0)}}>{t('usage.models')}</button>
+        <button type="button" aria-pressed={!byModel} onClick={()=>{setByModel(false);setPage(0)}}>{t('usage.purposes')}</button>
+        <span className="sd-end">{t('usage.records',{count})}</span>
+      </div>
+      {pages > 1 && <div className="sd-line" data-usage-pages>
+        <button type="button" disabled={!current} onClick={()=>setPage(current-1)}>{t('usage.previous')}</button>
+        <select aria-label={t('usage.page')} value={current} onChange={e=>setPage(Number(e.target.value))}>
+          {Array.from({length:pages},(_,i)=><option key={i} value={i}>{i+1} / {pages}</option>)}
+        </select>
+        <button type="button" disabled={current+1>=pages} onClick={()=>setPage(current+1)}>{t('usage.next')}</button>
+      </div>}
+      {sorted.slice(current*USAGE_PAGE_SIZE,(current+1)*USAGE_PAGE_SIZE).map(({key,row}) =>
+        <details key={key}>
+          <summary><span>{'purpose' in row ? t(`usage.${row.purpose}`) : row.unattributed ? t('usage.unattributed') : `${row.provider} / ${row.modelId}`}</span> · {row.totalTokens.toLocaleString(locale)} Token · {row.cost === undefined ? '—' : `$${row.cost.toFixed(4)}`}
+            {row.missingCostCount > 0 && <> · {t('usage.missing',{count:row.missingCostCount})}</>}
+          </summary>
+          <div>{t('usage.records',{count:row.usageCount})}{row.costSource && ` · ${t(`session.${sessionCostKey(row.costSource)}`)}`}</div>
+          <div className="sd-legend">{(['input','output','cacheRead','cacheWrite'] as const).map(k=><div key={k}>{t(`session.${k}`)} <b>{row[k].toLocaleString(locale)}</b></div>)}</div>
+        </details>)}
+    </>}
+  </details>;
 }
 
 function duration(ms: number | undefined) {
@@ -56,10 +104,12 @@ export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
     ["input", input, "blue"], ["output", output, "purple"],
     ["cacheRead", cacheRead, "green"], ["cacheWrite", cacheWrite, "orange"],
   ] as const;
+  const breakdown = stats.usageBreakdown;
+  const coverage = costCoverageKind(breakdown?.costCoverage);
   const metrics = [
     ["user", number(stats.userMessages), "green"], ["assistant", number(stats.assistantMessages), "blue"],
     ["toolCalls", number(stats.toolCalls), "purple"], ["totalActive", duration(stats.totalActiveMs), "teal"],
-    [sessionCostKey(stats.costSource), Number.isFinite(stats.cost) ? `$${stats.cost.toFixed(4)}` : "—", "orange"],
+    [sessionCostKey(stats.costSource), !stats.breakdownState && coverage !== 'missing' && coverage !== 'empty' && Number.isFinite(stats.cost) ? `$${stats.cost.toFixed(4)}` : "—", "orange"],
   ];
   const rows = [
     ["name", stats.sessionName ?? session?.name], ["id", stats.sessionId], ["file", stats.sessionFile],
@@ -70,7 +120,8 @@ export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
   return <section className="session-dash" aria-label={t("session.overview")}>
     <div className="sd-metrics">
       {metrics.map(([key, value, color]) => <div key={key} data-tone={color}>
-        <strong>{value}</strong><span>{t(`session.${key}`)}</span>
+        <strong>{value}</strong><span>{color === 'orange' && coverage === 'partial' && `${t('usage.known')} · `}{t(`session.${key}`)}
+          {color === 'orange' && !!breakdown?.costCoverage.missingCount && <> · {t('usage.missing',{count:breakdown.costCoverage.missingCount})}</>}</span>
       </div>)}
     </div>
     <div className="sd-capacity" data-tone={tone}>
@@ -99,6 +150,7 @@ export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
         </div>
       </div>
     </div>
+    {(stats.breakdownState || breakdown) && <UsageDetails data={breakdown} status={stats.breakdownState}/>}
     <details>
       <summary>{t("session.details")}</summary>
       <dl>{rows.map(([key, value]) => {

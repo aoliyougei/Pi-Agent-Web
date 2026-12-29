@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: one-shot before
+ok 1 - one-shot before
+  ---
+  duration_ms: 6.460845
+  type: 'test'
+  ...
+# Subtest: one-shot after
+ok 2 - one-shot after
+  ---
+  duration_ms: 2.695481
+  type: 'test'
+  ...
+# Subtest: one-shot delay
+ok 3 - one-shot delay
+  ---
+  duration_ms: 1.170493
+  type: 'test'
+  ...
+# Subtest: match only state
+ok 4 - match only state
+  ---
+  duration_ms: 1.457648
+  type: 'test'
+  ...
+# Subtest: match only full
+ok 5 - match only full
+  ---
+  duration_ms: 0.704247
+  type: 'test'
+  ...
+# Subtest: match only detail
+ok 6 - match only detail
+  ---
+  duration_ms: 0.461758
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 169.993531

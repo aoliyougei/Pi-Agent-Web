@@ -1,0 +1,26 @@
+{ restarted: true, pid: 831 }
+1 [
+  [
+    'noprices',
+    {
+      currency: 'USD',
+      unitTokens: 1000000,
+      input: 0,
+      output: 0,
+      cacheRead: 0,
+      cacheWrite: 0
+    }
+  ]
+]
+01a2bcb4-019b-706f-a452-1e4b1f4d6bf6 {
+  provider: 'joint',
+  modelId: 'echo',
+  status: 'unknown',
+  source: 'history'
+} {
+  provider: 'joint',
+  modelId: 'echo',
+  placeholder: false,
+  source: 'runtime',
+  status: 'configured'
+}

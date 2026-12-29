@@ -1,0 +1,8 @@
+not ok 20 - initial connection during full only trusts a post-connect summary (live=true)
+not ok 22 - initial connection during confirmation only trusts a post-connect summary (live=true)
+# tests 28
+# pass 26
+# fail 2
+# cancelled 0
+# skipped 0
+# duration_ms 1703.755421

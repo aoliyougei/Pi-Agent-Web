@@ -1,0 +1,12 @@
+not ok 3 - prompt_done reconciles even when idle, without closing a live sibling
+not ok 4 - agent_settled reconciles even when idle, without closing a live sibling
+not ok 5 - agent_end reconciles even when idle, without closing a live sibling
+not ok 6 - first connection supersedes an old pending read even without cursor
+not ok 7 - a delayed full body never becomes actionable until a fresh matching summary
+not ok 8 - failed post-full check is unknown, not a retry loop or a usable approval
+# tests 17
+# pass 11
+# fail 6
+# cancelled 0
+# skipped 0
+# duration_ms 1645.736519

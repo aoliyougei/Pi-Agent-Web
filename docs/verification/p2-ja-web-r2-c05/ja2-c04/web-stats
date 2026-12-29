@@ -1,0 +1,2 @@
+G context during traversal 64
+{"attempts":48,"pass":47,"originalD":43,"totals":{"runtimeCount":45,"sdkCreate":45,"sessionStart":46,"providerCallCount":53,"authResolve":53,"oauthRefreshCount":0,"approvalCount":37}}
