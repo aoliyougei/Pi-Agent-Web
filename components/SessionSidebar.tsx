@@ -104,6 +104,7 @@ interface Props {
   ) => void;
   onOpenFile?: (filePath: string, fileName: string, options?: { sourceSessionId?: string | null; remoteSessionId?: string; modeHint?: "diff" }) => void;
   explorerRefreshKey?: number;
+  explorerRequest?: number;
   onExplorerRefresh?: () => void;
   onAtMention?: (relativePath: string, isDir: boolean) => void;
   onAtMentions?: (relativePaths: string[]) => void;
@@ -359,7 +360,7 @@ function PiWebTitle() {
   );
 }
 
-export function SessionSidebar({ selectedSessionId, onSelectSession, onNewSession, initialSessionId, skipInitialProjectSelection, onInitialRestoreDone, refreshKey, onSessionDeleted, onWorkspaceRemoved, selectedCwd: selectedCwdProp, onCwdChange, onOpenFile, explorerRefreshKey, onExplorerRefresh, onAtMention, onAtMentions, onBackgroundTaskDone, onRunningSessionIdsChange, onSessionsChange }: Props) {
+export function SessionSidebar({ selectedSessionId, onSelectSession, onNewSession, initialSessionId, skipInitialProjectSelection, onInitialRestoreDone, refreshKey, onSessionDeleted, onWorkspaceRemoved, selectedCwd: selectedCwdProp, onCwdChange, onOpenFile, explorerRefreshKey, explorerRequest, onExplorerRefresh, onAtMention, onAtMentions, onBackgroundTaskDone, onRunningSessionIdsChange, onSessionsChange }: Props) {
   const { t } = useI18n();
   const sshStatus = useSshRemoteStatus(selectedSessionId ?? undefined, refreshKey);
   const remoteEnvironment = sshStatus.environment?.mode === "ssh" ? sshStatus.environment : null;
@@ -506,6 +507,13 @@ export function SessionSidebar({ selectedSessionId, onSelectSession, onNewSessio
   useEffect(() => {
     setExplorerOpen(loadExplorerOpen());
   }, []);
+
+  const explorerButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!explorerRequest) return;
+    setExplorerOpen(true);
+    explorerButton.current?.focus({ preventScroll: true });
+  }, [explorerRequest]);
 
   // Persist unread markers so they survive a browser refresh before the user
   // has actually opened the completed session.
@@ -1814,6 +1822,7 @@ export function SessionSidebar({ selectedSessionId, onSelectSession, onNewSessio
         >
           <div style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
             <button
+              ref={explorerButton}
               onClick={() => setExplorerOpen((open) => {
                 const next = !open;
                 saveExplorerOpen(next);

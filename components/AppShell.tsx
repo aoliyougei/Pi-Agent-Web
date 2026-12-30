@@ -170,6 +170,8 @@ export function AppShell() {
   const [projectTrustError, setProjectTrustError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
+  const [rightView, setRightView] = useState<"start" | "context" | "file">("start");
+  const [explorerRequest, setExplorerRequest] = useState(0);
   const [mobileToolbarMoreOpen, setMobileToolbarMoreOpen] = useState(false);
   const [mobileSidebarReady, setMobileSidebarReady] = useState(false);
   const sidebarWidthRef = useRef(SIDEBAR_DEFAULT_WIDTH);
@@ -370,9 +372,9 @@ export function AppShell() {
   }, []);
 
   const handleRightPanelToggle = useCallback(() => {
+    setActiveTopPanel(null);
     if (isMobile) {
       setSidebarOpen(false);
-      setActiveTopPanel(null);
       setMobileToolbarMoreOpen(false);
     }
     setRightPanelOpen((open) => !open);
@@ -644,6 +646,7 @@ export function AppShell() {
       // project must not linger. Same-project worktree switches keep them.
       setFileTabs([]);
       setActiveFileTabId(null);
+      setRightView('start');
       setRightPanelOpen(false);
       // Restore the workspace we switched to: its last open session, or keep
       // the default welcome page when none is remembered.
@@ -907,6 +910,7 @@ export function AppShell() {
     setSessionKey(key => key + 1);
     setFileTabs([]);
     setActiveFileTabId(null);
+    setRightView('start');
     router.replace("/", { scroll: false });
   }, [selectedSession, newSessionCwd, activeCwd, invalidateWorkspaceRestore, router]);
 
@@ -952,6 +956,7 @@ export function AppShell() {
       tabId,
     }));
     setActiveFileTabId(tabId);
+    setRightView("file");
     setRightPanelOpen(true);
     // On mobile the file panel is full-screen; close the drawer so it shows.
     if (isMobile) setSidebarOpen(false);
@@ -962,17 +967,14 @@ export function AppShell() {
   }, [handleOpenFile, selectedSession?.id]);
 
   const handleCloseFileTab = useCallback((tabId: string) => {
-    setFileTabs((prev) => {
-      const next = prev.filter((t) => t.id !== tabId);
-      if (next.length === 0) setRightPanelOpen(false);
-      return next;
-    });
+    setFileTabs((prev) => prev.filter((t) => t.id !== tabId));
+    if (fileTabs.length === 1 && rightView === "file") setRightView("start");
     setActiveFileTabId((cur) => {
       if (cur !== tabId) return cur;
       const remaining = fileTabs.filter((t) => t.id !== tabId);
       return remaining.length > 0 ? remaining[remaining.length - 1].id : null;
     });
-  }, [fileTabs]);
+  }, [fileTabs, rightView]);
 
   const handleViewFullHistory = useCallback(() => {
     if (!selectedSession) return;
@@ -1072,6 +1074,7 @@ export function AppShell() {
         onCwdChange={handleCwdChange}
         onOpenFile={handleOpenFile}
         explorerRefreshKey={explorerRefreshKey}
+        explorerRequest={explorerRequest}
         onExplorerRefresh={handleExplorerRefresh}
         onAtMention={handleAtMention}
         onAtMentions={handleAtMentions}
@@ -2129,9 +2132,7 @@ export function AppShell() {
               )}
               {activeTopPanel === "session" && (
                 <div className="session-info-popover">
-                  <SessionActivity key={JSON.stringify([getSelectedBackendId(), selectedSession?.id, selectedSession?.cwd])} id={selectedSession?.id ?? ""}>
-                    <SessionInfoPanel stats={sessionStats} contextUsage={contextUsage} session={selectedSession} />
-                  </SessionActivity>
+                  <SessionInfoPanel compact stats={selectedSession && sessionStats?.sessionId === selectedSession.id ? sessionStats : null} contextUsage={contextUsage} session={selectedSession} />
                 </div>
               )}
             </div>
@@ -2235,6 +2236,7 @@ export function AppShell() {
       <div
         ref={rightPanelResizer.panelRef}
         id="file-panel"
+        inert={!rightPanelOpen}
         className={`right-panel-container${rightPanelOpen ? " right-panel-open" : " right-panel-closed"}${rightPanelResizer.isResizing ? " right-panel-resizing" : ""}`}
         style={{
           "--right-panel-width": `${rightPanelResizer.width}px`,
@@ -2254,11 +2256,18 @@ export function AppShell() {
           background: "var(--bg-panel)",
           borderBottom: "1px solid var(--border)",
         }}>
+          <button type="button" className="panel-home" aria-pressed={rightView === 'start'} onClick={() => setRightView('start')}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>
+            {translate('panel.start')}
+          </button>
+          {rightView !== 'start' && <button type="button" className="panel-home" aria-pressed={rightView === 'context'} onClick={() => setRightView('context')}>
+            {translate('session.context')}
+          </button>}
           <div style={{ flex: 1, overflow: "hidden" }}>
             <TabBar
               tabs={fileTabs}
-              activeTabId={activeFileTabId ?? ""}
-              onSelectTab={setActiveFileTabId}
+              activeTabId={rightView === 'file' ? activeFileTabId ?? '' : ''}
+              onSelectTab={id => { setActiveFileTabId(id); setRightView('file'); }}
               onCloseTab={handleCloseFileTab}
             />
           </div>
@@ -2285,8 +2294,14 @@ export function AppShell() {
         </div>
 
         {/* Only the active viewer is mounted. Lightweight per-tab state is restored on activation. */}
-        <div style={{ flex: 1, overflow: "hidden", paddingBottom: "env(safe-area-inset-bottom)" }}>
-          {activeFileTab?.filePath ? (
+        <div style={{ flex: 1, minHeight: 0, overflow: "hidden", paddingBottom: "env(safe-area-inset-bottom)" }}>
+          {rightView === 'context' ? rightPanelOpen && (
+            <div className="context-workspace" key={JSON.stringify([getSelectedBackendId(), selectedSession?.id, selectedSession?.cwd])}>
+              <SessionActivity id={selectedSession?.id ?? ''}>
+                <SessionInfoPanel stats={selectedSession && sessionStats?.sessionId === selectedSession.id ? sessionStats : null} contextUsage={contextUsage} session={selectedSession} />
+              </SessionActivity>
+            </div>
+          ) : rightView === 'file' && activeFileTab?.filePath ? (
             activeFileTab.remoteSessionId ? (
               <RemoteFileViewer
                 key={activeFileTab.id}
@@ -2321,8 +2336,22 @@ export function AppShell() {
             />
             )
           ) : (
-            <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-dim)", fontSize: 12 }}>
-               {translate("files.noneOpen")}
+            <div className="panel-start">
+              <div>
+                <svg className="panel-compass" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path fill="currentColor" d="M16 8l-2.5 5.5L8 16l2.5-5.5Z"/></svg>
+                <button type="button" onClick={() => {
+                  setRightPanelOpen(false);
+                  setSidebarOpen(true);
+                  setExplorerRequest(n => n + 1);
+                }}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="#eaa533" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><path fill="#ffcb64" d="M2 10h20v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/></svg>
+                  <span>{translate('panel.files')}<small>{translate(activeCwd ? 'panel.browse' : 'sidebar.selectProject')}</small></span>
+                </button>
+                <button type="button" className="panel-context" onClick={() => setRightView('context')}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" strokeWidth="2" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3" stroke="#a474e6"/><path stroke="#ea9941" d="M7 7h10"/><path stroke="#339de2" d="M7 12h7"/><path stroke="#24b995" d="M7 17h10"/></svg>
+                  <span>{translate('session.context')}<small>{translate('panel.inspect')}</small></span>
+                </button>
+              </div>
             </div>
           )}
         </div>

@@ -6,6 +6,7 @@ import { costCoverageKind, type UsageBreakdown } from '@/lib/session-stats';
 import type { SessionInfo } from "@/lib/types";
 
 interface Props {
+  compact?: boolean;
   stats: SessionStatsInfo | null;
   contextUsage: ContextUsage | null;
   session: SessionInfo | null;
@@ -87,7 +88,7 @@ export function CopyValue({ label, value }: { label: string; value: string }) {
   </button>;
 }
 
-export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
+export function SessionInfoPanel({ stats, contextUsage, session, compact }: Props) {
   const { t, locale } = useI18n();
   if (!stats) return <p className="session-dash-empty">{t("session.load")}</p>;
   const number = (value: number) => value.toLocaleString(locale);
@@ -106,10 +107,14 @@ export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
   ] as const;
   const breakdown = stats.usageBreakdown;
   const coverage = costCoverageKind(breakdown?.costCoverage);
+  const costKey = sessionCostKey(stats.costSource);
+  const costText = !stats.breakdownState && coverage !== 'missing' && coverage !== 'empty' && Number.isFinite(stats.cost) ? `$${stats.cost.toFixed(4)}` : '—';
+  const chartTotal = denominator + output;
+  const position = (value: number) => `${100 * value / chartTotal}%`;
   const metrics = [
     ["user", number(stats.userMessages), "green"], ["assistant", number(stats.assistantMessages), "blue"],
     ["toolCalls", number(stats.toolCalls), "purple"], ["totalActive", duration(stats.totalActiveMs), "teal"],
-    [sessionCostKey(stats.costSource), !stats.breakdownState && coverage !== 'missing' && coverage !== 'empty' && Number.isFinite(stats.cost) ? `$${stats.cost.toFixed(4)}` : "—", "orange"],
+    [costKey, costText, "orange"],
   ];
   const rows = [
     ["name", stats.sessionName ?? session?.name], ["id", stats.sessionId], ["file", stats.sessionFile],
@@ -117,6 +122,32 @@ export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
     ["gitWorktree", session?.isWorktree ? session.cwd : undefined],
   ] as const;
   const rate = (value: number | null) => value == null ? "—" : `${value.toFixed(1)}%`;
+  if (compact) {
+    const group = (title: string, fields: [string, string | undefined, boolean?][]) => (
+      <section><h3>{t(`session.${title}`)}</h3><dl>{fields.map(([key, value, copy]) => value && (
+        <div key={key}><dt>{t(`session.${key}`)}</dt><dd>{value}
+          {copy && <CopyValue label={t(`session.${key}`)} value={value} />}
+        </dd></div>
+      ))}</dl></section>
+    );
+    return <div className="session-summary">
+      <div>{group('infoSection', [
+        ['name', stats.sessionName ?? session?.name], ['file', stats.sessionFile || t('session.inMemory'), !!stats.sessionFile],
+        ['id', stats.sessionId, true], ['totalActive', stats.totalActiveMs ? duration(stats.totalActiveMs) : undefined],
+      ])}
+      {session && group('projectSection', [
+        ['projectDir', session.projectRoot ?? session.cwd, true], ['gitBranch', session.branch, true],
+        ['gitWorktree', session.isWorktree ? session.cwd : undefined, true],
+      ])}</div>
+      {group('messages', [['user', number(stats.userMessages)], ['assistant', number(stats.assistantMessages)],
+        ['toolCalls', number(stats.toolCalls)], ['toolResults', number(stats.toolResults)], ['total', number(stats.totalMessages)]])}
+      {group('tokens', [['input', number(input)], ['output', number(output)],
+        ['cacheRead', cacheRead ? number(cacheRead) : undefined], ['cacheWrite', cacheWrite ? number(cacheWrite) : undefined],
+        ['total', number(total)], [costKey, coverage === 'partial' ? `${t('usage.known')} · ${costText}` : costText],
+        ['context', capacity ? `${rate(percent)} / ${number(capacity)}` : undefined],
+        ['cacheHitRate', cacheRead || cacheWrite ? rate(hitRate) : undefined]])}
+    </div>;
+  }
   return <section className="session-dash" aria-label={t("session.overview")}>
     <div className="sd-metrics">
       {metrics.map(([key, value, color]) => <div key={key} data-tone={color}>
@@ -136,10 +167,13 @@ export function SessionInfoPanel({ stats, contextUsage, session }: Props) {
     <div className="sd-analysis">
       <div>
         <div className="sd-line"><b>{t("session.totalTokens")}</b><b className="sd-end">{number(total)}</b></div>
-        <div className="sd-track" aria-hidden="true">{total > 0 && parts.map(([key, value, color]) =>
-          <i key={key} data-tone={color} style={{ width: `${100 * value / total}%` }} />)}</div>
-        <div className="sd-legend">{parts.map(([key, value, color]) =>
-          <div key={key} data-tone={color}>{t(`session.${key}`)} <b>{number(value)}</b></div>)}</div>
+        <div className="sd-distribution">
+          <div className="sd-ring" aria-hidden="true" style={{ background: chartTotal > 0 ? `conic-gradient(
+            var(--accent) ${position(input)}, #9360dd 0 ${position(input + output)},
+            #16a36a 0 ${position(input + output + cacheRead)}, #ea8b25 0)` : undefined }} />
+          <div className="sd-legend">{parts.map(([key, value, color]) =>
+            <div key={key} data-tone={color}>{t(`session.${key}`)} <b>{number(value)}</b></div>)}</div>
+        </div>
       </div>
       <div>
         <div className="sd-line"><b>{t("session.cacheHitRate")}</b><b className="sd-end">{rate(hitRate)}</b></div>

@@ -53,7 +53,7 @@ try {
       if (path === '/api/agent/running') return json({ runningSessionIds: [] });
       if (path === '/api/home') return json({ home: '/home/node' });
       if (path === '/api/models') return json({ models: {}, modelList: [], defaultModel: null });
-      if (path.startsWith('/api/files/')) return json({ entries: [] });
+      if (path.startsWith('/api/files/')) return json({ entries: [{ name: 'panel-demo.txt', isDir: false, size: 4 }], content: 'demo', language: 'text' });
       const item = sessions.find(s => path.includes(s.id));
       if (!item) return json({});
       requests.push(path);
@@ -83,19 +83,36 @@ try {
     await page.waitForTimeout(600);
     const count = requests.length;
     await trigger.click();
-    const panel = page.locator('.session-dash');
+    const info = page.locator('.session-info-popover');
+    await info.locator('.session-summary').waitFor();
+    assert.equal(await info.locator('.activity-nav,.sd-metrics').count(), 0);
+    assert.match(await info.innerText(), /1,400,000/);
+    await page.waitForTimeout(400);
+    await info.screenshot({ path: `/tmp/info-${locale}.png` });
+    await info.locator('dd').filter({ hasText: '.jsonl' }).getByRole('button').click();
+    assert.equal(await page.evaluate(() => window.copied), sessions[0].path);
+    await trigger.click();
+    const side = page.locator('#file-panel');
+    const toggle = page.locator('button[aria-controls="file-panel"]').first();
+    await toggle.click();
+    await side.locator('.panel-start').waitFor();
+    await page.waitForTimeout(300);
+    await side.screenshot({ path: `/tmp/start-${locale}.png` });
+    await side.locator('.panel-context').click();
+    const panel = side.locator('.session-dash');
     await panel.waitFor();
     await page.waitForTimeout(700);
     assert.match(await panel.innerText(), /65\.2%/);
     assert.match(await panel.innerText(), /90\.0%/);
     const bounds = await panel.evaluate(el => {
-      const container = el.closest('.session-info-popover').parentElement;
+      const container = el.closest('.context-workspace');
       return [container.clientHeight, container.getBoundingClientRect().top, container.scrollWidth - container.clientWidth];
     });
-    assert.ok(bounds[0] <= (height - bounds[1]) * (mobile ? .60 : .45) + 1);
+    assert.ok(bounds[0] > height * .75);
+    assert.equal(await panel.locator('.sd-ring').count(), 1);
     assert.equal(bounds[2], 0);
     const columns = await panel.locator('.sd-metrics').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    assert.equal(columns, mobile ? 2 : 5);
+    assert.ok(columns >= 2);
     const ratio = await panel.locator('.sd-capacity i').evaluate(el => el.offsetWidth / el.parentElement.offsetWidth);
     assert.ok(Math.abs(ratio - 0.652) < 0.003);
     assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), colorScheme === 'dark');
@@ -127,17 +144,30 @@ try {
     assert.equal(await page.evaluate(() => window.copied), sessions[0].path);
     assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth));
     assert.deepEqual(requests.slice(count).filter(p => !p.endsWith('/analytics')), []);
-    await trigger.click();
+    await side.locator('.panel-home').first().click();
+    await side.locator('.panel-start').waitFor();
+    await side.locator('button[aria-controls="file-panel"]').click();
     await page.locator('textarea').fill('Draft after closing');
     if (!mobile) {
       await Promise.all([
         page.waitForResponse(r => r.url().includes('/demo-1/state')),
         page.getByText(sessions[1].name, { exact: true }).first().click(),
       ]);
-      await trigger.click();
+      await toggle.click();
+      await side.locator('.panel-context').click();
       await panel.getByText('10.0%', { exact: true }).waitFor();
       assert.equal(await panel.locator('details').last().evaluate(el => el.open), false);
       assert.ok(!(await panel.textContent()).includes(sessions[0].path));
+    }
+    if (!mobile) {
+      await side.locator('.panel-home').first().click();
+      await side.locator('.panel-start button').first().click();
+      await page.getByText('panel-demo.txt', {exact:true}).first().click();
+      await side.locator('.file-viewer-shell').waitFor();
+      await side.locator('.panel-home').last().click();
+      await panel.waitFor();
+      await side.getByText('panel-demo.txt', {exact:true}).click();
+      await side.locator('.file-viewer-shell').waitFor();
     }
     assert.deepEqual(errors, []);
     console.log('PASS', locale, colorScheme, width, bounds);
