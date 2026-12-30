@@ -61,35 +61,33 @@ const scenarios = {
     assert.equal(await field.evaluate(el=>el.value.length),0);
     assert.equal(posts.length,3);
   },
-  async groups({page,data,locale}) {
-    const trigger=page.getByRole('button',{name:{en:'Session info','zh-CN':'会话信息','zh-TW':'工作階段資訊'}[locale],exact:true});
-    await trigger.click();
-    const b=page.locator('[data-usage-breakdown]'), rows=b.locator('details');
+  async groups({page,data}) {
+    const b=page.locator('[data-usage-breakdown]'), rows=b.locator('.sd-usage-row');
     await b.waitFor();const before=data.reads;
-    assert.equal(await rows.count(),0);
-    await b.locator('> summary').press('Enter');
-    await rows.first().waitFor();assert.equal(await rows.count(),50);
+    assert.equal(await rows.count(),1);
+    await b.locator('button[aria-pressed]').first().press('Enter');
+    assert.equal(await rows.count(),8);
     assert.match(await rows.first().innerText(),/m00000/);
     const pager=b.locator('[data-usage-pages]');
     await pager.locator('button').last().click();
-    assert.match(await rows.first().innerText(),/m00050/);
-    await pager.locator('select').selectOption('200');
+    assert.match(await rows.first().innerText(),/m00008/);
+    await pager.locator('select').selectOption('1250');
     assert.equal(await rows.count(),1);assert.match(await rows.first().innerText(),/m10000/);
     await b.locator('button[aria-pressed]').last().click();assert.equal(await rows.count(),1);
     assert.equal(await pager.count(),0);
-    await b.locator('button[aria-pressed]').first().click();assert.equal(await rows.count(),50);
-    await b.locator('> summary').click();await rows.first().waitFor({state:'detached'});
+    await b.locator('button[aria-pressed]').first().click();assert.equal(await rows.count(),8);
+    assert.equal(await b.locator('details').count(),0);
     assert.equal(data.reads,before);
   },
-  async stats({page,data,locale}) {
-    const trigger=page.getByRole('button',{name:{en:'Session info','zh-CN':'会话信息','zh-TW':'工作階段資訊'}[locale],exact:true});
-    await trigger.click();
+  async stats({page,data}) {
     const details=page.locator('[data-usage-breakdown]');
-    await details.locator('> summary').click();
-    await details.locator('details').first().waitFor();
+    await details.locator('.sd-usage-bar').waitFor();
     assert.match(await details.innerText(),/sample \/ echo:1/);
     await details.locator('button').last().click();
     assert.match(await details.innerText(),/220/);
+    assert.match(await details.innerText(),/66\.7%/);
+    const share=await details.locator('.sd-usage-bar').first().evaluate(el=>[...el.children].reduce((s,c)=>s+c.getBoundingClientRect().width,0)/el.getBoundingClientRect().width);
+    assert.ok(Math.abs(share-2/3)<.002);
     const before=data.reads;
     await page.evaluate(()=>window.emit({type:'message_update',assistantMessageEvent:{type:'text_delta',delta:'test'}}));
     assert.equal(data.reads,before);
@@ -234,6 +232,11 @@ async function run(name,locale,width,theme) {
   const open=()=>page.goto(base+'/?session=web111',{timeout:60000});
   await open();
   if(name==='dialogs'||name==='stats') await page.waitForFunction(()=>!!window.stream?.onmessage);
+  if (name==='stats'||name==='groups') {
+    await page.getByRole('button',{name:{en:'Session info','zh-CN':'会话信息','zh-TW':'工作階段資訊'}[locale],exact:true}).waitFor();
+    await page.locator('button[aria-controls="file-panel"]').first().click();
+    await page.locator('#file-panel .panel-context').click();
+  }
   await scenarios[name]({data,page,posts,open,locale});
   assert.deepEqual(errors,[]);
   if(name!=='dialogs') assert.deepEqual(posts,[]);

@@ -20,14 +20,18 @@ test('missing, empty, zero and legacy are distinct',()=>{
   assert.match(html(1,0),/\$0\.0000/);
   assert.match(html(0,0),/No usage records/);
   assert.match(html(1,1),/Known cost/);
-  assert.doesNotMatch(html(1,1),/Unattributed/);
+  assert.match(html(1,1),/Unattributed/);
+  assert.match(html(1,1),/class="sd-usage-bar sd-track"/);
+  assert.doesNotMatch(html(1,1),/<details|Session and project details/);
   assert.doesNotMatch(render(),/data-usage-breakdown/);
 });
-test('collapsed breakdown never enumerates or mounts high-cardinality model groups',()=>{
-  let reads=0;
+test('large model sets open on the small purpose chart without enumerating models',()=>{
+  const byModel = Array(10001);
+  Object.defineProperty(byModel,0,{get(){throw Error('unexpected model scan');}});
   const html=render(null,{usageBreakdown:{scope:'session_file_all_entries',costCoverage:{knownCount:10001,missingCount:0},
-    get byModel(){reads++;return [];},byPurpose:[]}});
-  assert.match(html,/data-usage-breakdown/);assert.equal(reads,0);
+    byModel,byPurpose:[{purpose:'conversation',usageCount:10001,input:0,output:0,cacheRead:0,cacheWrite:0,totalTokens:0,missingCostCount:0,cost:0,costSource:'provider'}]}});
+  assert.match(html,/sd-usage-bar/);
+  assert.doesNotMatch(html,/NaN|Infinity|<details/);
 });
 const snapshot = { percent: 65.2, tokens: 130400, contextWindow: 200000 };
 const stats = {

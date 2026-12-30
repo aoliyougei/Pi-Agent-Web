@@ -83,7 +83,7 @@ html.dark {
 .panel-start small { display: block; color: var(--text-muted); font-size: 12px; font-weight: 400; margin-top: 4px; }
 .context-workspace { height: 100%; overflow: auto; overscroll-behavior: contain; container-type: inline-size; background: var(--bg-panel); font-size: 12px; font-variant-numeric: tabular-nums; }
 .context-workspace .activity-nav { position: sticky; top: 0; z-index: 1; }
-.sd-card, .session-dash > details { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 10px; min-width: 0; }
+.sd-card { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 10px; min-width: 0; }
 .sd-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 13px; font-weight: 650; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
 .sd-heading small, .sd-foot, .activity-panel small, .activity-nav time { color: var(--text-muted); font-size: 11px; font-weight: 400; }
 .sd-foot { margin-top: 9px; }
@@ -104,16 +104,15 @@ html.dark {
 .activity-nav time { margin-left: auto; }
 .activity-nav time + button.sd-end { margin-left: 0; }
 .context-workspace .activity-panel { padding-top: 0; }
-.activity-panel > details { scroll-margin-top: 52px; }
-.sd-tally { float: right; font-weight: 500; color: var(--text-muted); }
+.activity-panel > section { scroll-margin-top: 52px; }
 .activity-panel .act-error { color: color-mix(in srgb, #df7234 78%, var(--text)); }
 .activity-panel .act-file-row.muted { padding: 6px 0; color: var(--text-muted); }
 .activity-panel .act-controls { display: flex; gap: 6px; margin: 10px 0; }
 .act-controls :is(input,select) { font-size: 12px; min-width: 0; padding: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
 .act-controls input { flex: 1; }
 .act-controls select { max-width: 44%; }
-.activity-panel td small, .activity-panel details > small { display: block; }
-.activity-panel details > small { margin-top: 8px; }
+.activity-panel td small, .activity-panel section > small { display: block; }
+.activity-panel section > small { margin-top: 8px; }
 .activity-panel .act-more { display: block; margin: 8px auto 0; }
 .activity-panel .sd-foot { align-items: center; font-size: 12px; }
 .act-file-row { display: grid; grid-template-columns: minmax(0,1fr) repeat(3,minmax(40px, 12%)); align-items: center; text-align: center; gap: 4px; }
@@ -144,14 +143,14 @@ html.dark {
   .activity-nav button { padding: 7px 4px; }
   .activity-nav time { order: 1; width: 100%; }
   .activity-nav time + button.sd-end { margin-left: auto; }
-  .activity-panel > details { scroll-margin-top: 90px; }
+  .activity-panel > section { scroll-margin-top: 90px; }
   .activity-panel :is(th,td) { padding: 6px 2px; font-size: 11px; }
   .activity-panel th:first-child { width: 36%; }
   .act-file-row { grid-template-columns: minmax(0,1fr) repeat(3,32px); font-size: 11px; }
   .act-path { flex-wrap: wrap; }
   .act-path bdi { width: 100%; }
   .sd-distribution { gap: 8px; }
-  .sd-card, .session-dash > details { padding: 9px; }
+  .sd-card { padding: 9px; }
 }
 .session-dash { padding: 10px; display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; overflow-wrap: anywhere; }
 .session-dash [data-tone="green"] { --tone: #16a36a; }
@@ -175,22 +174,20 @@ html.dark {
 .sd-legend [data-tone]::before { content: ''; width: 8px; height: 8px; background: var(--tone); border-radius: 2px; flex: none; }
 .sd-legend b { margin-left: auto; font-weight: 500; }
 .session-dash summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
-.session-dash dl > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); padding: 5px 0; align-items: baseline; }
-.session-dash dd { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; font-family: var(--font-mono); }
 .session-dash button { flex: none; color: var(--accent); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 3px 8px; cursor: pointer; }
 .session-dash button:hover { background: var(--bg-hover); }
 .session-dash [data-usage-breakdown] { min-width: 0; overflow-wrap: anywhere; }
 .session-dash [data-usage-breakdown] .sd-line { margin: 8px 0; }
 .session-dash button[aria-pressed=true] { background: var(--bg-selected); border-color: var(--accent); }
-.session-dash [data-usage-breakdown] details { padding: 5px 0; border-top: 1px solid var(--border); }
-@media (max-width: 520px) { .session-dash [data-usage-breakdown] summary span { display: block; } }
+.sd-usage-row { border-top: 1px solid var(--border); padding: 4px 0; }
+.sd-usage-bar { height: 10px; }
+.sd-usage-row .sd-legend { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); font-size: 11px; }
 @container (max-width: 759px) {
   .sd-analysis { grid-template-columns: minmax(0, 1fr); }
 }
 @container (max-width: 479px) {
   .sd-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
   .sd-metrics > div:last-child { grid-column: span 2; }
-  .session-dash dl > div { grid-template-columns: 1fr; gap: 4px; }
   .session-dash button { min-height: 32px; }
 }
 

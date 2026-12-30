@@ -190,6 +190,7 @@ export const zhTWLocale: LocalePlugin = {
     "session.copied": "已複製",
     "session.title": "工作階段資訊",
     "session.overview": "工作階段概覽",
+    "activity.load": "載入工具和檔案活動",
     "activity.tools": "工具活動",
     "activity.files": "檔案活動",
     "activity.scope": "包含所有分支和壓縮前歷史，不含獨立子代理工作階段",
@@ -247,7 +248,7 @@ export const zhTWLocale: LocalePlugin = {
     "session.totalCost": "累計費用",
     "session.totalTokens": "累計 Token",
     "session.totalMessages": "訊息總數",
-    "session.details": "工作階段與專案詳情",
+
     "session.cwd": "工作目錄",
     "session.root": "專案根目錄",
     "session.copyAction": "複製",

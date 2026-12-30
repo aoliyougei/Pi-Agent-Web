@@ -20,32 +20,31 @@ export function sessionCostKey(source: SessionStatsInfo["costSource"]) {
   return "totalCost";
 }
 
-const USAGE_PAGE_SIZE = 50;
+const USAGE_PAGE_SIZE = 8;
+const tokenParts = [
+  ['input', 'blue'], ['output', 'purple'], ['cacheRead', 'green'], ['cacheWrite', 'orange'],
+] as const;
 
 function UsageDetails({data, status}: {data?:UsageBreakdown; status?:SessionStatsInfo['breakdownState']}) {
   const {t,locale} = useI18n();
-  const [byModel,setByModel] = useState(true);
-  const [open,setOpen] = useState(false);
+  const [modelChoice, setModelChoice] = useState<boolean>();
+  // Avoid sorting unbounded model groups on first paint.
+  const byModel = modelChoice ?? (data?.byModel.length ?? 0) <= USAGE_PAGE_SIZE;
   const [page,setPage] = useState(0);
-  const rows = open && data ? (byModel ? data.byModel : data.byPurpose) : undefined;
+  const rows = byModel ? data?.byModel : data?.byPurpose;
   const sorted = useMemo(() => (rows ?? []).map(row => ({row, key:
     'purpose' in row ? row.purpose : row.unattributed ? 'unattributed' : JSON.stringify([row.provider,row.modelId])
   })).sort((a,b)=>b.row.totalTokens-a.row.totalTokens || a.key.localeCompare(b.key)), [rows]);
   const pages = Math.ceil(sorted.length / USAGE_PAGE_SIZE);
   const current = Math.min(page, Math.max(0,pages-1));
-  const onToggle = (event: React.ToggleEvent<HTMLDetailsElement>) => setOpen(event.currentTarget.open);
-  if (!data) return <details data-usage-breakdown onToggle={onToggle}>
-    <summary>{t('usage.details')} · <span role="status">{t(`usage.${status}`)}</span></summary>
-  </details>;
-  const coverage = data.costCoverage;
-  const count = coverage.knownCount + coverage.missingCount;
-  return <details data-usage-breakdown onToggle={onToggle}>
-    <summary>{t('usage.details')}</summary>
-    <div>{t('usage.scope')}</div>
-    {!count ? t('usage.empty') : open && <>
+  const count = data ? data.costCoverage.knownCount + data.costCoverage.missingCount : 0;
+  const total = useMemo(() => sorted.reduce((sum, {row}) => sum + row.totalTokens, 0), [sorted]);
+  return <section className="sd-card" data-usage-breakdown>
+    <h3 className="sd-heading">{t('usage.details')}<small className="sd-end">{t('usage.scope')}</small></h3>
+    {!data ? <span role="status">{t(`usage.${status}`)}</span> : !count ? t('usage.empty') : <>
       <div className="sd-line">
-        <button type="button" aria-pressed={byModel} onClick={()=>{setByModel(true);setPage(0)}}>{t('usage.models')}</button>
-        <button type="button" aria-pressed={!byModel} onClick={()=>{setByModel(false);setPage(0)}}>{t('usage.purposes')}</button>
+        <button type="button" aria-pressed={byModel} onClick={()=>{setModelChoice(true);setPage(0)}}>{t('usage.models')}</button>
+        <button type="button" aria-pressed={!byModel} onClick={()=>{setModelChoice(false);setPage(0)}}>{t('usage.purposes')}</button>
         <span className="sd-end">{t('usage.records',{count})}</span>
       </div>
       {pages > 1 && <div className="sd-line" data-usage-pages>
@@ -56,15 +55,21 @@ function UsageDetails({data, status}: {data?:UsageBreakdown; status?:SessionStat
         <button type="button" disabled={current+1>=pages} onClick={()=>setPage(current+1)}>{t('usage.next')}</button>
       </div>}
       {sorted.slice(current*USAGE_PAGE_SIZE,(current+1)*USAGE_PAGE_SIZE).map(({key,row}) =>
-        <details key={key}>
-          <summary><span>{'purpose' in row ? t(`usage.${row.purpose}`) : row.unattributed ? t('usage.unattributed') : `${row.provider} / ${row.modelId}`}</span> · {row.totalTokens.toLocaleString(locale)} Token · {row.cost === undefined ? '—' : `$${row.cost.toFixed(4)}`}
+        <div className="sd-usage-row" key={key}>
+          <div className="sd-line">
+            <b><bdi>{'purpose' in row ? t(`usage.${row.purpose}`) : row.unattributed ? t('usage.unattributed') : `${row.provider} / ${row.modelId}`}</bdi></b>
+            <span className="sd-end">{row.totalTokens.toLocaleString(locale)} Token · {total ? `${(100 * row.totalTokens / total).toFixed(1)}%` : '—'}</span>
+          </div>
+          <div className="sd-usage-bar sd-track" aria-hidden="true">
+            {tokenParts.map(([k, color]) => <i key={k} data-tone={color} style={{width: `${total ? 100 * row[k] / total : 0}%`}} />)}
+          </div>
+          <div className="sd-legend">{tokenParts.map(([k, color]) => <div key={k} data-tone={color}>{t(`session.${k}`)} <b>{row[k].toLocaleString(locale)}</b></div>)}</div>
+          <div className="sd-foot">{t('usage.records',{count:row.usageCount})} · {row.costSource && t(`session.${sessionCostKey(row.costSource)}`)} {row.cost === undefined ? '—' : `$${row.cost.toFixed(4)}`}
             {row.missingCostCount > 0 && <> · {t('usage.missing',{count:row.missingCostCount})}</>}
-          </summary>
-          <div>{t('usage.records',{count:row.usageCount})}{row.costSource && ` · ${t(`session.${sessionCostKey(row.costSource)}`)}`}</div>
-          <div className="sd-legend">{(['input','output','cacheRead','cacheWrite'] as const).map(k=><div key={k}>{t(`session.${k}`)} <b>{row[k].toLocaleString(locale)}</b></div>)}</div>
-        </details>)}
+          </div>
+        </div>)}
     </>}
-  </details>;
+  </section>;
 }
 
 function duration(ms: number | undefined) {
@@ -102,10 +107,6 @@ export function SessionInfoPanel({ stats, contextUsage, session, compact, model 
   const { input, output, cacheRead, cacheWrite, total } = stats.tokens;
   const denominator = input + cacheRead + cacheWrite;
   const hitRate = denominator ? cacheRead * 100 / denominator : null;
-  const parts = [
-    ["input", input, "blue"], ["output", output, "purple"],
-    ["cacheRead", cacheRead, "green"], ["cacheWrite", cacheWrite, "orange"],
-  ] as const;
   const breakdown = stats.usageBreakdown;
   const coverage = costCoverageKind(breakdown?.costCoverage);
   const costKey = sessionCostKey(stats.costSource);
@@ -117,11 +118,6 @@ export function SessionInfoPanel({ stats, contextUsage, session, compact, model 
     ["toolCalls", number(stats.toolCalls), "purple"], ["totalActive", duration(stats.totalActiveMs), "teal"],
     [costKey, costText, "orange"],
   ];
-  const rows = [
-    ["name", stats.sessionName ?? session?.name], ["id", stats.sessionId], ["file", stats.sessionFile],
-    ["cwd", session?.cwd], ["root", session?.projectRoot], ["gitBranch", session?.branch],
-    ["gitWorktree", session?.isWorktree ? session.cwd : undefined],
-  ] as const;
   const rate = (value: number | null) => value == null ? "—" : `${value.toFixed(1)}%`;
   if (compact) {
     const group = (title: string, fields: [string, string | undefined, boolean?][]) => (
@@ -182,24 +178,14 @@ export function SessionInfoPanel({ stats, contextUsage, session, compact, model 
             #16a36a 0 ${position(input + output + cacheRead)}, #ea8b25 0)` : undefined }}>
             <strong>{short(total)}</strong>
           </div>
-          <div className="sd-legend">{parts.map(([key, value, color]) =>
-            <div key={key} data-tone={color}>{t(`session.${key}`)} <b title={number(value)}>{short(value)}</b>
-              <small>{rate(chartTotal ? 100 * value / chartTotal : null)}</small>
+          <div className="sd-legend">{tokenParts.map(([key, color]) =>
+            <div key={key} data-tone={color}>{t(`session.${key}`)} <b title={number(stats.tokens[key])}>{short(stats.tokens[key])}</b>
+              <small>{rate(chartTotal ? 100 * stats.tokens[key] / chartTotal : null)}</small>
             </div>)}</div>
         </div>
         <div className="sd-line sd-foot">{t('session.total')}<b className="sd-end">{number(total)}</b></div>
       </div>
     </div>
     {(stats.breakdownState || breakdown) && <UsageDetails data={breakdown} status={stats.breakdownState}/>}
-    <details>
-      <summary>{t("session.details")}</summary>
-      <dl>{rows.map(([key, value]) => {
-        if (!value && key !== "file") return null;
-        const label = t(`session.${key}`);
-        return <div key={key}><dt>{label}</dt><dd>{value || t("session.inMemory")}
-          {value && key !== "name" && <CopyValue key={value} label={label} value={value} />}
-        </dd></div>;
-      })}</dl>
-    </details>
   </section>;
 }

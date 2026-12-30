@@ -190,6 +190,7 @@ export const enLocale: LocalePlugin = {
     "session.copied": "Copied",
     "session.title": "Session info",
     "session.overview": "Session overview",
+    "activity.load": "Load tool and file activity",
     "activity.tools": "Tool activity",
     "activity.files": "File activity",
     "activity.scope": "All branches and pre-compaction history · excludes separate subagents",
@@ -247,7 +248,7 @@ export const enLocale: LocalePlugin = {
     "session.totalCost": "Total cost",
     "session.totalTokens": "Cumulative tokens",
     "session.totalMessages": "Total messages",
-    "session.details": "Session and project details",
+
     "session.cwd": "Working directory",
     "session.root": "Project root",
     "session.copyAction": "Copy",

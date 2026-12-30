@@ -144,8 +144,12 @@ try {
     const tabs = page.locator('.activity-nav button');
     if (analytics) {
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 0);
-      await tabs.nth(1).click();
+      assert.equal(await side.locator('section[data-activity]').count(), 2);
+      assert.equal(await side.locator('.context-workspace details').count(), 0);
+      if (mobile) await side.locator('[data-activity="files"] button').tap();
+      else await tabs.nth(1).click();
       await page.getByText('docker_container_exec', { exact: true }).waitFor();
+      assert.ok(await side.locator('[data-activity="files"] input').isVisible());
       const tools = side.locator('[data-activity="tools"]');
       const files = side.locator('[data-activity="files"]');
       await panel.locator('.sd-ring').waitFor();
@@ -226,11 +230,8 @@ try {
       await tabs.first().click();
       assert.equal(await side.locator('.context-workspace').evaluate(el => el.scrollTop), 0);
     } else assert.equal(await tabs.count(), 0);
-    const summary = panel.locator('summary').last();
-    if (mobile) await summary.tap(); else await summary.press('Enter');
-    const copy = panel.locator('dd').filter({ hasText: '.jsonl' }).getByRole('button');
-    await copy.click();
-    assert.equal(await page.evaluate(() => window.copied), sessions[0].path);
+    assert.equal(await panel.locator('details, dd').count(), 0);
+    assert.ok(!(await panel.textContent()).includes(sessions[0].path));
     assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth));
     assert.deepEqual(requests.slice(count).filter(p => !p.endsWith('/analytics')), []);
     const aborted = analytics && page.waitForEvent('requestfailed', req => req.url().includes('/analytics'));
@@ -256,7 +257,7 @@ try {
       await toggle.click();
       await side.locator('.panel-context').click();
       await panel.getByText('10.0%', { exact: true }).waitFor();
-      assert.equal(await panel.locator('details').last().evaluate(el => el.open), false);
+      assert.equal(await panel.locator('details').count(), 0);
       assert.ok(!(await panel.textContent()).includes(sessions[0].path));
     }
     if (!mobile) {

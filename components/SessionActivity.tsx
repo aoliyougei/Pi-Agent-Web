@@ -18,8 +18,8 @@ export function SessionActivity({ id, cwd, children }: { id: string; cwd?: strin
   const [supported, setSupported] = useState(false);
   const [result, setResult] = useState<Result>();
   const request = useRef<AbortController | null>(null);
-  const tools = useRef<HTMLDetailsElement>(null);
-  const files = useRef<HTMLDetailsElement>(null);
+  const tools = useRef<HTMLElement>(null);
+  const files = useRef<HTMLElement>(null);
   const backend = getSelectedBackendId();
   useEffect(() => {
     if (!id) return;
@@ -52,17 +52,17 @@ export function SessionActivity({ id, cwd, children }: { id: string; cwd?: strin
     // On the first jump the card may be too short to scroll to until its rows arrive.
     if (!result || result === 'loading') return;
     for (const card of [tools.current, files.current]) {
-      if (card?.open && card.querySelector('summary') === document.activeElement) card.scrollIntoView({ block: 'start' });
+      if (card && card === document.activeElement) card.scrollIntoView({ block: 'start' });
     }
   }, [result]);
 
   if (!supported) return children;
   const data = result && result !== 'loading' && !('error' in result) ? result : null;
   const stamp = data && new Date(data.snapshotAt);
-  function jump(card: HTMLDetailsElement | null) {
+  function jump(card: HTMLElement | null) {
     if (!card) return;
-    card.open = true;
-    card.querySelector('summary')?.focus({ preventScroll: true });
+    if (!result) void load();
+    card.focus({ preventScroll: true });
     card.scrollIntoView({ block: 'start' });
   }
   return <>
@@ -76,18 +76,18 @@ export function SessionActivity({ id, cwd, children }: { id: string; cwd?: strin
     </nav>
     {children}
     <div className="session-dash activity-panel">
-      {sections.map(key => <details key={key} data-activity={key} ref={key === 'tools' ? tools : files}
-        onToggle={e => { if (e.currentTarget.open && !result) void load(); }}>
-        <summary>{t(`activity.${key}`)}{data && <span className="sd-tally">{key === 'tools'
+      {sections.map(key => <section key={key} className="sd-card" tabIndex={-1} data-activity={key} ref={key === 'tools' ? tools : files}>
+        <h3 className="sd-heading">{t(`activity.${key}`)}{data && <small className="sd-end">{key === 'tools'
           ? `${t('activity.calls')} ${data.tools.total.toLocaleString(locale)}`
-          : `${t('activity.unique')} ${data.files.uniqueFiles.toLocaleString(locale)}`}</span>}</summary>
+          : `${t('activity.unique')} ${data.files.uniqueFiles.toLocaleString(locale)}`}</small>}</h3>
+        {!result && <button type="button" onClick={() => jump(key === 'tools' ? tools.current : files.current)}>{t('activity.load')}</button>}
         {result === 'loading' && <div role="status">{t('sidebar.loading')}</div>}
         {result && result !== 'loading' && 'error' in result && <div role="alert">{t(`activity.${result.error}`)}</div>}
         {data && <>
           {!data.complete && <div role="status" className="activity-partial">{t(`activity.${data.incompleteReason}`, { count: data.diagnostics.skippedEntries })}</div>}
           {key === 'tools' ? <ToolList data={data} /> : <FileList files={data.files} cwd={cwd} />}
         </>}
-      </details>)}
+      </section>)}
       <small>{t('activity.scope')}</small>
     </div>
   </>;
