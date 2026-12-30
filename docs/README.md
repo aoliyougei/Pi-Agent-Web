@@ -11,7 +11,7 @@
 | Worktree 使用 | [中文](worktrees.zh-CN.md) / [English](worktrees.md) |
 | 工具选择与 Chat only | [ADR 0002](adr/0002-chat-only-tool-selection.md) |
 | 内置子代理开关 | [ADR 0003](adr/0003-built-in-subagent-toggle.md) · [设置入口、后端全局范围和费用提醒](verification/pi111-round3/README.md#j06-变更与使用) |
-| 会话信息仪表板 | [上下文、累计用量和缓存命中率口径](superpowers/specs/2026-12-25-session-dashboard-design.md) · [工具及文件活动](session-activity.md) |
+| 会话信息仪表板 | [上下文、累计用量和缓存命中率口径](superpowers/specs/2026-12-25-session-dashboard-design.md) · [工具及文件活动](session-activity.md) · [右侧上下文看板对齐方案（草案）](context-dashboard-plan.md) |
 | Pi 1.11.0 展示增强（Web v0.2.11） | [第一阶段 Web 设计](superpowers/specs/2026-12-28-pi111-web-display-design.md) · [实施计划](superpowers/plans/2026-12-28-pi111-web-display.md) · [验证记录](superpowers/plans/2026-12-28-display-progress.md) · [第二阶段 RPC 协作需求](pi111-rpc-display-request.md) |
 | Pi 1.11.0 第二阶段第一批（P01、P02、P03、P08） | [已冻结接口及验收范围](pi111-phase2-batch1-contract.md) · [Web 界面与交互设计（已确认）](superpowers/specs/2026-12-28-pi111-phase2-batch1-design.md) · [实施计划](superpowers/plans/2026-12-28-pi111-phase2-batch1.md) · [Web 单端验证与候选准备记录](superpowers/plans/2026-12-28-pi111-phase2-batch1-progress.md) · [Web 0.2.12 本地候选 P2-Web-R1 交付及联验准备](verification/p2-web-r1/README.md) · [R1 联验失败](verification/p2-ja-web-r1/README.md) · [P2-Web-R2 安装版验证失败及复现](verification/p2-web-r2/README.md) · [P2-Web-R3 单端交付及第二轮条件确认](verification/p2-web-r3/README.md) · [第二轮联合终审 PASS（Web R3 + RPC R2）](verification/p2-ja-web-r2-final.md) |
 | 国际化 | [i18n](i18n.md) |

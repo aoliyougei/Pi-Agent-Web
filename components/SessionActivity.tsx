@@ -1,20 +1,25 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import type { SessionActivityAnalytics } from '@aoliyougei/pi-agent-contract';
+import type { FileActivityByPath, SessionActivityAnalytics, ToolActivityCounts } from '@aoliyougei/pi-agent-contract';
 import { useI18n } from '@/hooks/useI18n';
 import { getSelectedBackendId } from '@/lib/agent-backend-selection';
+import { getFileName, getRelativeFilePath, normalizeFilePathSlashes } from '@/lib/file-paths';
 import { activityErrorKey, isSessionActivity } from '@/lib/session-activity';
 import { sessionFetch, sessionScope } from '@/lib/session-scope';
+import { getFileIcon } from './FileIcons';
 import { CopyValue } from './SessionInfoPanel';
 
-type Tab = 'overview' | 'tools' | 'files';
 type Result = SessionActivityAnalytics | 'loading' | { error: string };
+const sections = ['tools', 'files'] as const;
+const operations = ['reads', 'edits', 'writes'] as const;
+const previewSize = 6;
 
-export function SessionActivity({ id, children }: { id: string; children: ReactNode }) {
+export function SessionActivity({ id, cwd, children }: { id: string; cwd?: string; children: ReactNode }) {
   const { t, locale } = useI18n();
   const [supported, setSupported] = useState(false);
-  const [tab, setTab] = useState<Tab>('overview');
   const [result, setResult] = useState<Result>();
   const request = useRef<AbortController | null>(null);
+  const tools = useRef<HTMLDetailsElement>(null);
+  const files = useRef<HTMLDetailsElement>(null);
   const backend = getSelectedBackendId();
   useEffect(() => {
     if (!id) return;
@@ -43,65 +48,163 @@ export function SessionActivity({ id, children }: { id: string; children: ReactN
     }
   }
 
+  useEffect(() => {
+    // On the first jump the card may be too short to scroll to until its rows arrive.
+    if (!result || result === 'loading') return;
+    for (const card of [tools.current, files.current]) {
+      if (card?.open && card.querySelector('summary') === document.activeElement) card.scrollIntoView({ block: 'start' });
+    }
+  }, [result]);
+
   if (!supported) return children;
   const data = result && result !== 'loading' && !('error' in result) ? result : null;
+  const stamp = data && new Date(data.snapshotAt);
+  function jump(card: HTMLDetailsElement | null) {
+    if (!card) return;
+    card.open = true;
+    card.querySelector('summary')?.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'start' });
+  }
   return <>
-    <div className="activity-nav" role="group" aria-label={t('session.title')}>
-      {(['overview', 'tools', 'files'] as const).map(key => <button key={key} type="button" aria-pressed={tab === key}
-        onClick={() => { setTab(key); if (key !== 'overview' && !result) void load(); }}>
-        {t(key === 'overview' ? 'session.overview' : `activity.${key}`)}
+    <nav className="activity-nav" aria-label={t('session.context')}>
+      <button type="button" onClick={e => e.currentTarget.closest('.context-workspace')?.scrollTo(0, 0)}>{t('activity.overview')}</button>
+      {sections.map(key => <button key={key} type="button" onClick={() => jump(key === 'tools' ? tools.current : files.current)}>
+        {t(`activity.jump.${key}`)}
       </button>)}
-      {tab !== 'overview' && <button type="button" className="sd-end" disabled={result === 'loading'} onClick={load}>{t('sidebar.refresh')}</button>}
+      {stamp && <time dateTime={data.snapshotAt} title={stamp.toLocaleString(locale)}>{t('activity.snapshot')} {stamp.toLocaleTimeString(locale)}</time>}
+      <button type="button" className="sd-end" disabled={!result || result === 'loading'} onClick={load}>{t('sidebar.refresh')}</button>
+    </nav>
+    {children}
+    <div className="session-dash activity-panel">
+      {sections.map(key => <details key={key} data-activity={key} ref={key === 'tools' ? tools : files}
+        onToggle={e => { if (e.currentTarget.open && !result) void load(); }}>
+        <summary>{t(`activity.${key}`)}{data && <span className="sd-tally">{key === 'tools'
+          ? `${t('activity.calls')} ${data.tools.total.toLocaleString(locale)}`
+          : `${t('activity.unique')} ${data.files.uniqueFiles.toLocaleString(locale)}`}</span>}</summary>
+        {result === 'loading' && <div role="status">{t('sidebar.loading')}</div>}
+        {result && result !== 'loading' && 'error' in result && <div role="alert">{t(`activity.${result.error}`)}</div>}
+        {data && <>
+          {!data.complete && <div role="status" className="activity-partial">{t(`activity.${data.incompleteReason}`, { count: data.diagnostics.skippedEntries })}</div>}
+          {key === 'tools' ? <ToolList data={data} /> : <FileList files={data.files} cwd={cwd} />}
+        </>}
+      </details>)}
+      <small>{t('activity.scope')}</small>
     </div>
-    {tab === 'overview' ? children : <div className="session-dash activity-panel">
-      {result === 'loading' && <div role="status">{t('sidebar.loading')}</div>}
-      {result && result !== 'loading' && 'error' in result && <div role="alert">{t(`activity.${result.error}`)}</div>}
-      {data && <>
-        <div className="sd-line">{t('activity.scope')}<time className="sd-end" dateTime={data.snapshotAt}>
-          {t('activity.snapshot')} {new Date(data.snapshotAt).toLocaleString(locale)}
-        </time></div>
-        {!data.complete && <div role="status" className="activity-partial">{t(`activity.${data.incompleteReason}`, { count: data.diagnostics.skippedEntries })}</div>}
-        <ActivityTable data={data} files={tab === 'files'} />
-      </>}
-    </div>}
   </>;
 }
 
-const operations = ['reads', 'edits', 'writes'] as const;
-function ActivityTable({ data, files }: { data: SessionActivityAnalytics; files: boolean }) {
+function rate(row: Pick<ToolActivityCounts, 'success' | 'errorResults'>) {
+  const confirmed = row.success + row.errorResults;
+  return confirmed ? row.success / confirmed : -1;
+}
+
+function ToolList({ data }: { data: SessionActivityAnalytics }) {
   const { t, locale } = useI18n();
-  const n = (value: number) => value.toLocaleString(locale);
-  const { files: f, tools: u } = data;
-  const labels = files ? ['unique', ...operations] : ['calls', 'success', 'errors', 'unresolved'];
-  const values = files ? [f.uniqueFiles, ...operations.map(k => f[k].attempts)] : [u.total, u.success, u.errorResults, u.unresolved];
-  const confirmed = u.success + u.errorResults;
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('calls');
+  const [all, setAll] = useState(false);
+  const u = data.tools;
+  const n = (v: number) => v.toLocaleString(locale);
+  const needle = query.trim().toLowerCase();
+  const rows = u.byName.filter(row => (row.name ?? t('activity.unknown')).toLowerCase().includes(needle));
+  if (sort === 'errors') rows.sort((a, b) => b.errorResults - a.errorResults);
+  if (sort === 'rate') rows.sort((a, b) => rate(b) - rate(a));
+  const max = Math.max(0, ...u.byName.map(row => row.calls));
+  const percent = (v: number) => v < 0 ? '—' : `${(100 * v).toFixed(1)}%`;
   return <>
-    <div className="sd-metrics">{labels.map((key, i) => <div key={key} data-tone={['blue', 'green', 'orange', 'purple'][i]}>
-      <strong>{n(values[i])}</strong>{t(`activity.${key}`)}
-    </div>)}</div>
-    <div className="sd-line">
-      {files ? <>{t('activity.fileNote')} · {t('activity.successFiles')} {n(f.uniqueSuccessfulFiles)} · {t('activity.unattributed')} {n(f.unattributedOperations)}</> : <>
-        {t('activity.toolNote')}
-        {u.pending !== undefined && <span>{t('activity.pending')} {n(u.pending)}</span>}
-        {data.complete && <b className="sd-end">{t('activity.rate')} {confirmed ? `${(100 * u.success / confirmed).toFixed(1)}%` : '—'}</b>}
-      </>}
+    <div className="sd-line sd-foot">
+      <span className="act-ok">{t('activity.success')} {n(u.success)}</span>
+      <span className="act-error">{t('activity.errors')} {n(u.errorResults)}</span>
+      <span>{t('activity.unresolved')} {n(u.unresolved)}</span>
+      {u.pending !== undefined && <span>{t('activity.pending')} {n(u.pending)}</span>}
+      {data.complete && <b className="sd-end">{t('activity.rate')} {percent(rate(u))}</b>}
     </div>
-    <table>
-      <thead><tr><th>{t(files ? 'activity.path' : 'activity.tool')}</th>
-        {labels.slice(files ? 1 : 0).map(key => <th key={key}>{t(`activity.${key}`)}</th>)}
-      </tr></thead>
-      <tbody>{files ? f.byPath.map(row => <tr key={JSON.stringify([row.workspaceId, row.path])}>
-        <th scope="row"><small>{row.workspaceId}</small> <CopyValue label={t('activity.path')} value={row.path} /><div dir="auto">{row.path}</div></th>
-        {operations.map(k => <td key={k}>{row[k].attempts ? `${n(row[k].success)}/${n(row[k].attempts)}` : '—'}</td>)}
-      </tr>) : u.byName.map(row => <tr key={JSON.stringify(row.name)}>
-        <th scope="row"><bdi>{row.name ?? t('activity.unknown')}</bdi>
-          {data.complete && u.total > 0 && <div className="sd-track" aria-hidden="true"><i data-tone="blue" style={{ width: `${100 * row.calls / u.total}%` }} /></div>}
-        </th>
-        <td>{n(row.calls)}</td><td>{n(row.success)}</td><td>{n(row.errorResults)}</td><td>{n(row.unresolved)}</td>
-      </tr>)}</tbody>
-    </table>
-    {(files ? !f.uniqueFiles : !u.total) && <div>{t('activity.empty')}</div>}
-    {files && f.byPathTruncated && <div>{t('activity.moreFiles', { count: f.uniqueFiles - f.byPath.length })}</div>}
-    {!files && u.byNameTruncated && u.otherCalls !== undefined && <div>{t('activity.moreCalls', { count: u.otherCalls })}</div>}
+    {u.byNameTruncated && <p>{t('activity.moreCalls', { count: u.otherCalls! })} · {t('activity.loadedOnly')}</p>}
+    <div className="act-controls">
+      <input type="search" aria-label={t('activity.searchTool')} placeholder={t('activity.searchTool')} value={query} onChange={e => setQuery(e.target.value)} />
+      <select aria-label={t('activity.sort')} value={sort} onChange={e => setSort(e.target.value)}>
+        <option value="calls">{t('activity.calls')}</option><option value="errors">{t('activity.errors')}</option>
+        {data.complete && <option value="rate">{t('activity.rate')}</option>}
+      </select>
+    </div>
+    {rows.length ? <table>
+      <thead><tr>{['tool','calls','success','errors','unresolved'].map(k => <th key={k}>{t(`activity.${k}`)}</th>)}</tr></thead>
+      <tbody>{rows.slice(0, all ? rows.length : previewSize).map(row => {
+        const color = ['blue','teal','purple','orange','green'][u.byName.indexOf(row) % 5];
+        return <tr key={JSON.stringify(row.name)}>
+          <th scope="row" data-tone={color}><bdi>{row.name ?? t('activity.unknown')}</bdi>
+            {data.complete && max > 0 && <div className="sd-track" aria-hidden="true"><i style={{ width: `${100 * row.calls / max}%` }} /></div>}
+          </th>
+          <td>{n(row.calls)}{data.complete && u.total > 0 && <small>{percent(row.calls / u.total)}</small>}</td>
+          <td className="act-ok">{n(row.success)}{sort === 'rate' && <small>{percent(rate(row))}</small>}</td>
+          <td className="act-error">{n(row.errorResults)}</td><td>{n(row.unresolved)}</td>
+        </tr>;
+      })}</tbody>
+    </table> : <p>{t(needle || u.byNameTruncated ? 'activity.noMatch' : 'activity.empty')}</p>}
+    {rows.length > previewSize && <button className="act-more" type="button" onClick={() => setAll(!all)}>{t(all ? 'i18n.collapse' : 'i18n.expand')} ({rows.length})</button>}
+    <small>{t('activity.toolNote')}</small>
   </>;
+}
+
+function FileList({ files, cwd }: { files: SessionActivityAnalytics['files']; cwd?: string }) {
+  const { t, locale } = useI18n();
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState('active');
+  const [filter, setFilter] = useState<'all' | typeof operations[number]>('all');
+  const [all, setAll] = useState(false);
+  const needle = query.trim().toLowerCase();
+  const rows = files.byPath.filter(row => (filter === 'all' || row[filter].attempts > 0)
+    && (!needle || `${row.workspaceId} ${row.path}`.toLowerCase().includes(needle)));
+  if (sort === 'name') rows.sort((a, b) => getFileName(a.path).localeCompare(getFileName(b.path), locale));
+  const op = operations.find(k => k === sort);
+  if (op) rows.sort((a, b) => b[op].attempts - a[op].attempts);
+  const n = (v: number) => v.toLocaleString(locale);
+  return <>
+    <div className="sd-line sd-foot">
+      {(['all', ...operations] as const).map(k => <button type="button" key={k} data-filter={k} aria-pressed={filter === k} onClick={() => setFilter(k)}>
+        {t(`activity.${k}`)} {n(k === 'all' ? files.reads.attempts + files.edits.attempts + files.writes.attempts : files[k].attempts)}
+      </button>)}
+    </div>
+    <div className="act-controls">
+      <input type="search" aria-label={t('activity.searchFile')} placeholder={t('activity.searchFile')} value={query} onChange={e => setQuery(e.target.value)} />
+      <select aria-label={t('activity.sort')} value={sort} onChange={e => setSort(e.target.value)}>
+        {['active', ...operations, 'name'].map(k => <option key={k} value={k}>{t(`activity.${k}`)}</option>)}
+      </select>
+    </div>
+    {files.byPathTruncated && <p>{n(files.byPath.length)} / {n(files.uniqueFiles)} · {t('activity.loadedOnly')}</p>}
+    {rows.length ? <>
+      <small>{t('activity.fileNote')}</small>
+      <div className="act-file-row muted"><span>{t('activity.path')}</span>{operations.map(k => <span key={k}>{t(`activity.${k}`)}</span>)}</div>
+      {rows.slice(0, all ? rows.length : previewSize).map(row => <FileRow key={JSON.stringify([row.workspaceId, row.path])} row={row} cwd={cwd} />)}
+    </> : <p>{t(needle || filter !== 'all' || files.byPathTruncated ? 'activity.noMatch' : 'activity.empty')}</p>}
+    {rows.length > previewSize && <button className="act-more" type="button" onClick={() => setAll(!all)}>{t(all ? 'i18n.collapse' : 'i18n.expand')} ({rows.length})</button>}
+    <small>{t('activity.successFiles')} {n(files.uniqueSuccessfulFiles)} · {t('activity.unattributed')} {n(files.unattributedOperations)}</small>
+  </>;
+}
+
+function FileRow({ row, cwd }: { row: FileActivityByPath; cwd?: string }) {
+  const { t, locale } = useI18n();
+  const [open, setOpen] = useState(false);
+  const path = normalizeFilePathSlashes(getRelativeFilePath(row.path, row.workspaceKind === 'local' ? cwd : undefined));
+  const name = getFileName(path);
+  const columns = ['attempts','success','errors','unresolved'] as const;
+  return <details className="activity-file" onToggle={e => setOpen(e.currentTarget.open)}>
+    <summary title={row.path}>
+      <span className="act-file-row">
+        <span className="act-path">{getFileIcon(name)}<small>{row.workspaceId}</small>
+          <bdi dir="ltr"><span>{path.slice(0, path.length - name.length)}</span><b>{name}</b></bdi>
+        </span>
+        {operations.map((key, i) => <span key={key} data-tone={['blue', 'green', 'purple'][i]}>
+          {row[key].attempts ? `${row[key].success.toLocaleString(locale)}/${row[key].attempts.toLocaleString(locale)}` : '—'}
+        </span>)}
+      </span>
+    </summary>
+    {open && <div className="act-detail">
+      <div><bdi>{row.path}</bdi> <CopyValue label={t('activity.path')} value={row.path} /></div>
+      <table><thead><tr><th>{t('activity.operation')}</th>{columns.map(k => <th key={k}>{t(`activity.${k}`)}</th>)}</tr></thead>
+        <tbody>{operations.map(k => <tr key={k}><th scope="row">{t(`activity.${k}`)}</th>
+          {columns.map(col => <td key={col}>{row[k][col].toLocaleString(locale)}</td>)}</tr>)}</tbody>
+      </table>
+    </div>}
+  </details>;
 }

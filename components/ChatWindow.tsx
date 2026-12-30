@@ -44,7 +44,7 @@ interface Props {
   onSystemInfoLoaderChange?: (loader: (() => Promise<void>) | null) => void;
   onSessionStatsChange?: (stats: SessionStatsInfo | null) => void;
   onSessionStatsPanelOpen?: () => void;
-  onContextUsageChange?: (usage: { percent: number | null; contextWindow: number; tokens: number | null } | null) => void;
+  onContextUsageChange?: (usage: { percent: number | null; contextWindow: number; tokens: number | null } | null, model?: string) => void;
   onViewFullHistory?: () => void;
   onOpenFile?: (filePath: string, line?: number) => void;
   onOpenSession?: (sessionId: string) => void;
@@ -344,8 +344,8 @@ export function ChatWindow({ session, sessionRunning, newSessionCwd, newSessionD
   const contextUsageRef = useRef(contextUsage);
   contextUsageRef.current = contextUsage;
   useEffect(() => {
-    onContextUsageChange?.(contextUsageRef.current);
-  }, [ctxKey, onContextUsageChange]);
+    onContextUsageChange?.(contextUsageRef.current, displayModelValue?.modelId);
+  }, [ctxKey, displayModelValue?.modelId, onContextUsageChange]);
   useEffect(() => () => { onContextUsageChange?.(null); }, [onContextUsageChange]);
 
   const onDrop = useCallback((files: File[]) => {

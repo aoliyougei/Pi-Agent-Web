@@ -7,6 +7,7 @@ import type { SessionInfo } from "@/lib/types";
 
 interface Props {
   compact?: boolean;
+  model?: string;
   stats: SessionStatsInfo | null;
   contextUsage: ContextUsage | null;
   session: SessionInfo | null;
@@ -88,7 +89,7 @@ export function CopyValue({ label, value }: { label: string; value: string }) {
   </button>;
 }
 
-export function SessionInfoPanel({ stats, contextUsage, session, compact }: Props) {
+export function SessionInfoPanel({ stats, contextUsage, session, compact, model }: Props) {
   const { t, locale } = useI18n();
   if (!stats) return <p className="session-dash-empty">{t("session.load")}</p>;
   const number = (value: number) => value.toLocaleString(locale);
@@ -148,40 +149,45 @@ export function SessionInfoPanel({ stats, contextUsage, session, compact }: Prop
         ['cacheHitRate', cacheRead || cacheWrite ? rate(hitRate) : undefined]])}
     </div>;
   }
+  const short = (n: number) => n < 1000 ? number(n) : new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
   return <section className="session-dash" aria-label={t("session.overview")}>
-    <div className="sd-metrics">
+    <div className="sd-card">
+      <h3 className="sd-heading">{t('session.overview')}<small className="sd-end">{t('session.totalMessages')} · {number(stats.totalMessages)}</small></h3>
+      <div className="sd-metrics">
       {metrics.map(([key, value, color]) => <div key={key} data-tone={color}>
         <strong>{value}</strong><span>{color === 'orange' && coverage === 'partial' && `${t('usage.known')} · `}{t(`session.${key}`)}
           {color === 'orange' && !!breakdown?.costCoverage.missingCount && <> · {t('usage.missing',{count:breakdown.costCoverage.missingCount})}</>}</span>
       </div>)}
-    </div>
-    <div className="sd-capacity" data-tone={tone}>
-      <div className="sd-line">
-        <b>{t("session.currentContext")}</b>
-        <span>{used == null ? "—" : number(used)} / {capacity ? number(capacity) : "—"}</span>
-        <span className="sd-end">{t("session.remaining")} {known ? number(Math.max(0, capacity - used)) : "—"}</span>
-        <b>{rate(percent)}</b>
       </div>
-      <div className="sd-track" aria-hidden="true">{percent != null && <i style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />}</div>
+      <div className="sd-foot">{t('session.toolResults')} · {number(stats.toolResults)}</div>
     </div>
     <div className="sd-analysis">
-      <div>
-        <div className="sd-line"><b>{t("session.totalTokens")}</b><b className="sd-end">{number(total)}</b></div>
+      <div className="sd-card sd-capacity" data-tone={tone}>
+        <h3 className="sd-heading">{t('session.currentContext')}<small className="sd-end">{model}</small></h3>
+        <div className="sd-line">
+          <strong>{used == null ? '—' : short(used)}</strong> / {capacity ? short(capacity) : '—'} tokens
+          <strong className="sd-end">{rate(percent)}</strong>
+        </div>
+        <div className="sd-track" aria-hidden="true">{percent != null && <i style={{ width: `${Math.min(100, Math.max(0, percent))}%` }} />}</div>
+        <div className="sd-line sd-foot">
+          <span>{used == null ? '—' : number(used)} / {capacity ? number(capacity) : '—'}</span>
+          <span className="sd-end">{t('session.remaining')} {known ? number(Math.max(0, capacity - used)) : '—'}</span>
+        </div>
+      </div>
+      <div className="sd-card">
+        <h3 className="sd-heading">{t('session.totalTokens')}<small className="sd-end">{t('session.cacheHitRate')} <b>{rate(hitRate)}</b></small></h3>
         <div className="sd-distribution">
           <div className="sd-ring" aria-hidden="true" style={{ background: chartTotal > 0 ? `conic-gradient(
             var(--accent) ${position(input)}, #9360dd 0 ${position(input + output)},
-            #16a36a 0 ${position(input + output + cacheRead)}, #ea8b25 0)` : undefined }} />
+            #16a36a 0 ${position(input + output + cacheRead)}, #ea8b25 0)` : undefined }}>
+            <strong>{short(total)}</strong>
+          </div>
           <div className="sd-legend">{parts.map(([key, value, color]) =>
-            <div key={key} data-tone={color}>{t(`session.${key}`)} <b>{number(value)}</b></div>)}</div>
+            <div key={key} data-tone={color}>{t(`session.${key}`)} <b title={number(value)}>{short(value)}</b>
+              <small>{rate(chartTotal ? 100 * value / chartTotal : null)}</small>
+            </div>)}</div>
         </div>
-      </div>
-      <div>
-        <div className="sd-line"><b>{t("session.cacheHitRate")}</b><b className="sd-end">{rate(hitRate)}</b></div>
-        <div className="sd-track" aria-hidden="true">{hitRate != null && <i data-tone="green" style={{ width: `${hitRate}%` }} />}</div>
-        <div className="sd-legend">
-          <div>{t("session.toolResults")} <b>{number(stats.toolResults)}</b></div>
-          <div>{t("session.totalMessages")} <b>{number(stats.totalMessages)}</b></div>
-        </div>
+        <div className="sd-line sd-foot">{t('session.total')}<b className="sd-end">{number(total)}</b></div>
       </div>
     </div>
     {(stats.breakdownState || breakdown) && <UsageDetails data={breakdown} status={stats.breakdownState}/>}

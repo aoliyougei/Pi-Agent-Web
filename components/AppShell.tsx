@@ -301,8 +301,10 @@ export function AppShell() {
 
   // Context usage — populated by ChatWindow, displayed in top bar
   const [contextUsage, setContextUsage] = useState<{ percent: number | null; contextWindow: number; tokens: number | null } | null>(null);
-  const handleContextUsageChange = useCallback((usage: { percent: number | null; contextWindow: number; tokens: number | null } | null) => {
+  const [contextModel, setContextModel] = useState<string>();
+  const handleContextUsageChange = useCallback((usage: { percent: number | null; contextWindow: number; tokens: number | null } | null, model?: string) => {
     setContextUsage(usage);
+    setContextModel(model);
   }, []);
 
   // Single active panel — only one dropdown open at a time
@@ -2297,8 +2299,8 @@ export function AppShell() {
         <div style={{ flex: 1, minHeight: 0, overflow: "hidden", paddingBottom: "env(safe-area-inset-bottom)" }}>
           {rightView === 'context' ? rightPanelOpen && (
             <div className="context-workspace" key={JSON.stringify([getSelectedBackendId(), selectedSession?.id, selectedSession?.cwd])}>
-              <SessionActivity id={selectedSession?.id ?? ''}>
-                <SessionInfoPanel stats={selectedSession && sessionStats?.sessionId === selectedSession.id ? sessionStats : null} contextUsage={contextUsage} session={selectedSession} />
+              <SessionActivity id={selectedSession?.id ?? ''} cwd={selectedSession?.cwd}>
+                <SessionInfoPanel model={contextModel} stats={selectedSession && sessionStats?.sessionId === selectedSession.id ? sessionStats : null} contextUsage={contextUsage} session={selectedSession} />
               </SessionActivity>
             </div>
           ) : rightView === 'file' && activeFileTab?.filePath ? (

@@ -27,6 +27,22 @@ const snapshot = {
     })) },
   diagnostics: { malformedCalls: 0, duplicateResults: 0, orphanResults: 0, ambiguousCalls: 0, skippedEntries: 0 },
 };
+const large = {
+  ...snapshot,
+  tools: { total: 1610, success: 1562, errorResults: 48, unresolved: 0, byNameTruncated: true, otherCalls: 10,
+    byName: [
+      { name: 'custom:tool', calls: 1011, success: 981, errorResults: 30, unresolved: 0 },
+      { name: 'read', calls: 300, success: 298, errorResults: 2, unresolved: 0 },
+      { name: 'edit', calls: 232, success: 216, errorResults: 16, unresolved: 0 },
+      { name: 'write', calls: 57, success: 57, errorResults: 0, unresolved: 0 },
+    ] },
+  files: { uniqueFiles: 198, uniqueSuccessfulFiles: 196, unattributedOperations: 0, byPathTruncated: true,
+    reads: { ...zero, attempts: 300, success: 298, errors: 2 }, edits: { ...zero, attempts: 232, success: 216, errors: 16 }, writes: { ...zero, attempts: 57, success: 57 },
+    byPath: Array.from({ length: 100 }, (_, i) => ({ workspaceKind: 'local', workspaceId: 'local-1',
+      path: `${cwd}/${'nested/'.repeat(12)}Component${i}.tsx`, reads: { ...read, attempts: 2, success: 2 },
+      edits: { ...zero, attempts: 2, success: i < 16 ? 1 : 2, errors: i < 16 ? 1 : 0 }, writes: i < 57 ? read : zero })),
+  },
+};
 const browser = await chromium.launch({ executablePath: '/usr/bin/chromium', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 try {
   for (const [locale, colorScheme, width, height, label] of [
@@ -42,6 +58,7 @@ try {
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     const requests = [], errors = [];
+    const delayed = Promise.withResolvers();
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname;
@@ -63,6 +80,12 @@ try {
         if (n === 2) return route.fulfill({ status: 429, json: { error: { code: 'analytics_busy' } } });
         if (n === 3) return json({ ...snapshot, complete: false, incompleteReason: 'incomplete_tail',
           diagnostics: { ...snapshot.diagnostics, skippedEntries: 1 } });
+        if (n === 4) return json(large);
+        if (n === 5) return json({ ...snapshot,
+          tools: { total: 0, success: 0, errorResults: 0, unresolved: 0, byNameTruncated: false, byName: [] },
+          files: { uniqueFiles: 0, uniqueSuccessfulFiles: 0, reads: zero, edits: zero, writes: zero, unattributedOperations: 0, byPathTruncated: false, byPath: [] },
+        });
+        if (n === 6) return delayed.promise.then(() => json(snapshot));
         return json(snapshot);
       }
       const compressed = item === sessions[1];
@@ -99,7 +122,7 @@ try {
     await page.waitForTimeout(300);
     await side.screenshot({ path: `/tmp/start-${locale}.png` });
     await side.locator('.panel-context').click();
-    const panel = side.locator('.session-dash');
+    const panel = side.locator('section.session-dash');
     await panel.waitFor();
     await page.waitForTimeout(700);
     assert.match(await panel.innerText(), /65\.2%/);
@@ -109,7 +132,8 @@ try {
       return [container.clientHeight, container.getBoundingClientRect().top, container.scrollWidth - container.clientWidth];
     });
     assert.ok(bounds[0] > height * .75);
-    assert.equal(await panel.locator('.sd-ring').count(), 1);
+    assert.match(await panel.locator('.sd-ring').innerText(), /1\.4M/);
+    assert.match(await panel.locator('.sd-distribution').innerText(), /83\.6%/);
     assert.equal(bounds[2], 0);
     const columns = await panel.locator('.sd-metrics').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
     assert.ok(columns >= 2);
@@ -122,20 +146,85 @@ try {
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 0);
       await tabs.nth(1).click();
       await page.getByText('docker_container_exec', { exact: true }).waitFor();
+      const tools = side.locator('[data-activity="tools"]');
+      const files = side.locator('[data-activity="files"]');
+      await panel.locator('.sd-ring').waitFor();
+      await tools.locator('select').selectOption('rate');
+      assert.match(await tools.locator('tbody tr').first().innerText(), /read/);
+      await tools.locator('input').fill('DOCKER');
+      assert.equal(await tools.locator('tbody tr').count(), 1);
+      await tools.locator('input').fill('');
       await page.screenshot({ path: `/tmp/tools-${locale}.png` });
       await tabs.nth(2).click();
-      assert.equal(await page.getByText('/srv/project/src/App.tsx', { exact: true }).count(), 2);
+      await files.locator('input').fill('ssh-2');
+      assert.equal(await files.locator('.activity-file').count(), 1);
+      assert.equal(await files.locator('.activity-file summary [data-tone]').first().innerText(), '1/1');
+      const fileOrder = await files.locator('.act-path bdi').evaluate(el => el.firstElementChild.getBoundingClientRect().left <= el.lastElementChild.getBoundingClientRect().left);
+      assert.ok(fileOrder, 'directory must appear before file name');
+      await files.locator('.activity-file summary').click();
+      await files.locator('.activity-file button').click();
+      assert.equal(await page.evaluate(() => window.copied), '/srv/project/src/App.tsx');
+      await files.locator('input').fill('');
+      assert.equal(await files.locator('.activity-file').count(), 2);
+      await files.locator('[data-filter="edits"]').click();
+      assert.equal(await files.locator('.activity-file').count(), 0);
+      await files.locator('[data-filter="all"]').click();
+      assert.equal(await files.locator('.activity-file').count(), 2);
+      assert.ok(await side.locator('.context-workspace').evaluate(el => el.scrollWidth <= el.clientWidth));
       await page.screenshot({ path: `/tmp/files-${locale}.png` });
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 1);
       await tabs.last().click();
-      await page.locator('.activity-panel [role=alert]').waitFor();
+      await side.locator('[role=alert]').first().waitFor();
       await tabs.nth(1).click();
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 2);
       await tabs.last().click();
-      await page.locator('.activity-partial').waitFor();
-      assert.doesNotMatch(await page.locator('.activity-panel').innerText(), /%/);
-      await tabs.first().click();
+      await tools.locator('.activity-partial').waitFor();
+      assert.doesNotMatch(await tools.innerText(), /%/);
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 3);
+      await tabs.last().click();
+      await files.getByText(/100 \/ 198/).waitFor();
+      await files.locator('.act-more').click();
+      assert.equal(await files.locator('.activity-file').count(), 100);
+      await files.locator('[data-filter="writes"]').click();
+      assert.equal(await files.locator('.activity-file').count(), 57);
+      await files.locator('input').fill('Component56.');
+      assert.equal(await files.locator('.activity-file').count(), 1);
+      await files.locator('input').fill('');
+      await files.locator('select').selectOption('edits');
+      await files.locator('.activity-file summary').first().press('Enter');
+      await files.locator('.act-detail').waitFor();
+      assert.match(await files.locator('.activity-file summary').first().innerText(), /1\/2/);
+      if (locale === 'zh-CN') {
+        await page.setViewportSize({ width: 1800, height });
+        const handle = page.locator('[data-resize-handle="right-panel"]');
+        await handle.press('Home');
+        for (const px of [300, 390, 560, 640, 900]) {
+          await side.evaluate((el, w) => el.style.setProperty('--right-panel-width', `${w}px`), px);
+          await page.waitForTimeout(350);
+          const workspace = side.locator('.context-workspace');
+          const [actual, overflow] = await workspace.evaluate(el => [el.clientWidth, el.scrollWidth - el.clientWidth]);
+          assert.ok(Math.abs(actual - px) < 3, `${actual} vs ${px}`);
+          assert.equal(overflow, 0);
+          await tabs.nth(2).click();
+          const workspaceLines = await files.locator('.act-path small').first().evaluate(el => {
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            return range.getClientRects().length;
+          });
+          assert.equal(workspaceLines, 1, `workspace label wraps at ${px}px`);
+          await workspace.screenshot({ path: `/tmp/activity-${px}.png` });
+          assert.equal(await files.locator('.activity-file').count(), 57);
+        }
+        await handle.press('Enter');
+        await page.setViewportSize({ width, height });
+      }
+      assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 4);
+      await tabs.last().click();
+      await files.locator('p').waitFor();
+      assert.equal(await files.locator('.activity-file').count(), 0);
+      assert.equal(await tools.locator('tbody tr').count(), 0);
+      await tabs.first().click();
+      assert.equal(await side.locator('.context-workspace').evaluate(el => el.scrollTop), 0);
     } else assert.equal(await tabs.count(), 0);
     const summary = panel.locator('summary').last();
     if (mobile) await summary.tap(); else await summary.press('Enter');
@@ -144,8 +233,19 @@ try {
     assert.equal(await page.evaluate(() => window.copied), sessions[0].path);
     assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth));
     assert.deepEqual(requests.slice(count).filter(p => !p.endsWith('/analytics')), []);
+    const aborted = analytics && page.waitForEvent('requestfailed', req => req.url().includes('/analytics'));
+    if (analytics) await Promise.all([page.waitForRequest('**/analytics?*'), tabs.last().click()]);
     await side.locator('.panel-home').first().click();
     await side.locator('.panel-start').waitFor();
+    if (analytics) {
+      await aborted;
+      delayed.resolve();
+      await side.locator('.panel-context').click();
+      await tabs.first().waitFor();
+      assert.equal(await side.locator('[data-activity][open], .activity-file').count(), 0);
+      assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 6);
+      await side.locator('.panel-home').first().click();
+    }
     await side.locator('button[aria-controls="file-panel"]').click();
     await page.locator('textarea').fill('Draft after closing');
     if (!mobile) {
