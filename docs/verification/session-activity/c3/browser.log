@@ -1,0 +1,31 @@
+START activity en capability simulation
+PASS simulated missing capability
+START activity zh-CN C3
+analytics 200 session_file 6
+analytics 200 session_file 6
+PASS activity 2
+START remote zh-TW C3
+analytics 200 runtime 2
+analytics 200 runtime 2
+PASS remote 2
+START partial en C3
+analytics 200 session_file 6
+analytics 200 session_file 6
+PASS partial 2
+START top en C3
+analytics 200 session_file 204
+analytics 200 session_file 204
+PASS top 2
+START oversize en C3
+analytics 422 analytics_limit_exceeded undefined
+PASS oversize 1
+START empty en C3
+analytics 200 session_file 0
+analytics 200 session_file 0
+PASS empty 2
+START chat en C3
+analytics 200 session_file 0
+analytics 200 session_file 0
+analytics 200 runtime 0
+PASS chat SSE runtime reload 1 1 0
+PASS chat 3

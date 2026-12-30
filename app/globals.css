@@ -61,6 +61,26 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 .session-dash-empty { padding: 16px; color: var(--text-muted); }
+.activity-nav { display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-bottom: 1px solid var(--border); background: var(--bg-panel); flex-wrap: wrap; }
+.activity-nav button { padding: 7px 9px; cursor: pointer; border-radius: 6px; }
+.activity-nav button:hover { background: var(--bg-hover); }
+.activity-nav button[aria-pressed=true] { background: var(--bg); color: var(--accent); font-weight: 600; }
+.activity-nav button:disabled { opacity: .6; cursor: wait; }
+.activity-panel .sd-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.activity-panel table { table-layout: fixed; width: 100%; background: var(--bg); }
+.activity-panel :is(th,td) { padding: 9px; text-align: right; border-bottom: 1px solid var(--border); }
+.activity-panel th:first-child { width: 45%; text-align: left; }
+.activity-panel th { font-weight: 500; }
+.activity-panel .sd-track { height: 4px; margin-top: 4px; }
+.activity-panel small { color: var(--text-muted); font-size: 11px; }
+.activity-panel :is([role=alert],.activity-partial) { padding: 10px; background: var(--bg); border-left: 3px solid #ea8b25; }
+@container (max-width: 620px) {
+  .activity-nav button { padding: 7px 4px; }
+  .activity-panel .sd-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .activity-panel .sd-metrics > div:last-child { grid-column: auto; }
+  .activity-panel :is(th,td) { padding: 6px 3px; }
+  .activity-panel th:first-child { width: 38%; }
+}
 .session-dash { padding: 14px 18px 10px; display: grid; gap: 12px; overflow-wrap: anywhere; }
 .session-dash [data-tone="green"] { --tone: #16a36a; }
 .session-dash [data-tone="blue"] { --tone: var(--accent); }

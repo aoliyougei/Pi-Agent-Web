@@ -1,0 +1,26 @@
+{
+  protocolVersion: 1,
+  serverVersion: '0.6.0',
+  piVersion: '1.11.0',
+  piRevision: '968e93846beaa5c881d32ed95dd8b7be072e323f',
+  capabilities: [
+    'extension-ui',
+    'custom-ui',
+    'remote-files',
+    'subagents',
+    'session-locks',
+    'project-session-discovery',
+    'session-activity-analytics'
+  ]
+}
+401 unauthorized
+403 invalid_request
+404 session_not_found
+422 analytics_limit_exceeded
+equal unchanged activity session_file true 6
+equal unchanged top session_file true 204
+equal unchanged partial session_file false 6
+equal unchanged empty session_file true 0
+equal unchanged remote session_file true 2
+equal unchanged chat session_file true 0
+409 session_id_conflict

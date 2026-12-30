@@ -73,7 +73,7 @@ function duration(ms: number | undefined) {
   return minutes ? `${minutes}m ${seconds % 60}s` : `${seconds}s`;
 }
 
-function CopyValue({ label, value }: { label: string; value: string }) {
+export function CopyValue({ label, value }: { label: string; value: string }) {
   const { t } = useI18n();
   const [feedback, setFeedback] = useState("");
   useEffect(() => {

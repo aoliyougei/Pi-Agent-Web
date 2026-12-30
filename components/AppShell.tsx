@@ -23,6 +23,7 @@ import { useViewportHeight } from "@/hooks/useViewportHeight";
 import { useResizablePanel } from "@/hooks/useResizablePanel";
 import { useAudio } from "@/hooks/useAudio";
 import { costCoverageKind } from '@/lib/session-stats';
+import { SessionActivity } from "./SessionActivity";
 import { SessionInfoPanel, sessionCostKey } from "./SessionInfoPanel";
 import { getFileName } from "@/lib/file-paths";
 import { buildAtMentionText, buildFileAtMentionsText, buildFileLineMentionText } from "@/lib/file-fuzzy";
@@ -2128,7 +2129,9 @@ export function AppShell() {
               )}
               {activeTopPanel === "session" && (
                 <div className="session-info-popover">
-                  <SessionInfoPanel key={selectedSession?.id} stats={sessionStats} contextUsage={contextUsage} session={selectedSession} />
+                  <SessionActivity key={JSON.stringify([getSelectedBackendId(), selectedSession?.id, selectedSession?.cwd])} id={selectedSession?.id ?? ""}>
+                    <SessionInfoPanel stats={sessionStats} contextUsage={contextUsage} session={selectedSession} />
+                  </SessionActivity>
                 </div>
               )}
             </div>

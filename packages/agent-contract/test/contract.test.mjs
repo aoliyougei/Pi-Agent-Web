@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   MAX_JSON_BYTES,
   MAX_TOKEN_BYTES,
+  OPTIONAL_CAPABILITIES,
   PROTOCOL_VERSION,
   REQUIRED_CAPABILITIES,
   agentError,
@@ -35,7 +36,8 @@ test("accepts a complete compatible agent version without coercion", () => {
 });
 
 test("accepts optional and future string capabilities without changing required capabilities", () => {
-  const version = { ...validVersion, capabilities: [...validVersion.capabilities, "project-session-discovery", "future-feature"] };
+  assert.ok(OPTIONAL_CAPABILITIES.includes('session-activity-analytics'));
+  const version = { ...validVersion, capabilities: [...validVersion.capabilities, ...OPTIONAL_CAPABILITIES, "future-feature"] };
   assert.deepEqual(parseAgentVersion(version), version);
   assert.equal(REQUIRED_CAPABILITIES.includes("project-session-discovery"), false);
 });

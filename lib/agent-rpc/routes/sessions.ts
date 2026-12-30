@@ -37,6 +37,7 @@ export function createRemoteSessionRoutes(send: AgentFetch) {
   return {
     LIST: async (request: Request) => browserResponse(await proxyJson(request, `${ROOT}${query(request)}`, send)),
     DETAIL: (request: Request, context: SessionContext) => session(request, context),
+    ANALYTICS: (request: Request, context: SessionContext) => session(request, context, "/analytics"),
     MUTATE: (request: Request, context: SessionContext) => session(request, context),
     CONTEXT: (request: Request, context: SessionContext) => session(request, context, "/context"),
     STATE: async (request: Request, context: SessionContext) => {

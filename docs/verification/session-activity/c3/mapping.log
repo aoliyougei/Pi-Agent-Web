@@ -1,0 +1,7 @@
+PASS simulated 409 analytics_session_changed
+PASS simulated 409 session_id_conflict
+PASS simulated 503 analytics_timeout
+PASS simulated 429 analytics_busy
+PASS simulated 422 analytics_unsupported_format
+PASS simulated 403 invalid_request
+PASS real manual recovery

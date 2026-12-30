@@ -1,0 +1,17 @@
+{
+  protocolVersion: 1,
+  serverVersion: '0.6.0',
+  piVersion: '1.11.0',
+  piRevision: '968e93846beaa5c881d32ed95dd8b7be072e323f',
+  capabilities: [
+    'extension-ui',
+    'custom-ui',
+    'remote-files',
+    'subagents',
+    'session-locks',
+    'project-session-discovery'
+  ]
+}
+PASS overview visible, tabs absent, zero analytics initial
+PASS overview visible, tabs absent, zero analytics after reload
+PASS real legacy { hits: 0, prompts: 1, events: 1, errors: 0 }

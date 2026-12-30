@@ -17,7 +17,8 @@ async function routes(directory = root) {
 
 test("migrated public Session routes are thin remote-only handlers", async () => {
   const files = await routes();
-  assert.equal(files.length, 8);
+  assert.equal(files.length, 9);
+  assert.ok(files.some(file => file.pathname.endsWith('/analytics/route.ts')));
   for (const file of files) {
     const source = await readFile(file, "utf8");
     assert.match(source, /@\/lib\/agent-rpc\/routes\/session-instance/);
