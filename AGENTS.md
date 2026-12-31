@@ -7,7 +7,7 @@ Follow the execution and safety boundaries in the global AGENTS.md. This documen
 - Before starting, check the working tree, current branch, relevant code, and callers. Do not overwrite existing changes.
 - Reproduce the issue and identify its root cause before editing. Make the smallest complete fix, reuse existing implementations, and avoid unrelated refactoring or features.
 - For nontrivial fixes, add a failing regression test first. Cover affected callers, types, tests, and documentation. Add new UI text to all existing locale packages.
-- Web operates on sessions through RPC. The independent RPC repository belongs to its maintainers; do not modify its code or rebuild candidates without authorization. Coordinate changes to the protocol, capabilities, cwd, commands, or SSE conventions first.
+- Web operates on sessions through RPC. The independent RPC repository belongs to its maintainers; do not modify its code or rebuild candidates without authorization. Only when both Web and RPC need changes, align requirements and acceptance criteria with the RPC maintainer before implementation, then test the two sides together.
 - When RPC cooperation is needed, explain the problem, Web-side evidence, and requested support. Candidate handoffs must identify the image, versions/capabilities, and fixtures. After acceptance testing, return per-scenario results, evidence paths, and coverage gaps. Determine whether failures belong to Web, RPC, or fixtures before requesting RPC changes; do not treat speculation as a confirmed defect.
 
 ## 2. Debugging Sequence
@@ -21,13 +21,13 @@ Use `npm run dev` (port 30141) for development and prefer reusing a healthy serv
 
 ## 3. Testing and Acceptance
 
-Choose verification based on the change's impact. Specialized joint acceptance testing is not a prerequisite for every change. Follow the global execution-environment rules.
+If only Web or only RPC needs changes, the changing side verifies independently. No cross-team alignment or joint testing is required, including when Web reuses an existing RPC API. Follow the global execution-environment rules.
 
 - For documentation changes, review the content and diff. For code changes, run relevant tests first, adding type checks and lint for changed files as needed.
 - Before integrating code into main or making a formal release, run `npm test`, `node_modules/.bin/tsc --noEmit`, and `node_modules/.bin/eslint <changed-files>`. Release images also require a separate production build.
-- Add browser tests for UI interactions as needed. Changes affecting RPC interactions, session restoration, or version compatibility require corresponding real-RPC acceptance tests; consult the relevant topic documents for scenarios.
+- Add browser tests for UI interactions as needed. For joint tests, consult the relevant topic documents for scenarios.
 - Unit tests, simulated events, and static rendering verify their respective layers. Do not use them to claim that real end-to-end scenarios passed.
-- When upgrading Pi, retain support for existing versions and preserve protocol and required-capability checks. Add only exact versions backed by verification. Do not publish a formal compatibility image before joint acceptance passes against a real candidate.
+- When upgrading Pi, retain support for existing versions and preserve protocol and required-capability checks. Add only exact versions backed by verification. If both sides change, verify compatibility against a real candidate before publishing.
 - Prepare dependencies according to package-lock and Dockerfile. Do not arbitrarily upgrade dependencies to work around environment issues.
 - Report checks actually performed, results, and coverage gaps. For joint acceptance, also record both image identities and key requests/events. Timeouts are not passes; distinguish environment or fixture failures from product failures.
 
