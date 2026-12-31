@@ -58,7 +58,9 @@ try {
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
     const requests = [], errors = [];
+    const initial = Promise.withResolvers();
     const delayed = Promise.withResolvers();
+    const activityRequests = () => requests.filter(p => p.endsWith('/analytics'));
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/api/**', route => {
       const path = new URL(route.request().url()).pathname;
@@ -76,7 +78,8 @@ try {
       requests.push(path);
       if (path.endsWith('/analytics')) {
         assert.equal(new URL(route.request().url()).searchParams.get('cwd'), cwd);
-        const n = requests.filter(p => p.endsWith('/analytics')).length;
+        const n = activityRequests().length;
+        if (n === 1) return initial.promise.then(() => json(snapshot));
         if (n === 2) return route.fulfill({ status: 429, json: { error: { code: 'analytics_busy' } } });
         if (n === 3) return json({ ...snapshot, complete: false, incompleteReason: 'incomplete_tail',
           diagnostics: { ...snapshot.diagnostics, skippedEntries: 1 } });
@@ -86,7 +89,7 @@ try {
           files: { uniqueFiles: 0, uniqueSuccessfulFiles: 0, reads: zero, edits: zero, writes: zero, unattributedOperations: 0, byPathTruncated: false, byPath: [] },
         });
         if (n === 6) return delayed.promise.then(() => json(snapshot));
-        return json(snapshot);
+        return json({ ...snapshot, sessionId: item.id });
       }
       const compressed = item === sessions[1];
       if (path.endsWith('/state')) return json({ running: false, state: {
@@ -121,6 +124,7 @@ try {
     await side.locator('.panel-start').waitFor();
     await page.waitForTimeout(300);
     await side.screenshot({ path: `/tmp/start-${locale}.png` });
+    assert.deepEqual(activityRequests(), [], 'chat, summary and Start must not load activity');
     await side.locator('.panel-context').click();
     const panel = side.locator('section.session-dash');
     await panel.waitFor();
@@ -143,11 +147,13 @@ try {
     await page.screenshot({ path: `/tmp/session-${locale}.png` });
     const tabs = page.locator('.activity-nav button');
     if (analytics) {
-      assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 0);
-      assert.equal(await side.locator('section[data-activity]').count(), 2);
-      assert.equal(await side.locator('.context-workspace details').count(), 0);
-      if (mobile) await side.locator('[data-activity="files"] button').tap();
+      assert.deepEqual(activityRequests(), ['/api/sessions/demo-0/analytics'], 'opening Context loads both cards once');
+      assert.equal(await side.locator('[data-activity] [role=status]').count(), 2);
+      assert.equal(await side.locator('[data-activity] button').count(), 0);
+      assert.ok(await tabs.last().isDisabled());
+      if (mobile) await tabs.nth(2).tap();
       else await tabs.nth(1).click();
+      initial.resolve();
       await page.getByText('docker_container_exec', { exact: true }).waitFor();
       assert.ok(await side.locator('[data-activity="files"] input').isVisible());
       const tools = side.locator('[data-activity="tools"]');
@@ -179,7 +185,9 @@ try {
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 1);
       await tabs.last().click();
       await side.locator('[role=alert]').first().waitFor();
+      assert.match(await tabs.last().innerText(), /Retry|重试|重試/);
       await tabs.nth(1).click();
+      await page.waitForTimeout(350);
       assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 2);
       await tabs.last().click();
       await tools.locator('.activity-partial').waitFor();
@@ -229,7 +237,10 @@ try {
       assert.equal(await tools.locator('tbody tr').count(), 0);
       await tabs.first().click();
       assert.equal(await side.locator('.context-workspace').evaluate(el => el.scrollTop), 0);
-    } else assert.equal(await tabs.count(), 0);
+    } else {
+      assert.equal(await tabs.count(), 0);
+      assert.deepEqual(activityRequests(), []);
+    }
     assert.equal(await panel.locator('details, dd').count(), 0);
     assert.ok(!(await panel.textContent()).includes(sessions[0].path));
     assert.ok(await panel.evaluate(el => el.scrollWidth <= el.clientWidth));
@@ -243,8 +254,8 @@ try {
       delayed.resolve();
       await side.locator('.panel-context').click();
       await tabs.first().waitFor();
-      assert.equal(await side.locator('[data-activity][open], .activity-file').count(), 0);
-      assert.equal(requests.filter(p => p.endsWith('/analytics')).length, 6);
+      await side.locator('.activity-file').first().waitFor();
+      assert.equal(activityRequests().length, 7, 're-entry starts one fresh request');
       await side.locator('.panel-home').first().click();
     }
     await side.locator('button[aria-controls="file-panel"]').click();
@@ -257,6 +268,10 @@ try {
       await toggle.click();
       await side.locator('.panel-context').click();
       await panel.getByText('10.0%', { exact: true }).waitFor();
+      if (analytics) {
+        await side.locator('.activity-file').first().waitFor();
+        assert.equal(activityRequests().at(-1), '/api/sessions/demo-1/analytics');
+      }
       assert.equal(await panel.locator('details').count(), 0);
       assert.ok(!(await panel.textContent()).includes(sessions[0].path));
     }

@@ -190,7 +190,7 @@ export const zhCNLocale: LocalePlugin = {
     "session.copied": "已复制",
     "session.title": "会话信息",
     "session.overview": "会话概览",
-    "activity.load": "加载工具和文件活动",
+    "activity.retry": "重试",
     "activity.tools": "工具活动",
     "activity.files": "文件活动",
     "activity.scope": "包含所有分支和压缩前历史，不含独立子代理会话",

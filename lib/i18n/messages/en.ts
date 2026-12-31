@@ -190,7 +190,7 @@ export const enLocale: LocalePlugin = {
     "session.copied": "Copied",
     "session.title": "Session info",
     "session.overview": "Session overview",
-    "activity.load": "Load tool and file activity",
+    "activity.retry": "Retry",
     "activity.tools": "Tool activity",
     "activity.files": "File activity",
     "activity.scope": "All branches and pre-compaction history · excludes separate subagents",

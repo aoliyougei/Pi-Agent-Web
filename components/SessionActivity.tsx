@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { FileActivityByPath, SessionActivityAnalytics, ToolActivityCounts } from '@aoliyougei/pi-agent-contract';
 import { useI18n } from '@/hooks/useI18n';
 import { getSelectedBackendId } from '@/lib/agent-backend-selection';
@@ -16,19 +16,13 @@ const previewSize = 6;
 export function SessionActivity({ id, cwd, children }: { id: string; cwd?: string; children: ReactNode }) {
   const { t, locale } = useI18n();
   const [supported, setSupported] = useState(false);
-  const [result, setResult] = useState<Result>();
+  const [result, setResult] = useState<Result>('loading');
   const request = useRef<AbortController | null>(null);
   const tools = useRef<HTMLElement>(null);
   const files = useRef<HTMLElement>(null);
   const backend = getSelectedBackendId();
-  useEffect(() => {
-    if (!id) return;
-    let active = true;
-    sessionScope.hasAnalytics().then(ok => { if (active) setSupported(ok); }).catch(() => {});
-    return () => { active = false; request.current?.abort(); };
-  }, [backend, id]);
 
-  async function load() {
+  const load = useCallback(async () => {
     if (request.current || backend !== getSelectedBackendId()) return;
     const controller = new AbortController();
     request.current = controller;
@@ -46,22 +40,36 @@ export function SessionActivity({ id, cwd, children }: { id: string; cwd?: strin
     } finally {
       if (request.current === controller) request.current = null;
     }
-  }
+  }, [backend, id]);
+
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    sessionScope.hasAnalytics().then(ok => {
+      if (!active || !ok) return;
+      setSupported(true);
+      void load();
+    }).catch(() => {});
+    return () => {
+      active = false;
+      request.current?.abort();
+      request.current = null;
+    };
+  }, [id, load]);
 
   useEffect(() => {
     // On the first jump the card may be too short to scroll to until its rows arrive.
-    if (!result || result === 'loading') return;
+    if (result === 'loading') return;
     for (const card of [tools.current, files.current]) {
       if (card && card === document.activeElement) card.scrollIntoView({ block: 'start' });
     }
   }, [result]);
 
   if (!supported) return children;
-  const data = result && result !== 'loading' && !('error' in result) ? result : null;
+  const data = result !== 'loading' && !('error' in result) ? result : null;
   const stamp = data && new Date(data.snapshotAt);
   function jump(card: HTMLElement | null) {
     if (!card) return;
-    if (!result) void load();
     card.focus({ preventScroll: true });
     card.scrollIntoView({ block: 'start' });
   }
@@ -72,7 +80,9 @@ export function SessionActivity({ id, cwd, children }: { id: string; cwd?: strin
         {t(`activity.jump.${key}`)}
       </button>)}
       {stamp && <time dateTime={data.snapshotAt} title={stamp.toLocaleString(locale)}>{t('activity.snapshot')} {stamp.toLocaleTimeString(locale)}</time>}
-      <button type="button" className="sd-end" disabled={!result || result === 'loading'} onClick={load}>{t('sidebar.refresh')}</button>
+      <button type="button" className="sd-end" disabled={result === 'loading'} onClick={load}>
+        {t(result !== 'loading' && 'error' in result ? 'activity.retry' : 'sidebar.refresh')}
+      </button>
     </nav>
     {children}
     <div className="session-dash activity-panel">
@@ -80,9 +90,8 @@ export function SessionActivity({ id, cwd, children }: { id: string; cwd?: strin
         <h3 className="sd-heading">{t(`activity.${key}`)}{data && <small className="sd-end">{key === 'tools'
           ? `${t('activity.calls')} ${data.tools.total.toLocaleString(locale)}`
           : `${t('activity.unique')} ${data.files.uniqueFiles.toLocaleString(locale)}`}</small>}</h3>
-        {!result && <button type="button" onClick={() => jump(key === 'tools' ? tools.current : files.current)}>{t('activity.load')}</button>}
         {result === 'loading' && <div role="status">{t('sidebar.loading')}</div>}
-        {result && result !== 'loading' && 'error' in result && <div role="alert">{t(`activity.${result.error}`)}</div>}
+        {result !== 'loading' && 'error' in result && <div role="alert">{t(`activity.${result.error}`)}</div>}
         {data && <>
           {!data.complete && <div role="status" className="activity-partial">{t(`activity.${data.incompleteReason}`, { count: data.diagnostics.skippedEntries })}</div>}
           {key === 'tools' ? <ToolList data={data} /> : <FileList files={data.files} cwd={cwd} />}
